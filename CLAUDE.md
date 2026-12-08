@@ -1,7 +1,7 @@
 # Dự án: MegaStory về Văn Miếu – Quốc Tử Giám
 
 > File tạm thời: tóm tắt đề bài và tiêu chí chấm để mọi phiên làm việc đọc trước khi code.
-> Nguồn gốc: [yêu_cầu_và_cơ_chế_chấm.docx](yêu_cầu_và_cơ_chế_chấm.docx) (đề bài hết môn Thiết kế đồ họa).
+> Nguồn gốc: [docs/yêu_cầu_và_cơ_chế_chấm.docx](docs/yêu_cầu_và_cơ_chế_chấm.docx) (đề bài hết môn Thiết kế đồ họa).
 > Đây là **tiêu chí chấm để tham khảo**, không phải spec cứng: dùng để định hướng và tự đánh giá sản phẩm.
 
 ## Mục tiêu
