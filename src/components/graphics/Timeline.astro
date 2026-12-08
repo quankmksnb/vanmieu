@@ -34,7 +34,7 @@ const id = `tl-${Math.random().toString(36).slice(2, 8)}`;
         <div role="tabpanel" id={`${id}-p${i}`} aria-labelledby={`${id}-t${i}`} class="panel" hidden={i !== 0}>
           <p class="p-year" aria-hidden="true">{it.year}</p>
           <div>
-            <h4>{it.title}</h4>
+            <h3>{it.title}</h3>
             <p>{it.text}</p>
           </div>
         </div>
@@ -96,7 +96,7 @@ const id = `tl-${Math.random().toString(36).slice(2, 8)}`;
     box-shadow: var(--shadow-photo); animation: tl-in 0.45s var(--ease-out);
   }
   .p-year { font-family: var(--font-display); font-size: 3.4rem; line-height: 1; color: var(--gold); font-weight: 600; }
-  h4 { font-size: 1.5rem; color: var(--crimson); margin-bottom: 0.4rem; }
+  h3 { font-size: 1.5rem; color: var(--crimson); margin-bottom: 0.4rem; }
   .panel p:not(.p-year) { font-size: var(--fs-sm); }
   @keyframes tl-in { from { opacity: 0; translate: 0 10px; } }
   @media (max-width: 600px) { .panel { grid-template-columns: 1fr; gap: 0.4rem; } .p-year { font-size: 2.4rem; } }

@@ -22,7 +22,7 @@ const cols = [
       <div class:list={["col", c.key]} data-reveal data-reveal-delay={i * 150}>
         <p class="han" aria-hidden="true">{c.han}</p>
         <p class="role">{c.role}</p>
-        <h4>{c.name}</h4>
+        <h3>{c.name}</h3>
         <dl>
           <div><dt>Năm lập</dt><dd class="year">{c.year}</dd></div>
           <div><dt>Người lập</dt><dd>{c.king}</dd></div>
@@ -51,7 +51,7 @@ const cols = [
   }
   .role { font-size: var(--fs-xs); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
   .qtg .role { color: var(--crimson); }
-  h4 { font-size: var(--fs-h2); margin: 0.2rem 0 1.2rem; }
+  h3 { font-size: var(--fs-h2); margin: 0.2rem 0 1.2rem; }
   dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); margin-bottom: 1.2rem; }
   dt { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.7; }
   dd { margin: 0; font-weight: 500; }

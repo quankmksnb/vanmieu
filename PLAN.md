@@ -11,7 +11,11 @@ Quy tắc: commit chỉ tên user (không Co-Authored-By); push khi user đồng
 ## Tiến độ (cập nhật 2026-12-09)
 - ✅ GĐ0–3: khung Astro, hệ thống thiết kế, trang chủ (cover + mục lục), 5 trang phần đã có đủ chữ của nhóm + khung chờ đồ họa, trang Nguồn tư liệu (bản nháp).
 - ⚠️ Số chữ (đếm theo từ): P1 ≈ 1.390 · P2 ≈ 1.670 · P3 ≈ 1.330 · **P4 ≈ 1.060 · P5 ≈ 1.050 (dưới 1.200)** → nhóm cần bổ sung (P5: mục “bảo tồn & phát triển bền vững”).
-- ⏭️ Tiếp theo: GĐ4 đợt A.
+- ✅ GĐ4 đợt A, B, C: so sánh VM/QTG, timeline thời Trần, thẻ lật (chức quan, giá trị), xin chữ, lớp học mở, Hỏi Cụ Rùa, khung thiết bị · biểu đồ 82 bia, bản đồ dời đô, sách lật tên di tích, zoom Khuê Văn Các, bia + rùa · 5 lớp sân, mở đầu P5 nét sáng. Còn chờ tài nguyên: ảnh xưa/nay (P1), 3 video 3D mapping (P5), quote khách (P4, P5).
+- 🔄 GĐ7 (tối ưu, đo bằng Lighthouse ở máy, đã chặn script Kaspersky chèn vào trang):
+  - Đã làm: bỏ subset latin-ext + độ đậm 300 không dùng; vân giấy feTurbulence → ảnh WebP dựng sẵn (`public/tex/`); mở màn cover chạy bằng CSS (không chờ JS), lớp phát sáng chỉ đổi opacity; nhịp đập nút Watch now bằng scale/opacity; sửa tương phản + thứ tự tiêu đề (h4 → h3); sửa lỗi mobile (chữ phát sáng lệch dòng, nhãn bia mất chữ).
+  - Kết quả mobile / desktop (Performance): trang chủ 81 / 81–85 · P1 77 / 98 · P2 82 / 98 · P3 78 / 98 · P4 83 / 98 · P5 86 / 99 · Nguồn 92 / 100. TBT mobile trang chủ 2.450 ms → 30 ms. Accessibility 98–100. LCP đo thật ≈ 0,9–1,5 s (LCP mô phỏng ~4 s vì server preview không nén HTML; đo lại trên Vercel). Best-practices 81 chỉ do script Kaspersky http ở máy.
+  - Còn: đo lại trên link Vercel, chạy grader, kiểm tra điện thoại thật.
 
 ---
 
@@ -26,7 +30,7 @@ Quy tắc: commit chỉ tên user (không Co-Authored-By); push khi user đồng
 | Chuyển trang | Astro **View Transitions** (`<ClientRouter />`) + **prefetch** | Bấm sang phần khác gần như tức thì, có hiệu ứng chuyển cảnh, không tải lại trang trắng. |
 | Đồ họa nặng | Mỗi đồ họa là 1 module, **import() khi sắp vào khung nhìn** (IntersectionObserver) | Trang chỉ tải JS của đồ họa người đọc sắp xem tới. |
 | Video | MP4 H.264 720p, 2–4 MB/clip, `muted playsinline loop preload="none"` + poster | Chỉ tải và phát khi cuộn tới; poster hiện ngay. |
-| Cache | `vercel.json` header `Cache-Control: public, max-age=31536000, immutable` cho `/_astro/*`, `/fonts/*`, `/video/*` | Lần xem thứ 2 gần như không tải lại gì. |
+| Cache | `vercel.json` header `Cache-Control: public, max-age=31536000, immutable` cho `/_astro/*`, `/video/*` (+ 7 ngày cho `/svg`, `/tex`, `/fonts`) | Lần xem thứ 2 gần như không tải lại gì. |
 | Đo | Vercel **Speed Insights** (gói free) + Lighthouse | Có số liệu thật trên link đã deploy. |
 
 **Ngân sách hiệu năng:** LCP < 2,5s (4G) · CLS < 0,05 · JS mỗi trang < 100 KB gzip · trang chủ tải lần đầu < 1,5 MB · Lighthouse Performance ≥ 90 desktop / ≥ 80 mobile.
@@ -72,7 +76,7 @@ vercel.json
 - Kiểm tra số chữ ≥ 1.200/phần (P3 sát ngưỡng; P5 có thể thiếu mục "bảo tồn & phát triển bền vững" → báo nhóm).
 - **Deploy Vercel ngay sau giai đoạn này** để có link sớm.
 
-## Giai đoạn 4 — Đồ họa & tương tác (2,5đ Đồ họa + 1,5đ Trải nghiệm)
+## Giai đoạn 4 — Đồ họa & tương tác (2,5đ Đồ họa + 1,5đ Trải nghiệm) ✅ (còn: xưa/nay, video, quote — chờ nhóm)
 Mỗi đồ họa thay một `GraphicSlot`, JS nạp lười khi sắp vào khung nhìn.
 
 **Đợt A — nhẹ, không cần tài nguyên mới** (CSS + chút JS, không cần GSAP)
@@ -94,7 +98,7 @@ Trên mobile: hiệu ứng ghim/zoom có bản giản lược (ít lớp hơn, �
 ## Giai đoạn 6 — Trang Nguồn tư liệu, AI, Nhóm
 - `nguon.astro`: nguồn theo phần, credit ảnh/video, bảng phần dùng AI (≤ 30%), thành viên + phân công. Link ở footer mọi trang. Thêm meta OG (ảnh chia sẻ link).
 
-## Giai đoạn 7 — Hoàn thiện & kiểm tra
+## Giai đoạn 7 — Hoàn thiện & kiểm tra 🔄
 - Responsive 360 / 768 / 1440px; bàn phím dùng được thẻ lật/chat/timeline; alt ảnh; tương phản chữ; `prefers-reduced-motion`.
 - Lighthouse + Vercel Speed Insights đạt ngân sách ở trên; sửa ảnh/JS vượt ngân sách.
 - Agent **megastory-grader** chấm → sửa Top 5 → chấm lại.

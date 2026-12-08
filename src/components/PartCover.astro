@@ -49,10 +49,9 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
   document.addEventListener("astro:page-load", () => {
     const el = document.querySelector<HTMLElement>("[data-part-cover]");
     if (!el || reducedMotion()) return;
-    gsap.from(el.querySelectorAll("[data-pc-item]"), { y: 40, opacity: 0, stagger: 0.15, duration: 1.2, ease: "power3.out", delay: 0.15 });
+    // Mở màn chạy bằng CSS (pc-in, pc-zoom) để chữ hiện ngay khi trang vẽ; JS chỉ lo parallax khi cuộn.
     const bg = el.querySelector("[data-pc-bg]");
     if (bg) {
-      gsap.from(bg, { scale: 1.12, duration: 2.2, ease: "power2.out" });
       gsap.to(bg, { yPercent: 20, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
     }
     gsap.to(el.querySelector(".pc-inner"), { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
@@ -79,5 +78,11 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
   .sapo { max-width: 38rem; font-size: var(--fs-lg); line-height: 1.6; opacity: 0.92; }
   .pc-scroll { position: absolute; left: 50%; bottom: 1.2rem; width: 1px; height: 52px; background: rgb(247 235 224 / 0.25); overflow: hidden; }
   .pc-scroll span { position: absolute; inset: 0; background: var(--gold); animation: pc-drip 2s ease-in-out infinite; }
+  [data-pc-item] { animation: pc-in 1.2s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  [data-pc-item]:nth-child(2) { animation-delay: 0.3s; }
+  [data-pc-item]:nth-child(3) { animation-delay: 0.45s; }
+  .pc-bg img { animation: pc-zoom 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+  @keyframes pc-in { from { opacity: 0.01; translate: 0 40px; } }
+  @keyframes pc-zoom { from { scale: 1.12; } }
   @keyframes pc-drip { from { translate: 0 -100%; } to { translate: 0 100%; } }
 </style>

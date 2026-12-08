@@ -73,7 +73,7 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
 
     <h1 class="cover-title" data-cover-title>
       <span class="sr-only">{site.title}: {site.subtitle}</span>
-      <span aria-hidden="true" class="word"><span>Văn</span> <span>Miếu</span></span>
+      <span aria-hidden="true" class="word"><span>Văn</span> <span>Miếu</span><span class="word-glow"><span>Văn</span> <span>Miếu</span></span></span>
     </h1>
 
     <div class="cover-gate" data-cover-gate>
@@ -143,14 +143,7 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
 
     if (reducedMotion()) return;
 
-    // Mở màn: chữ nổi lên, gác hiện từ dưới, ánh sáng lan ra
-    gsap.timeline({ defaults: { ease: "power3.out" } })
-      .from("[data-cover-bg] img", { scale: 1.15, duration: 2.4, ease: "power2.out" }, 0)
-      .from("[data-cover-title] .word", { yPercent: 40, opacity: 0, letterSpacing: "0.2em", duration: 1.6 }, 0.1)
-      .from("[data-cover-top] > *", { y: 20, opacity: 0, stagger: 0.15, duration: 1 }, 0.5)
-      .from("[data-cover-gate]", { y: 120, opacity: 0, duration: 1.4 }, 0.35)
-      .from(".cover-glow", { opacity: 0, scale: 0.6, duration: 2 }, 0.8)
-      .from(".scroll-hint", { opacity: 0, duration: 1 }, 1.6);
+    // Mở màn chạy bằng CSS (xem @keyframes in-*) để hiện ngay khi trang vẽ, không chờ JS.
 
     // Cuộn: các lớp trôi với tốc độ khác nhau (parallax)
     const st = { trigger: cover, start: "top top", end: "bottom top", scrub: true };
@@ -185,7 +178,7 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
     position: absolute; z-index: -1; left: 50%; bottom: 8%; width: min(90vw, 900px); aspect-ratio: 1;
     translate: -50% 30%;
     background: radial-gradient(circle, rgb(230 199 136 / 0.45), rgb(204 158 74 / 0.12) 40%, transparent 65%);
-    animation: breathe 6s ease-in-out infinite;
+    animation: in-glow 2s 0.8s cubic-bezier(0.22, 1, 0.36, 1) both, breathe 6s 2.8s ease-in-out infinite;
     pointer-events: none;
   }
   @keyframes breathe { 50% { opacity: 0.6; scale: 1.06; } }
@@ -206,15 +199,29 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
     font-size: var(--fs-hero); font-weight: 600; line-height: 0.9; letter-spacing: 0.02em; text-transform: uppercase;
     white-space: nowrap;
   }
+  /* Chữ ngà + lớp phát sáng vàng phía trên chỉ đổi opacity (chạy trên GPU, không vẽ lại) */
   .word {
-    display: inline-block;
-    background: linear-gradient(100deg, #f7ebe0 0%, #f7ebe0 40%, #ffe9b8 50%, #f7ebe0 60%, #f7ebe0 100%);
-    background-size: 250% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shimmer 7s ease-in-out infinite;
-    filter: drop-shadow(0 6px 30px rgb(0 0 0 / 0.35));
+    position: relative; display: inline-block; color: var(--ivory);
+    text-shadow: 0 6px 30px rgb(0 0 0 / 0.35);
+    animation: in-rise 1.6s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  @keyframes shimmer { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+  .word-glow {
+    position: absolute; inset: 0; color: #ffe9b8; opacity: 0; will-change: opacity;
+    text-shadow: 0 0 18px rgb(230 199 136 / 0.9), 0 0 60px rgb(204 158 74 / 0.6);
+    animation: glow 7s 1.8s ease-in-out infinite;
+  }
+  @keyframes glow { 50% { opacity: 0.55; } }
+  @keyframes in-rise { from { opacity: 0.01; translate: 0 40%; scale: 0.92; } }
+  @keyframes in-up { from { opacity: 0.01; translate: 0 20px; } }
+  @keyframes in-gate { from { opacity: 0; translate: -50% 120px; } }
+  @keyframes in-fade { from { opacity: 0; } }
+  @keyframes in-zoom { from { scale: 1.15; } }
+  @keyframes in-glow { from { opacity: 0; scale: 0.6; } }
+  .cover-bg img { animation: in-zoom 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
+  .cover-top > * { animation: in-up 1s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .cover-top > * + * { animation-delay: 0.65s; }
+  .cover-gate { animation: in-gate 1.4s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform; }
+  .scroll-hint { animation: in-fade 1s 1.6s both; }
 
   .cover-gate {
     position: absolute; bottom: -1%; left: 50%; translate: -50% 0; z-index: 2;
@@ -225,18 +232,21 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
   /* Nút Watch now nằm trong ô cổng (x 160–240, y 320–448 trên khung 400×480) */
   .watch {
     position: absolute; left: 50%; top: 79.5%; translate: -50% -50%;
-    width: 18%; aspect-ratio: 1; border-radius: 50%;
+    width: 18%; aspect-ratio: 1; border-radius: 50%; isolation: isolate;
     display: grid; place-items: center; text-align: center; text-decoration: none;
     font-size: clamp(0.55rem, 0.45rem + 0.4vw, 0.8rem); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
     line-height: 1.2; color: var(--obsidian);
     background: radial-gradient(circle, #ffe9b8, var(--gold));
-    box-shadow: 0 0 0 0 rgb(230 199 136 / 0.7), 0 0 30px rgb(230 199 136 / 0.8);
-    animation: pulse 2.4s ease-out infinite;
+    box-shadow: 0 0 30px rgb(230 199 136 / 0.8);
     transition: scale 0.3s var(--ease-out);
   }
   .watch:hover { scale: 1.1; }
   .ring { position: absolute; inset: -18%; border: 1px solid rgb(230 199 136 / 0.6); border-radius: 50%; animation: spin 14s linear infinite; border-style: dashed; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 18px rgb(230 199 136 / 0), 0 0 30px rgb(230 199 136 / 0.8); } 100% { box-shadow: 0 0 0 0 rgb(230 199 136 / 0), 0 0 30px rgb(230 199 136 / 0.8); } }
+  .watch::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgb(230 199 136 / 0.7);
+    z-index: -1; animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse { 0% { scale: 1; opacity: 0.7; } 70%, 100% { scale: 1.45; opacity: 0; } }
   @keyframes spin { to { rotate: 360deg; } }
 
   .scroll-hint {
@@ -248,7 +258,7 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
 
   @media (max-width: 700px) {
     .cover-title { top: 25%; font-size: clamp(5rem, 30vw, 9rem); line-height: 0.85; }
-    .word > span { display: block; }
+    .word > span, .word-glow > span { display: block; }
     .kicker { letter-spacing: 0.12em; }
     .cloud { display: none; }
     .tagline { letter-spacing: 0.08em; padding-inline: 1rem; }

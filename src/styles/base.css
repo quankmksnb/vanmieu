@@ -40,12 +40,12 @@ p { text-wrap: pretty; }
 }
 
 /* ---------- Chất liệu ---------- */
-/* Giấy: màu nền + vân nhiễu SVG rất nhẹ (vài trăm byte, không cần ảnh) */
+/* Giấy: màu nền + vân nhiễu (ô 220px dựng sẵn từ feTurbulence, đỡ phải vẽ lúc chạy) */
 .paper {
   --paper-bg: var(--ivory);
   background-color: var(--paper-bg);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("/tex/noise-paper.webp"),
     radial-gradient(ellipse at 20% 0%, rgb(255 255 255 / 0.5), transparent 60%),
     radial-gradient(ellipse at 100% 100%, rgb(160 110 60 / 0.12), transparent 55%);
   color: var(--ink);
@@ -53,7 +53,7 @@ p { text-wrap: pretty; }
 .crimson {
   background-color: var(--crimson-deep);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("/tex/noise-crimson.webp"),
     radial-gradient(ellipse at 30% 20%, rgb(158 14 24 / 0.55), transparent 65%),
     linear-gradient(180deg, var(--crimson-deep), var(--crimson-dark));
   color: var(--ivory);
@@ -112,6 +112,6 @@ p { text-wrap: pretty; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .js [data-reveal] { opacity: 1; translate: none; }
 }
