@@ -1,3 +1,5 @@
+import BiaAnatomy from "../../components/graphics/BiaAnatomy.astro";
+import KVCZoom from "../../components/graphics/KVCZoom.astro";
 import FlipCards from "../../components/graphics/FlipCards.astro";
 import Photo from "../../components/Photo.astro";
 import Quote from "../../components/Quote.astro";
@@ -8,7 +10,6 @@ import imgStamp1984 from "../../assets/img/p3/tem-1984.jpg";
 import imgStamp2019 from "../../assets/img/p3/tem-2019.jpg";
 import imgStamp2024 from "../../assets/img/p3/tem-2024.jpg";
 import imgPainting from "../../assets/img/p3/tranh-khue-van-cac.jpg";
-import imgStela from "../../assets/img/p3/bia-tren-lung-rua.jpg";
 import imgWellAbove from "../../assets/img/p3/gieng-tu-tren-cao.jpg";
 import imgWellGate from "../../assets/img/p3/khue-van-cac-ben-gieng.jpg";
 import imgWellGac from "../../assets/img/p3/gieng-va-gac.jpg";
@@ -18,13 +19,16 @@ import imgWellDTM from "../../assets/img/p3/gieng-dai-trung-mon.jpg";
 
 ## Khuê Văn Các, ánh sao Khuê giữa lòng Thăng Long
 
+<KVCZoom>
+
 “Khuê” là tên một chòm sao trong nhị thập bát tú, theo quan niệm phương Đông chủ về văn chương và học vấn. Bởi vậy, Khuê Văn Các được hiểu là gác vẻ đẹp của sao Khuê, nơi ánh sáng của tri thức được tôn vinh.
 
 Về kiến trúc, gác gỗ hai tầng tám mái được nâng đỡ trên bốn trụ gạch vuông vức. Tầng trên mở bốn ô cửa sổ tròn, mỗi mặt một ô, với các thanh gỗ nan tỏa ra xung quanh tựa như những tia sáng sao Khuê đang lan tỏa khắp bốn phương. Đường nét thanh thoát, tỷ lệ cân đối hòa hợp với tán cây và mặt nước khiến công trình tuy nhỏ nhắn nhưng lại có sức gợi mở lớn.
 
 Trong thời đại xưa, khi nho học giữ vai trò rường cột của triều đình, việc dựng nên một lầu gác mang tên sao Khuê ngay giữa trung tâm giáo dục quốc gia mang ý nghĩa chính trị và văn hóa sâu sắc. Đó là lời khẳng định của vương triều về vị thế tối cao của đạo học: tri thức không chỉ phục vụ việc cai trị, mà còn được đặt ngang tầm với những vì sao sáng trên bầu trời, soi đường cho vận mệnh quốc gia.
 
-<GraphicSlot type="zoom" title="Từ ô cửa sổ tròn ra toàn cảnh Khuê Văn Các" idea="Ban đầu là cận cảnh ô cửa sổ tròn, các nan gỗ tỏa ra trên nền tối. Khi cuộn, khung nhìn rộng dần: lộ tầng gác rồi toàn bộ Khuê Văn Các. Đoạn ý nghĩa sao Khuê hiện khi cận cảnh; đoạn kiến trúc và vai trò hiện khi ra toàn cảnh." />
+</KVCZoom>
+
 
 Được dựng vào năm 1805 dưới triều Nguyễn trên nền không gian Văn Miếu thời Lý, Khuê Văn Các dần bước ra khỏi ranh giới của một công trình kiến trúc. Hình ảnh gác xuất hiện trang trọng trên tem bưu chính, ấn phẩm văn hóa và trở thành hình ảnh quen thuộc gắn với Hà Nội.
 
@@ -39,11 +43,7 @@ Trong thời đại xưa, khi nho học giữ vai trò rường cột của tri�
 
 Mỗi tấm bia là một tác phẩm nghệ thuật và sử liệu hoàn chỉnh, thường được bố cục theo ba phần rõ rệt từ trên xuống dưới:
 
-- **Trán bia:** Phần đỉnh bia hình vòm cung, chạm khắc tinh xảo các họa tiết mang tính biểu tượng như lưỡng long chầu nhật nguyệt, mây lửa hoặc hoa lá, thể hiện sự tôn nghiêm và khát vọng vươn tới ánh sáng tri thức.
-- **Bài ký (Văn bia):** Nằm ở phần thân trên, do các đại thần, danh nho đương thời biên soạn. Nội dung ghi lại bối cảnh lịch sử của khoa thi, quy chế tuyển chọn, danh sách các quan giám khảo và gửi gắm tư tưởng giáo dục của triều đình.
-- **Danh sách Tiến sĩ:** Nằm ở phần thân dưới, khắc rõ họ tên, chức tước, học vị (Đệ nhất giáp, Đệ nhị giáp, Đệ tam giáp) và quê quán của từng người đỗ đạt trong khoa thi đó.
-
-<GraphicSlot type="interactive" title="Giải phẫu một tấm bia" idea="Ảnh bia trên lưng rùa (đã tách nền) cố định giữa màn hình. Khi cuộn, khung sáng chạy từ trán bia → bài ký → danh sách Tiến sĩ → rùa đá, mỗi vùng hiện đoạn text tương ứng và nhãn giá trị (nghệ thuật, tư liệu, lịch sử)." />
+<BiaAnatomy />
 
 ### Vì sao bia đá được đặt trên lưng rùa?
 
@@ -59,7 +59,6 @@ Bộ bia hội tụ giá trị trên nhiều phương diện: là tư liệu l�
 
 Với những giá trị độc bản ấy, năm 2010, 82 bia Tiến sĩ tại Văn Miếu – Quốc Tử Giám đã được UNESCO ghi danh là Di sản tư liệu thế giới thuộc Chương trình Ký ức Thế giới (và chính thức được công nhận toàn cầu năm 2011). Điều đặc biệt nhất là toàn bộ 82 tấm bia vẫn đứng nguyên tại vị trí ban đầu suốt hàng trăm năm, cho phép người hôm nay được chạm vào lịch sử ngay giữa không gian nơi nó từng diễn ra.
 
-<Photo src={imgStela} alt="Bia Tiến sĩ đặt trên lưng rùa đá trong nhà bia" caption="Bia Tiến sĩ khoa Bính Tuất, niên hiệu Cảnh Hưng 27 (1766)" credit="Trung tâm Hoạt động Văn hóa Khoa học Văn Miếu – Quốc Tử Giám" />
 
 ## Giếng Thiên Quang, tấm gương soi trời và đất
 

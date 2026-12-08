@@ -1,0 +1,112 @@
+---
+/**
+ * P1 · Bản đồ dời đô (minh họa, không theo tỉ lệ): Hoa Lư → Đại La (Thăng Long), năm 1010.
+ * Cuộn qua: đường vàng vẽ dần từ Hoa Lư lên Thăng Long, biểu tượng kinh thành chạy theo đường.
+ */
+---
+
+<section class="doido" aria-label="Bản đồ dời đô từ Hoa Lư ra Thăng Long năm 1010" data-doido>
+  <div class="map">
+    <svg viewBox="0 0 600 520" role="img" aria-labelledby="doido-t">
+      <title id="doido-t">Bản đồ minh họa: dời đô từ Hoa Lư ra Thăng Long năm 1010</title>
+      <defs>
+        <pattern id="doido-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="#9ab3b8" stroke-width="1.2" opacity="0.55" />
+        </pattern>
+      </defs>
+      <!-- Biển -->
+      <path d="M600 60 L520 90 Q480 150 500 210 Q470 280 430 330 Q420 400 380 450 Q360 490 330 520 L600 520 Z" fill="url(#doido-hatch)" />
+      <path class="coast" d="M520 90 Q480 150 500 210 Q470 280 430 330 Q420 400 380 450 Q360 490 330 520" />
+      <text x="530" y="400" class="lbl sea">Biển Đông</text>
+      <!-- Núi (vùng đồi núi phía tây, núi đá vôi quanh Hoa Lư) -->
+      <g class="mts">
+        <path d="M40 120 l18 -26 l18 26 M70 150 l22 -32 l22 32 M30 210 l16 -22 l16 22 M110 90 l16 -24 l16 24" />
+        <path d="M230 380 l10 -22 l10 22 M250 400 l12 -26 l12 26 M270 382 l9 -20 l9 20 M215 410 l10 -20 l10 20 M300 420 l8 -18 l8 18" />
+      </g>
+      <!-- Sông Hồng & sông Đáy -->
+      <path class="river" d="M20 40 Q120 80 200 120 Q270 150 320 175 Q380 210 420 260 Q450 300 470 330" />
+      <text x="140" y="74" class="lbl river-lbl" transform="rotate(24 140 74)">Sông Hồng</text>
+      <path class="river thin" d="M300 190 Q290 260 300 330 Q310 380 340 430" />
+      <!-- Đường dời đô -->
+      <path class="route-bg" d="M330 405 Q300 330 315 260 Q322 215 336 176" />
+      <path class="route" data-route d="M330 405 Q300 330 315 260 Q322 215 336 176" />
+      <!-- Hai điểm -->
+      <g class="pt from"><circle cx="330" cy="405" r="7" /><text x="346" y="412" class="lbl city">Hoa Lư</text></g>
+      <g class="pt to" data-to><circle cx="336" cy="176" r="9" /><circle cx="336" cy="176" r="18" class="halo" /><text x="356" y="170" class="lbl city">Thăng Long</text><text x="356" y="190" class="lbl small">(thành Đại La)</text></g>
+      <!-- Biểu tượng kinh thành di chuyển -->
+      <g class="citadel" data-citadel transform="translate(330 405)">
+        <path d="M-14 4 h28 v8 h-28z M-11 -2 h22 v6 h-22z M-7 -9 h14 l4 7 h-22z M-2 12 v-6 h4 v6" />
+      </g>
+      <!-- La bàn -->
+      <g class="compass" transform="translate(70 450)">
+        <circle r="26" /><path d="M0 -22 L6 0 L0 22 L-6 0 Z" /><text y="-32" class="lbl small" text-anchor="middle">B</text>
+      </g>
+      <text x="300" y="505" class="lbl small" text-anchor="middle">Bản đồ minh họa, không theo tỉ lệ</text>
+    </svg>
+  </div>
+
+  <div class="caption">
+    <p class="year">1010</p>
+    <p class="cap-title">Dời đô ra Thăng Long</p>
+    <p>Vua Lý Thái Tổ dời đô từ Hoa Lư ra Đại La và đặt tên là Thăng Long, mở ra thời kỳ xây dựng bộ máy nhà nước quy củ, nơi Nho học dần có chỗ đứng.</p>
+    <p class="hint" aria-hidden="true">Cuộn để đi theo đường dời đô ↓</p>
+  </div>
+</section>
+
+<script>
+  import { gsap, reducedMotion } from "../../scripts/motion";
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>("[data-doido]");
+    if (!root) return;
+    const route = root.querySelector<SVGPathElement>("[data-route]")!;
+    const citadel = root.querySelector<SVGGElement>("[data-citadel]")!;
+    const len = route.getTotalLength();
+    route.style.strokeDasharray = `${len}`;
+    const place = (t: number) => {
+      route.style.strokeDashoffset = `${len * (1 - t)}`;
+      const p = route.getPointAtLength(len * t);
+      citadel.setAttribute("transform", `translate(${p.x} ${p.y})`);
+      root.classList.toggle("arrived", t > 0.98);
+    };
+    if (reducedMotion()) return place(1);
+    place(0);
+    const s = { t: 0 };
+    gsap.to(s, {
+      t: 1, ease: "none",
+      scrollTrigger: { trigger: root, start: "top 70%", end: "bottom 60%", scrub: 0.8 },
+      onUpdate: () => place(s.t),
+    });
+  });
+</script>
+
+<style>
+  .doido {
+    width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto;
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-6); align-items: center;
+  }
+  .map { background: #f3e6d2; border-radius: 8px; box-shadow: inset 0 0 0 1px #e0ccb0, var(--shadow-photo); padding: var(--space-3); }
+  svg { width: 100%; }
+  .coast { fill: none; stroke: #7d9aa0; stroke-width: 1.5; }
+  .mts path { fill: none; stroke: #8b6d55; stroke-width: 1.4; stroke-linejoin: round; }
+  .river { fill: none; stroke: #6f9fb0; stroke-width: 5; stroke-linecap: round; opacity: 0.8; }
+  .river.thin { stroke-width: 2.5; }
+  .route-bg { fill: none; stroke: rgb(158 14 24 / 0.18); stroke-width: 4; stroke-dasharray: 2 8; stroke-linecap: round; }
+  .route { fill: none; stroke: var(--gold); stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 0 4px rgb(204 158 74 / 0.8)); }
+  .pt circle { fill: var(--crimson); stroke: #fff; stroke-width: 2; }
+  .pt .halo { fill: none; stroke: var(--gold); stroke-width: 2; opacity: 0; transform-origin: 336px 176px; }
+  .arrived .halo { animation: halo 1.6s ease-out infinite; }
+  @keyframes halo { from { opacity: 0.9; scale: 0.6; } to { opacity: 0; scale: 1.6; } }
+  .citadel path { fill: var(--crimson-deep); stroke: var(--gold); stroke-width: 1; }
+  .compass circle { fill: none; stroke: #8b6d55; } .compass path { fill: #8b6d55; }
+  .lbl { font-family: var(--font-body); font-size: 13px; fill: #5a463c; }
+  .city { font-family: var(--font-display); font-size: 22px; font-weight: 600; fill: var(--crimson-deep); }
+  .small { font-size: 11px; opacity: 0.8; }
+  .sea { font-style: italic; fill: #4f6f78; font-size: 15px; }
+  .river-lbl { font-style: italic; fill: #4f7f90; }
+
+  .year { font-family: var(--font-display); font-size: clamp(4rem, 2rem + 6vw, 7rem); line-height: 0.9; color: var(--gold); font-weight: 600; }
+  .cap-title { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--crimson); font-weight: 600; margin: 0.4rem 0 0.6rem; }
+  .caption p:not(.year):not(.cap-title) { font-size: var(--fs-sm); color: var(--text-muted); }
+  .hint { margin-top: 1rem; font-size: var(--fs-xs) !important; letter-spacing: 0.15em; text-transform: uppercase; color: var(--crimson) !important; }
+  @media (max-width: 800px) { .doido { grid-template-columns: 1fr; } }
+</style>

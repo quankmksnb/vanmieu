@@ -1,0 +1,131 @@
+---
+/**
+ * P1 · Trực quan hóa 82 bia Tiến sĩ (khoa thi 1442–1779).
+ * Số liệu theo tài liệu nhóm: 13 bia Lê sơ · 1 bia Mạc · 68 bia Lê Trung Hưng
+ * (trong đó 25 bia dựng năm 1653 và 21 bia dựng năm 1717).
+ * Cuộn tới: từng bia sáng dần, bộ đếm chạy 1 → 82. Bấm nhóm ở chú giải để làm nổi nhóm đó.
+ */
+const groups = [
+  { key: "leso", label: "Lê sơ", n: 13, note: "13 bia" },
+  { key: "mac", label: "Mạc", n: 1, note: "1 bia" },
+  { key: "y1653", label: "Lê Trung Hưng · dựng năm 1653", n: 25, note: "25 bia" },
+  { key: "y1717", label: "Lê Trung Hưng · dựng năm 1717", n: 21, note: "21 bia" },
+  { key: "lth", label: "Lê Trung Hưng · các đợt khác", n: 22, note: "22 bia" },
+];
+const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
+---
+
+<section class="bia82" aria-label="82 bia Tiến sĩ theo triều đại" data-bia82>
+  <div class="head">
+    <p class="count" aria-hidden="true"><span data-count>0</span><small>/82</small></p>
+    <div>
+      <p class="title">bia Tiến sĩ còn lại tại Văn Miếu</p>
+      <p class="range">Ghi danh các khoa thi từ năm <strong>1442</strong> đến năm <strong>1779</strong></p>
+    </div>
+  </div>
+
+  <ol class="grid" data-grid>
+    {stelae.map((k, i) => <li class:list={["st", k]} title={`Bia ${i + 1}`} />)}
+  </ol>
+
+  <ul class="legend" aria-label="Chú giải">
+    {
+      groups.map((g) => (
+        <li>
+          <button data-focus={g.key} aria-pressed="false">
+            <span class:list={["sw", g.key]} aria-hidden="true" />
+            <span>{g.label}</span>
+            <strong>{g.note}</strong>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="foot">
+    68 trên 82 bia thuộc thời Lê Trung Hưng, với hai đợt dựng lớn vào năm 1653 và 1717. Bấm vào chú giải để làm nổi từng nhóm.
+  </p>
+</section>
+
+<script>
+  import { gsap, reducedMotion } from "../../scripts/motion";
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>("[data-bia82]");
+    if (!root) return;
+    const sts = root.querySelectorAll<HTMLElement>(".st");
+    const counter = root.querySelector<HTMLElement>("[data-count]")!;
+
+    const legend = [...root.querySelectorAll<HTMLButtonElement>("[data-focus]")];
+    legend.forEach((b) =>
+      b.addEventListener("click", () => {
+        const on = b.getAttribute("aria-pressed") !== "true";
+        legend.forEach((x) => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", String(on));
+        root.dataset.focus = on ? b.dataset.focus : "";
+      }),
+    );
+
+    if (reducedMotion()) {
+      counter.textContent = "82";
+      sts.forEach((s) => s.classList.add("on"));
+      return;
+    }
+    const state = { n: 0 };
+    gsap.to(state, {
+      n: 82,
+      ease: "none",
+      scrollTrigger: { trigger: root.querySelector("[data-grid]"), start: "top 80%", end: "bottom 45%", scrub: 0.6 },
+      onUpdate: () => {
+        const n = Math.round(state.n);
+        counter.textContent = String(n);
+        sts.forEach((s, i) => s.classList.toggle("on", i < n));
+      },
+    });
+  });
+</script>
+
+<style>
+  .bia82 {
+    width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto; padding: var(--space-6);
+    background: var(--obsidian); color: var(--ivory); border-radius: 8px; box-shadow: var(--shadow-photo);
+    --c-leso: #8a6a52; --c-mac: #6f8fa0; --c-1653: var(--gold); --c-1717: #e6c788; --c-lth: #b23a3a;
+  }
+  .head { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-5); }
+  .count { font-family: var(--font-display); font-size: clamp(4rem, 2rem + 6vw, 7rem); line-height: 0.9; color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 2.2ch; }
+  .count small { font-size: 0.35em; color: rgb(247 235 224 / 0.5); }
+  .title { font-family: var(--font-display); font-size: var(--fs-h3); }
+  .range { font-size: var(--fs-sm); opacity: 0.75; }
+  .range strong { color: var(--gold-light); }
+
+  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(21, 1fr); gap: 6px; }
+  .st {
+    aspect-ratio: 3 / 5; border-radius: 40% 40% 3px 3px / 26% 26% 3px 3px; position: relative;
+    background: rgb(247 235 224 / 0.08); border: 1px solid rgb(247 235 224 / 0.12);
+    transition: background 0.35s, transform 0.35s var(--ease-out), opacity 0.3s, box-shadow 0.35s;
+  }
+  .st::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -5px; height: 4px; border-radius: 50%; background: rgb(247 235 224 / 0.12); }
+  .st.on { transform: translateY(-3px); }
+  .st.on.leso { background: var(--c-leso); }
+  .st.on.mac { background: var(--c-mac); }
+  .st.on.y1653 { background: var(--c-1653); box-shadow: 0 0 12px rgb(204 158 74 / 0.6); }
+  .st.on.y1717 { background: var(--c-1717); box-shadow: 0 0 12px rgb(230 199 136 / 0.5); }
+  .st.on.lth { background: var(--c-lth); }
+
+  [data-focus="leso"] .st:not(.leso), [data-focus="mac"] .st:not(.mac), [data-focus="y1653"] .st:not(.y1653),
+  [data-focus="y1717"] .st:not(.y1717), [data-focus="lth"] .st:not(.lth) { opacity: 0.15; }
+
+  .legend { list-style: none; padding: 0; margin-top: var(--space-5); display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .legend button {
+    display: inline-flex; align-items: center; gap: 0.5rem; background: rgb(247 235 224 / 0.06); border: 1px solid rgb(247 235 224 / 0.15);
+    border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.8rem; color: inherit;
+  }
+  .legend button[aria-pressed="true"] { border-color: var(--gold); background: rgb(204 158 74 / 0.18); }
+  .legend strong { color: var(--gold-light); font-weight: 600; }
+  .sw { width: 10px; height: 14px; border-radius: 40% 40% 2px 2px; }
+  .sw.leso { background: var(--c-leso); } .sw.mac { background: var(--c-mac); } .sw.y1653 { background: var(--c-1653); }
+  .sw.y1717 { background: var(--c-1717); } .sw.lth { background: var(--c-lth); }
+  .foot { margin-top: var(--space-4); font-size: var(--fs-sm); opacity: 0.75; }
+  @media (max-width: 700px) {
+    .bia82 { padding: var(--space-5) var(--space-4); }
+    .grid { grid-template-columns: repeat(11, 1fr); gap: 4px; }
+  }
+</style>
