@@ -1,3 +1,6 @@
+import FlipCards from "../../components/graphics/FlipCards.astro";
+import Timeline from "../../components/graphics/Timeline.astro";
+import CompareVMQTG from "../../components/graphics/CompareVMQTG.astro";
 import Photo from "../../components/Photo.astro";
 import Quote from "../../components/Quote.astro";
 import GraphicSlot from "../../components/GraphicSlot.astro";
@@ -22,7 +25,7 @@ Sáu năm sau, năm 1076, vua Lý Nhân Tông cho lập Quốc Tử Giám ngay p
 
 Cần phân biệt rõ hai công trình này. Văn Miếu là nơi thờ tự, tôn vinh đạo học. Quốc Tử Giám là nơi giảng dạy. Một nơi giữ đạo, một nơi truyền đạo, đặt liền nhau trên cùng một trục không gian, rồi dần hợp thành một quần thể thống nhất mang tên Văn Miếu – Quốc Tử Giám.
 
-<GraphicSlot type="infographic" title="Văn Miếu và Quốc Tử Giám: nơi thờ và nơi học" idea="Hai cột đối xứng, hai nửa màu khác nhau: Văn Miếu = nơi thờ, Quốc Tử Giám = nơi học; mỗi cột có năm lập, người lập, vai trò." />
+<CompareVMQTG />
 
 ## Dưới thời Trần: cánh cửa rộng mở
 
@@ -30,7 +33,12 @@ Sang thời Trần, Quốc Tử Giám đổi tên thành Quốc Học Viện. N�
 
 Thời Trần cũng gắn với hình ảnh một người thầy lớn: Chu Văn An. Ông được cử làm Tư nghiệp Quốc Tử Giám và trực tiếp dạy các hoàng tử dưới triều vua Trần Minh Tông. Năm 1370, sau khi ông qua đời, vua Trần Nghệ Tông cho thờ ông ở Văn Miếu, bên cạnh Khổng Tử. Từ đó, Văn Miếu không chỉ tôn vinh bậc thánh hiền xa xưa mà còn ghi nhớ người thầy của chính đất nước mình.
 
-<GraphicSlot type="timeline" title="Timeline thời Trần: 1236 · 1253 · 1281 · 1370" idea="Thanh thời gian các mốc năm; rê chuột (hoặc chạm) vào năm nào hiện nội dung năm đó." />
+<Timeline label="Các mốc giáo dục thời Trần" items={[
+  { year: "1236", title: "Quốc Học Viện", text: "Quốc Tử Giám đổi tên thành Quốc Học Viện. Triều đình cử Phạm Ứng Thần làm Tri thư Quốc Học Viện, trông nom việc học của con em quan văn." },
+  { year: "1253", title: "Mở cửa cho nho sĩ cả nước", text: "Nhà vua xuống chiếu cho các nho sĩ trong nước đến Quốc Học Viện nghe giảng Tứ thư, Lục kinh. Từ trường của con em quý tộc, nơi này thành trung tâm học tập của cả giới nho sĩ." },
+  { year: "1281", title: "Nhà học ở Thiên Trường", text: "Triều đình lập thêm nhà học ở phủ Thiên Trường, kinh đô thứ hai của nhà Trần." },
+  { year: "1370", title: "Thờ thầy Chu Văn An", text: "Sau khi Chu Văn An qua đời, vua Trần Nghệ Tông cho thờ ông ở Văn Miếu, bên cạnh Khổng Tử: Văn Miếu ghi nhớ người thầy của chính đất nước mình." },
+]} />
 
 ## Thời Lê: khi tên người tài khắc vào đá
 
@@ -64,4 +72,11 @@ Trong hệ thống khoa cử, Quốc Tử Giám nối với những chặng cao 
 
 Có thể nói, Văn Miếu – Quốc Tử Giám vừa là nơi đào tạo nhân tài, vừa là nơi tôn vinh người học giỏi và người thầy mẫu mực. Chính sự gắn kết giữa học, thi và vinh danh ấy làm nên chiều sâu của di tích.
 
-<GraphicSlot type="flipcards" title="Bộ máy Quốc Tử Giám" idea="Thẻ lật các chức danh: Tế tửu, Tư nghiệp, Giáo thụ, Trực giảng, Bác sĩ, Trợ giáo. Mặt trước tên chức vụ, mặt sau vai trò." />
+<FlipCards label="Bộ máy giảng dạy của Quốc Tử Giám" columns={3} cards={[
+  { front: "Tế tửu", sub: "≈ hiệu trưởng", back: "Chức quan đứng đầu Quốc Tử Giám (tương đương như hiệu trưởng ngày nay), có nhiệm vụ trông coi Văn Miếu, rèn tập sĩ tử, đào tạo nhân tài, hàng tháng theo định kỳ cho học trò tập làm văn để gây dựng nhân tài." },
+  { front: "Tư nghiệp", sub: "≈ hiệu phó", back: "Là chức quan thứ hai (tương đương như hiệu phó), giúp Tế tửu trong việc rèn tập sĩ tử." },
+  { front: "Giáo thụ", sub: "giảng dạy", back: "Là quan chịu trách nhiệm giảng dạy tại Quốc Tử Giám, giúp Tư nghiệp khảo học trò trong các kỳ khảo hạch tại Giám." },
+  { front: "Trực giảng", sub: "trợ giảng", back: "Là học quan trợ giúp cho Giáo thụ giảng tập cho Giám sinh (học trò trường Giám)." },
+  { front: "Bác sĩ", sub: "truyền thụ kinh nghĩa", back: "Do người thông kinh nghĩa đảm nhiệm, truyền thụ cho học sinh." },
+  { front: "Trợ giáo", sub: "giúp Bác sĩ", back: "Là học quan giúp Quốc Tử Giám Bác sĩ truyền thụ Nho học." },
+]} />

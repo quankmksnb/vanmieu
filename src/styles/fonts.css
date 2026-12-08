@@ -9,3 +9,13 @@
 @import "@fontsource/cormorant-garamond/600.css";
 @import "@fontsource/cormorant-garamond/500-italic.css";
 @import "@fontsource/dancing-script/500.css";
+
+/* Chữ Hán thư pháp cho phần xin chữ: subset 4 chữ 智 達 福 心 (LXGW WenKai TC, OFL), ~2,4 KB */
+@font-face {
+  font-family: "LXGW WenKai TC";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/wenkai-4chars.woff2") format("woff2");
+  unicode-range: U+5FC3, U+667A, U+798F, U+9054;
+}

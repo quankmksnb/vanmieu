@@ -1,0 +1,71 @@
+---
+/** Thẻ lật: mặt trước tên, mặt sau ý nghĩa. Bấm / Enter / Space để lật. Dùng chung. */
+interface Card { front: string; sub?: string; back: string; han?: string }
+interface Props { cards: Card[]; label: string; hint?: string; columns?: number }
+const { cards, label, hint = "Chạm vào thẻ để lật", columns = 3 } = Astro.props;
+---
+
+<section class="flip" aria-label={label} style={`--cols:${columns}`}>
+  <p class="hint">{hint}</p>
+  <ul class="grid">
+    {
+      cards.map((c, i) => (
+        <li data-reveal data-reveal-delay={i * 80}>
+          <button class="card" aria-pressed="false" data-flip>
+            <span class="face front">
+              {c.han && <span class="han" aria-hidden="true">{c.han}</span>}
+              <span class="name">{c.front}</span>
+              {c.sub && <span class="sub">{c.sub}</span>}
+              <span class="turn" aria-hidden="true">↻</span>
+            </span>
+            <span class="face back">{c.back}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLButtonElement>("[data-flip]").forEach((b) => {
+      if (b.dataset.bound) return;
+      b.dataset.bound = "1";
+      b.addEventListener("click", () => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")));
+    });
+  });
+</script>
+
+<style>
+  .flip { width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto; }
+  .hint { text-align: center; font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); margin-bottom: var(--space-4); }
+  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--space-5); }
+  .card {
+    position: relative; width: 100%; min-height: 15rem; border: 0; padding: 0; background: none;
+    perspective: 1000px; text-align: left;
+  }
+  .face {
+    position: absolute; inset: 0; border-radius: 6px; padding: var(--space-5);
+    backface-visibility: hidden; transition: transform 0.7s var(--ease-out);
+    display: flex; flex-direction: column; justify-content: center;
+    box-shadow: var(--shadow-photo);
+  }
+  .front {
+    background: linear-gradient(160deg, var(--crimson), var(--crimson-deep)); color: var(--ivory);
+    border: 1px solid rgb(204 158 74 / 0.5); align-items: center; text-align: center; overflow: hidden;
+  }
+  .front::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgb(204 158 74 / 0.45); border-radius: 3px; }
+  .han { position: absolute; font-family: "LXGW WenKai TC", serif; font-size: 7rem; opacity: 0.1; }
+  .name { position: relative; font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
+  .sub { position: relative; font-size: var(--fs-xs); letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); margin-top: 0.5rem; }
+  .turn { position: absolute; right: 16px; bottom: 12px; color: var(--gold); font-size: 1.1rem; }
+  .back {
+    background: #fbf4ea; color: var(--ink); transform: rotateY(180deg); font-size: var(--fs-sm); line-height: 1.6;
+    border-top: 3px solid var(--gold);
+  }
+  .card[aria-pressed="true"] .front { transform: rotateY(-180deg); }
+  .card[aria-pressed="true"] .back { transform: rotateY(0deg); }
+  .card:hover .front { box-shadow: 0 14px 34px rgb(60 10 10 / 0.35); }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .card { min-height: 12rem; } }
+</style>

@@ -1,3 +1,4 @@
+import FlipCards from "../../components/graphics/FlipCards.astro";
 import Photo from "../../components/Photo.astro";
 import Quote from "../../components/Quote.astro";
 import GraphicSlot from "../../components/GraphicSlot.astro";
@@ -83,6 +84,10 @@ Qua từng lớp kiến trúc, từng dòng chữ khắc trên đá, Văn Miếu
 - **Đạo lý tôn sư trọng đạo:** Đề cao vị thế của người thầy và nghĩa tình thầy trò, biểu hiện rõ nét qua việc tôn thờ danh sư Chu Văn An ngay tại chốn tôn nghiêm bậc nhất.
 - **Tư tưởng trọng dụng nhân tài:** Khẳng định người tài đức là nền tảng sức mạnh của quốc gia, lấy việc ghi danh và vinh danh làm động lực khích lệ muôn đời.
 
-<GraphicSlot type="flipcards" title="Ba giá trị tinh thần" idea="Ba thẻ lật: Hiếu học, Tôn sư trọng đạo, Trọng dụng nhân tài; bấm vào mỗi thẻ để đọc ý nghĩa." />
+<FlipCards label="Ba giá trị tinh thần được trao truyền" columns={3} cards={[
+  { front: "Hiếu học", han: "智", back: "Coi tri thức là con đường chân chính nhất để lập thân, mở mang trí tuệ và phụng sự cộng đồng." },
+  { front: "Tôn sư trọng đạo", han: "心", back: "Đề cao vị thế của người thầy và nghĩa tình thầy trò, biểu hiện rõ nét qua việc tôn thờ danh sư Chu Văn An ngay tại chốn tôn nghiêm bậc nhất." },
+  { front: "Trọng dụng nhân tài", han: "達", back: "Khẳng định người tài đức là nền tảng sức mạnh của quốc gia, lấy việc ghi danh và vinh danh làm động lực khích lệ muôn đời." },
+]} />
 
 Những giá trị ấy chưa bao giờ ngủ yên trong quá khứ. Chúng vẫn hiện hữu sống động qua từng mùa thi, từng nét bút khai xuân và trong ánh mắt tìm tòi của thế hệ trẻ hôm nay — mở ra nhịp sống đương đại của di tích giữa lòng Thủ đô.

@@ -1,0 +1,45 @@
+---
+/** P5 · Website (khung laptop) và fanpage (khung điện thoại) của Văn Miếu – Quốc Tử Giám. */
+import { Picture } from "astro:assets";
+import web from "../../assets/img/p5/website-van-mieu.jpg";
+import fb from "../../assets/img/p5/fanpage-van-mieu.jpg";
+---
+
+<section class="devices" aria-label="Website và fanpage của Văn Miếu – Quốc Tử Giám">
+  <figure class="laptop" data-reveal>
+    <div class="screen">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>vanmieu.gov.vn</span></div>
+      <Picture src={web} alt="Trang chủ website chính thức Văn Miếu – Quốc Tử Giám" formats={["avif", "webp"]} widths={[600, 1000, 1400]} sizes="(max-width: 800px) 90vw, 760px" />
+    </div>
+    <div class="base" aria-hidden="true"></div>
+    <figcaption><strong>Website</strong> · tra cứu lịch sử, tham quan, chương trình giáo dục di sản</figcaption>
+  </figure>
+  <figure class="browser" data-reveal data-reveal-delay="200">
+    <div class="screen">
+      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>facebook.com</span></div>
+      <Picture src={fb} alt="Fanpage Facebook Di tích Văn Miếu – Quốc Tử Giám" formats={["avif", "webp"]} widths={[500, 900, 1300]} sizes="(max-width: 800px) 90vw, 440px" />
+    </div>
+    <figcaption><strong>Fanpage</strong> · cập nhật hoạt động, sự kiện hằng ngày</figcaption>
+  </figure>
+  <p class="credit">Ảnh chụp màn hình: vanmieu.gov.vn và fanpage Di tích Văn Miếu – Quốc Tử Giám</p>
+</section>
+
+<style>
+  .devices {
+    width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto;
+    display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--space-6); align-items: end;
+  }
+  figure { margin: 0; }
+  figcaption { margin-top: 0.8rem; font-size: var(--fs-sm); color: var(--text-muted); text-align: center; }
+  figcaption strong { color: var(--crimson); }
+  .screen { border: 10px solid #1d1b22; border-bottom-width: 14px; border-radius: 12px 12px 0 0; background: #1d1b22; overflow: hidden; }
+  .chrome { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #2b2931; color: #aaa; font-size: 0.7rem; }
+  .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+  .chrome span { margin-left: 8px; background: #1d1b22; padding: 2px 10px; border-radius: 10px; }
+  .screen :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  .base { height: 14px; margin: 0 -5%; background: linear-gradient(#cfcfd4, #9a9aa2); border-radius: 0 0 14px 14px; }
+  .browser .screen { border-width: 6px; border-radius: 10px; box-shadow: var(--shadow-photo); }
+  .browser .screen :global(img) { aspect-ratio: 16 / 10; object-position: center top; background: #fff; object-fit: contain; }
+  .credit { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--text-muted); text-align: center; }
+  @media (max-width: 760px) { .devices { grid-template-columns: 1fr; } }
+</style>

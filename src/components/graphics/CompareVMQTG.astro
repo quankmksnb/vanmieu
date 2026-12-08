@@ -1,0 +1,77 @@
+---
+/** P1 · Infographic so sánh: Văn Miếu (nơi thờ) – Quốc Tử Giám (nơi học). Số liệu theo nội dung Phần 1. */
+const cols = [
+  {
+    key: "vm", name: "Văn Miếu", han: "文廟", role: "Nơi thờ",
+    year: "1070", king: "Vua Lý Thánh Tông",
+    lines: ["Thờ Khổng Tử, Chu Công, Tứ phối", "Vẽ tranh 72 vị hiền triết", "Định lệ cúng tế bốn mùa"],
+    motto: "Giữ đạo",
+  },
+  {
+    key: "qtg", name: "Quốc Tử Giám", han: "國子監", role: "Nơi học",
+    year: "1076", king: "Vua Lý Nhân Tông",
+    lines: ["Lập ngay phía sau Văn Miếu", "Ban đầu cho hoàng thái tử, con em quyền quý", "Thường được xem là trường đại học đầu tiên"],
+    motto: "Truyền đạo",
+  },
+];
+---
+
+<section class="compare" aria-label="So sánh Văn Miếu và Quốc Tử Giám">
+  {
+    cols.map((c, i) => (
+      <div class:list={["col", c.key]} data-reveal data-reveal-delay={i * 150}>
+        <p class="han" aria-hidden="true">{c.han}</p>
+        <p class="role">{c.role}</p>
+        <h4>{c.name}</h4>
+        <dl>
+          <div><dt>Năm lập</dt><dd class="year">{c.year}</dd></div>
+          <div><dt>Người lập</dt><dd>{c.king}</dd></div>
+        </dl>
+        <ul>{c.lines.map((l) => <li>{l}</li>)}</ul>
+        <p class="motto">{c.motto}</p>
+      </div>
+    ))
+  }
+  <div class="axis" aria-hidden="true">
+    <span>Cùng một trục không gian</span>
+  </div>
+</section>
+
+<style>
+  .compare {
+    position: relative; width: min(100% - 2.5rem, 60rem); margin: var(--space-7) auto;
+    display: grid; grid-template-columns: 1fr 1fr; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-photo);
+  }
+  .col { position: relative; padding: var(--space-6) var(--space-6) var(--space-7); overflow: hidden; }
+  .vm { background: var(--crimson-deep); color: var(--ivory); }
+  .qtg { background: #fbf4ea; color: var(--ink); }
+  .han {
+    position: absolute; right: -0.1em; top: -0.15em; font-size: 7rem; line-height: 1; opacity: 0.09;
+    font-family: "LXGW WenKai TC", serif; pointer-events: none;
+  }
+  .role { font-size: var(--fs-xs); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .qtg .role { color: var(--crimson); }
+  h4 { font-size: var(--fs-h2); margin: 0.2rem 0 1.2rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); margin-bottom: 1.2rem; }
+  dt { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.7; }
+  dd { margin: 0; font-weight: 500; }
+  .year { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--gold); font-weight: 600; }
+  .qtg .year { color: var(--crimson); }
+  ul { list-style: none; padding: 0; display: grid; gap: 0.5rem; font-size: var(--fs-sm); }
+  li { padding-left: 1.1rem; position: relative; }
+  li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 0.6rem; top: 0.45em; }
+  .motto { margin-top: 1.4rem; font-family: var(--font-display); font-style: italic; font-size: 1.6rem; }
+  .axis {
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; translate: -1px 0;
+    background: repeating-linear-gradient(to bottom, var(--gold) 0 8px, transparent 8px 14px);
+  }
+  .axis span {
+    position: absolute; left: 50%; bottom: 0.8rem; translate: -50% 0; white-space: nowrap;
+    background: var(--gold); color: var(--obsidian); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem; border-radius: 999px; font-weight: 600;
+  }
+  @media (max-width: 700px) {
+    .compare { grid-template-columns: 1fr; }
+    .axis { display: none; }
+  }
+</style>
