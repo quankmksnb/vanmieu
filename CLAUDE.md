@@ -53,10 +53,39 @@ Làm một website truyền thông dạng **MegaStory** (siêu tác phẩm số)
 - [ ] Trang / mục **Nhóm thực hiện & phân công**
 - [ ] Deploy có link xem công khai
 
+## Kế hoạch
+
+Làm theo [PLAN.md](PLAN.md) (chia giai đoạn 0 → 7). Plan mới hoặc plan sửa đổi luôn lưu vào repo (PLAN.md), không chỉ để ngoài dự án. Xong giai đoạn nào thì đánh dấu trong PLAN.md.
+
 ## Quy tắc Git
+
+- Thư mục `docs/` (docx của nhóm, đề bài) chỉ để ở máy, đã nằm trong `.gitignore`, không đưa lên git.
 
 - Commit chỉ để user là author. **Không** thêm `Co-Authored-By: Claude` hay bất kỳ dòng attribution nào của Claude vào commit message / PR.
 
+## Brief từ nhóm (tóm tắt docs/văn miếu1–7.docx)
+
+Nhóm viết nội dung + ý tưởng đồ họa; user dựng web. Tên tác phẩm: **"Văn Miếu – Quốc Tử Giám: Dòng chảy tri thức và sức sống di sản"**.
+
+**Đã chốt (2026-12-08):**
+- Giao diện theo **mẫu 2: đỏ crimson + giấy ivory** (giấy xé mép, ảnh polaroid, chữ viết tay, họa tiết mây). Bảng màu: Crimson `#9E0E18`, Gold `#CC9E4A`, Ivory `#F7EBE0`, Obsidian `#171721`, Navy `#0A1D4B` (navy chỉ dùng phụ, giảm độ đậm cho bớt ngả đen).
+- Cấu trúc: **trang chủ (cover + mục lục 5 phần) + 5 trang riêng**, có nút trước/sau.
+- Stack: **Astro 5 (web tĩnh) + GSAP/ScrollTrigger + Lenis**, deploy **Vercel**, ưu tiên tải trang mượt (chi tiết trong [PLAN.md](PLAN.md)).
+- Phần 2, 5 lớp sân: **hiệu ứng đi sâu xuyên qua từng cổng** khi cuộn + sơ đồ mặt bằng nhỏ; thêm nút mở tour 360° vr360 nếu nhúng được.
+
+**Cover:** chữ "VĂN MIẾU" cực lớn phía sau Khuê Văn Các, có chuyển động và phát sáng → nút "Watch now" ở cửa → cuộn xuống hiện mục lục 5 phần.
+
+**Đồ họa từng phần (theo ý nhóm):**
+1. Nguồn gốc & lịch sử: bản đồ dời đô Hoa Lư → Thăng Long (đường vàng vẽ dần) · infographic so sánh Văn Miếu và Quốc Tử Giám · timeline thời Trần (hover hiện nội dung) · biểu đồ 82 bia (1442–1779; 13 Lê sơ, 1 Mạc, 68 Lê Trung Hưng; 1653: 25 bia, 1717: 21 bia; sáng dần + đếm số) · đổi tên di tích dạng **sách lật trang** (dự phòng: giấy sớ cuộn) · ảnh xưa/nay · thẻ lật chức quan (Tế tửu, Tư nghiệp, Giáo thụ, Trực giảng, Bác sĩ, Trợ giáo).
+2. Kiến trúc: 5 lớp sân (như trên) · ghép ảnh kiến trúc/điêu khắc kèm tiêu đề con.
+3. Biểu tượng: zoom từ cửa sổ tròn ra toàn cảnh Khuê Văn Các · ghép ảnh tem/ấn phẩm · bia + rùa cố định giữa màn hình, khung sáng chạy từ trán bia xuống rùa · ảnh giếng Thiên Quang · 3 thẻ lật (Hiếu học, Tôn sư trọng đạo, Trọng dụng nhân tài).
+4. Nhịp sống: "Năm nay bạn mong điều gì?" → chữ hiện từng nét (Học hành: TRÍ 智, Công danh: ĐẠT 達, Gia đình: PHÚC 福, Cách sống: TÂM 心) · ảnh xin chữ, ảnh sĩ tử · quote khách · infographic lớp học mở.
+5. Kỷ nguyên số: mở đầu tối đen, nét sáng chạy viền Khuê Văn Các rồi hiện tiêu đề · 3 video 3D mapping tự chạy (Tinh hoa đạo học 2023, Sử đá lưu danh 28/11/2024, Vun đắp hiền tài 18/9/2026) · khung chat "Hỏi Cụ Rùa" với 3 câu hỏi có sẵn · minh họa website + fanpage.
+
+**Mẫu tham khảo:** Trống Đọi Tam https://quando407.github.io/trong-doi-tam/ · Trống Đồng (Wix) · ảnh: Drive `14KBuocjgG6Qf9ABg2pX6jLDD7QWeQq9G`.
+
+**Còn chờ nhóm:** file 3/4/6 bị hỏng (mất ảnh, cần gửi lại) · 3 video 3D mapping · ảnh và quote của khách · ảnh bia chụp chính diện · có thể thiếu mục "bảo tồn và phát triển bền vững" ở Phần 5.
+
 ## Ghi chú kỹ thuật
 
-_(Chưa chọn stack. Cập nhật mục này khi bắt đầu code: framework, cấu trúc thư mục, cách chạy, cách deploy.)_
+_(Cập nhật khi bắt đầu code: cấu trúc thư mục, cách chạy local, cách deploy.)_

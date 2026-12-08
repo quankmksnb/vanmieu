@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env*
+
+# Tài liệu nội bộ của nhóm (docx nặng, không đưa lên git)
+docs/
