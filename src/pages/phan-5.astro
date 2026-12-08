@@ -1,11 +1,12 @@
 ---
 import PartLayout from "../layouts/PartLayout.astro";
+import P5Night from "../components/graphics/P5Night.astro";
 import { Content } from "../content/parts/phan-5.mdx";
-import cover from "../assets/img/p5/trai-nghiem-vr.jpg";
 import { partBySlug } from "../data/parts";
 const part = partBySlug("phan-5");
 ---
 
-<PartLayout slug="phan-5" sapo={part.lead} cover={cover} coverTone="photo">
+<PartLayout slug="phan-5" sapo={part.lead} coverTone="night">
+  <P5Night slot="art" />
   <Content />
 </PartLayout>

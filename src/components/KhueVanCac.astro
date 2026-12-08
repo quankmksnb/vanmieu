@@ -23,45 +23,45 @@ const balusters = Array.from({ length: 13 }, (_, i) => 108 + i * 15.3);
 <svg class:list={["kvc", `kvc--${variant}`, cls]} viewBox="0 0 400 480" role="img" aria-label={title}>
   <title>{title}</title>
   <!-- Mái thượng -->
-  <path class="kvc-line roof" d="M60 150 Q86 148 104 128 Q150 110 200 108 Q250 110 296 128 Q314 148 340 150 Q328 160 300 156 L100 156 Q72 160 60 150 Z" />
-  <path class="kvc-line" d="M60 150 Q50 140 56 128 Q62 136 70 138" />
-  <path class="kvc-line" d="M340 150 Q350 140 344 128 Q338 136 330 138" />
+  <path pathLength="1" class="kvc-line roof" d="M60 150 Q86 148 104 128 Q150 110 200 108 Q250 110 296 128 Q314 148 340 150 Q328 160 300 156 L100 156 Q72 160 60 150 Z" />
+  <path pathLength="1" class="kvc-line" d="M60 150 Q50 140 56 128 Q62 136 70 138" />
+  <path pathLength="1" class="kvc-line" d="M340 150 Q350 140 344 128 Q338 136 330 138" />
   <!-- Bờ nóc + hỏa châu -->
-  <path class="kvc-line ridge" d="M140 112 L260 112 L256 104 L144 104 Z" />
-  <path class="kvc-line" d="M144 104 Q132 96 134 86 Q140 94 148 96" />
-  <path class="kvc-line" d="M256 104 Q268 96 266 86 Q260 94 252 96" />
-  <circle class="kvc-line pearl" cx="200" cy="88" r="9" />
-  <path class="kvc-line" d="M200 79 Q196 70 200 62 Q204 70 200 79 M188 92 Q178 88 176 80 M212 92 Q222 88 224 80" />
+  <path pathLength="1" class="kvc-line ridge" d="M140 112 L260 112 L256 104 L144 104 Z" />
+  <path pathLength="1" class="kvc-line" d="M144 104 Q132 96 134 86 Q140 94 148 96" />
+  <path pathLength="1" class="kvc-line" d="M256 104 Q268 96 266 86 Q260 94 252 96" />
+  <circle pathLength="1" class="kvc-line pearl" cx="200" cy="88" r="9" />
+  <path pathLength="1" class="kvc-line" d="M200 79 Q196 70 200 62 Q204 70 200 79 M188 92 Q178 88 176 80 M212 92 Q222 88 224 80" />
   <!-- Thân gác tầng trên -->
-  <rect class="kvc-line body" x="128" y="156" width="144" height="80" />
-  <path class="kvc-line" d="M128 156 V236 M272 156 V236 M140 156 V236 M260 156 V236" />
-  <path class="kvc-line" d="M140 168 H260 M140 226 H260" />
+  <rect pathLength="1" class="kvc-line body" x="128" y="156" width="144" height="80" />
+  <path pathLength="1" class="kvc-line" d="M128 156 V236 M272 156 V236 M140 156 V236 M260 156 V236" />
+  <path pathLength="1" class="kvc-line" d="M140 168 H260 M140 226 H260" />
   <!-- Cửa sổ tròn + nan tỏa -->
-  <circle class="kvc-line window" cx={cx} cy={cy} r="34" />
-  <circle class="kvc-line" cx={cx} cy={cy} r={r2} />
-  <circle class="kvc-line" cx={cx} cy={cy} r={r1} />
-  {rays.map(([x1, y1, x2, y2]) => <line class="kvc-line ray" x1={x1} y1={y1} x2={x2} y2={y2} />)}
+  <circle pathLength="1" class="kvc-line window" cx={cx} cy={cy} r="34" />
+  <circle pathLength="1" class="kvc-line" cx={cx} cy={cy} r={r2} />
+  <circle pathLength="1" class="kvc-line" cx={cx} cy={cy} r={r1} />
+  {rays.map(([x1, y1, x2, y2]) => <line pathLength="1" class="kvc-line ray" x1={x1} y1={y1} x2={x2} y2={y2} />)}
   <!-- Biển chữ Hán nhỏ trên cửa (3 ô) -->
-  <path class="kvc-line" d="M176 159 H224 V166 H176 Z" />
+  <path pathLength="1" class="kvc-line" d="M176 159 H224 V166 H176 Z" />
   <!-- Lan can -->
-  <path class="kvc-line rail" d="M98 236 H302 V246 H98 Z M98 262 H302" />
-  {balusters.map((x) => <path class="kvc-line" d={`M${x} 246 V262`} />)}
+  <path pathLength="1" class="kvc-line rail" d="M98 236 H302 V246 H98 Z M98 262 H302" />
+  {balusters.map((x) => <path pathLength="1" class="kvc-line" d={`M${x} 246 V262`} />)}
   <!-- Mái hạ -->
-  <path class="kvc-line roof" d="M44 286 Q70 284 88 268 Q140 260 200 260 Q260 260 312 268 Q330 284 356 286 Q344 296 316 292 L84 292 Q56 296 44 286 Z" />
-  <path class="kvc-line" d="M44 286 Q34 276 40 264 Q46 272 54 274" />
-  <path class="kvc-line" d="M356 286 Q366 276 360 264 Q354 272 346 274" />
+  <path pathLength="1" class="kvc-line roof" d="M44 286 Q70 284 88 268 Q140 260 200 260 Q260 260 312 268 Q330 284 356 286 Q344 296 316 292 L84 292 Q56 296 44 286 Z" />
+  <path pathLength="1" class="kvc-line" d="M44 286 Q34 276 40 264 Q46 272 54 274" />
+  <path pathLength="1" class="kvc-line" d="M356 286 Q366 276 360 264 Q354 272 346 274" />
   <!-- Xà dưới mái hạ -->
-  <path class="kvc-line beam" d="M100 292 H300 V304 H100 Z" />
+  <path pathLength="1" class="kvc-line beam" d="M100 292 H300 V304 H100 Z" />
   <!-- 2 trụ gạch (mặt trước) -->
-  <path class="kvc-line pillar" d="M104 304 H160 V448 H104 Z" />
-  <path class="kvc-line pillar" d="M240 304 H296 V448 H240 Z" />
+  <path pathLength="1" class="kvc-line pillar" d="M104 304 H160 V448 H104 Z" />
+  <path pathLength="1" class="kvc-line pillar" d="M240 304 H296 V448 H240 Z" />
   <!-- Ô trang trí trên trụ -->
-  <path class="kvc-line" d="M114 318 H150 V432 H114 Z M250 318 H286 V432 H250 Z" />
-  <path class="kvc-line" d="M132 336 Q124 352 132 368 Q140 384 132 400 M268 336 Q260 352 268 368 Q276 384 268 400" />
+  <path pathLength="1" class="kvc-line" d="M114 318 H150 V432 H114 Z M250 318 H286 V432 H250 Z" />
+  <path pathLength="1" class="kvc-line" d="M132 336 Q124 352 132 368 Q140 384 132 400 M268 336 Q260 352 268 368 Q276 384 268 400" />
   <!-- Ô cửa giữa (cổng) -->
-  <path class="kvc-line gate" d="M160 448 V320 Q200 310 240 320 V448" />
+  <path pathLength="1" class="kvc-line gate" d="M160 448 V320 Q200 310 240 320 V448" />
   <!-- Bệ -->
-  <path class="kvc-line base" d="M84 448 H316 V462 H84 Z M70 462 H330 V474 H70 Z" />
+  <path pathLength="1" class="kvc-line base" d="M84 448 H316 V462 H84 Z M70 462 H330 V474 H70 Z" />
 </svg>
 
 <style>
@@ -81,5 +81,8 @@ const balusters = Array.from({ length: 13 }, (_, i) => 108 + i * 15.3);
   .kvc--solid .gate { fill: rgb(10 4 4 / 0.55); }
 
   /* Chỉ nét: dùng cho hiệu ứng 3D mapping ở Phần 5 */
-  .kvc--line .kvc-line { fill: none; stroke: var(--kvc-stroke, var(--gold-light)); stroke-width: 1.4; }
+  .kvc--line .kvc-line {
+    fill: none; stroke: var(--kvc-stroke, var(--gold-light)); stroke-width: 1.4;
+    stroke-dasharray: 1; stroke-dashoffset: var(--kvc-draw, 0);
+  }
 </style>

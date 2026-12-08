@@ -1,0 +1,262 @@
+---
+/**
+ * P2 · "Đi sâu qua năm lớp sân": phong cách cắt giấy (SVG tự vẽ).
+ * Mỗi lớp là một bức tường + cổng có ô cửa khoét rỗng; cuộn tới đâu, khung nhìn tiến xuyên qua ô cửa
+ * sang lớp kế tiếp. Góc màn hình có sơ đồ mặt bằng đánh dấu lớp đang đứng.
+ * Ô cửa của mỗi lớp nằm tại (cx, cy) trên khung 1600×1000 → dùng làm tâm phóng to.
+ */
+interface Layer { key: string; no: string; name: string; line: string; cx: number; cy: number; wall: string; sky: [string, string] }
+const layers: Layer[] = [
+  { key: "vmm", no: "Lớp 1", name: "Văn Miếu Môn", line: "Cổng tam quan hai tầng, ba lối đi; trên cổng là ba chữ “Văn Miếu Môn” và họa tiết lưỡng long chầu nguyệt.", cx: 800, cy: 740, wall: "#9b4b37", sky: ["#f3dfc4", "#e9c9a2"] },
+  { key: "dtm", no: "Lớp 2", name: "Đại Trung Môn", line: "Ba gian trên nền gạch cao, mái ngói mũi hài; hai bên là cửa Đạt Tài và Thành Đức.", cx: 800, cy: 760, wall: "#8f4433", sky: ["#f0d8b8", "#e2bd92"] },
+  { key: "kvc", no: "Lớp 3", name: "Khuê Văn Các", line: "Lầu vuông tám mái dựng năm 1805; phía sau là giếng Thiên Quang và hai dãy nhà bia Tiến sĩ.", cx: 800, cy: 790, wall: "#843e2f", sky: ["#ecd0ab", "#d9ad80"] },
+  { key: "dtmon", no: "Lớp 4", name: "Đại Thành Môn", line: "Qua cổng là sân nghi lễ lát gạch Bát Tràng, Tả Vu – Hữu Vu, Đại Bái Đường và Thượng điện.", cx: 800, cy: 760, wall: "#78372a", sky: ["#e6c39a", "#cf9c6c"] },
+  { key: "th", no: "Lớp 5", name: "Khu Thái Học", line: "Trên nền Quốc Tử Giám xưa, nơi hành trình khép lại: tôn vinh đạo học và người thầy.", cx: 800, cy: 700, wall: "#6c3226", sky: ["#e3b98a", "#c48a58"] },
+];
+const ROOF = "#5c0a10", RED = "#9e1a1c", GOLD = "#cc9e4a", STONE = "#cdbca3";
+
+/** Mái cong: rộng w, tâm x, đáy y, cao h */
+const roof = (x: number, y: number, w: number, h: number) => {
+  const l = x - w / 2, r = x + w / 2;
+  return `<path d="M${l - 30} ${y} Q${l + 10} ${y - 4} ${l + 40} ${y - h * 0.55} Q${x - w * 0.2} ${y - h} ${x} ${y - h} Q${x + w * 0.2} ${y - h} ${r - 40} ${y - h * 0.55} Q${r - 10} ${y - 4} ${r + 30} ${y} Q${r + 40} ${y - 26} ${r + 22} ${y - 34} Q${r + 30} ${y - 14} ${r + 8} ${y - 8} L${l - 8} ${y - 8} Q${l - 30} ${y - 14} ${l - 22} ${y - 34} Q${l - 40} ${y - 26} ${l - 30} ${y} Z" fill="${ROOF}" stroke="${GOLD}" stroke-width="2.5"/>`;
+};
+const trees = (seed: number) =>
+  [0, 1, 2, 3, 4, 5].map((i) => {
+    const left = i < 3, x = left ? 60 + i * 150 + (seed * 37) % 60 : 1100 + (i - 3) * 160 + (seed * 23) % 50;
+    const r = 110 + ((i * 53 + seed * 17) % 60);
+    return `<ellipse cx="${x}" cy="${560 - r * 0.3}" rx="${r}" ry="${r * 0.85}" fill="#4a5a3c" opacity="${0.55 + (i % 3) * 0.12}"/>`;
+  }).join("");
+
+/** Hình khoét cửa (đường dẫn) của từng lớp */
+const hole: Record<string, string> = {
+  vmm: "M730 900 V640 Q800 590 870 640 V900 Z",
+  dtm: "M725 900 V650 H875 V900 Z",
+  kvc: "M745 900 V700 Q800 676 855 700 V900 Z",
+  dtmon: "M720 900 V640 Q800 610 880 640 V900 Z",
+  th: "",
+};
+
+/** Vẽ công trình của từng lớp */
+const building: Record<string, string> = {
+  vmm: `
+    <rect x="440" y="600" width="170" height="300" fill="${STONE}" stroke="#8a7660" stroke-width="2"/>
+    <rect x="990" y="600" width="170" height="300" fill="${STONE}" stroke="#8a7660" stroke-width="2"/>
+    <path d="M490 900 V720 Q525 690 560 720 V900 Z M1040 900 V720 Q1075 690 1110 720 V900 Z" fill="#2a120d"/>
+    ${roof(525, 600, 200, 60)}${roof(1075, 600, 200, 60)}
+    <rect x="640" y="440" width="320" height="460" fill="${STONE}" stroke="#8a7660" stroke-width="2"/>
+    <rect x="700" y="470" width="200" height="52" fill="${RED}" stroke="${GOLD}" stroke-width="2"/>
+    <text x="800" y="506" text-anchor="middle" font-family="serif" font-size="30" fill="${GOLD}" letter-spacing="8">文廟門</text>
+    ${roof(800, 440, 380, 80)}
+    <rect x="720" y="300" width="160" height="70" fill="${STONE}" stroke="#8a7660" stroke-width="2"/>
+    <circle cx="800" cy="335" r="20" fill="none" stroke="${GOLD}" stroke-width="3"/>
+    ${roof(800, 300, 240, 70)}`,
+  dtm: `
+    <rect x="380" y="700" width="120" height="200" fill="${STONE}"/><rect x="1100" y="700" width="120" height="200" fill="${STONE}"/>
+    <rect x="410" y="760" width="60" height="140" fill="#2a120d"/><rect x="1130" y="760" width="60" height="140" fill="#2a120d"/>
+    ${roof(440, 700, 150, 46)}${roof(1160, 700, 150, 46)}
+    <rect x="540" y="560" width="520" height="340" fill="${RED}" stroke="${GOLD}" stroke-width="2"/>
+    <path d="M560 560 V900 M640 560 V900 M960 560 V900 M1040 560 V900" stroke="${ROOF}" stroke-width="16"/>
+    <path d="M650 600 H700 V900 H650 Z M900 600 H950 V900 H900 Z" fill="#7a1414"/>
+    <rect x="500" y="880" width="600" height="20" fill="#a08a6c"/>
+    ${roof(800, 560, 620, 130)}`,
+  kvc: `
+    <path d="M420 900 V760 H540 V900 Z M1060 900 V760 H1180 V900 Z" fill="${STONE}"/>
+    ${roof(480, 760, 150, 40)}${roof(1120, 760, 150, 40)}
+    <rect x="660" y="660" width="85" height="240" fill="${STONE}" stroke="#8a7660" stroke-width="2"/>
+    <rect x="855" y="660" width="85" height="240" fill="${STONE}" stroke="#8a7660" stroke-width="2"/>
+    <rect x="640" y="640" width="320" height="24" fill="#7e1d15" stroke="${GOLD}" stroke-width="2"/>
+    ${roof(800, 640, 400, 70)}
+    <rect x="660" y="540" width="280" height="30" fill="#8b1a17" stroke="${GOLD}" stroke-width="2"/>
+    <rect x="700" y="420" width="200" height="120" fill="${RED}" stroke="${GOLD}" stroke-width="2"/>
+    <circle cx="800" cy="480" r="44" fill="#2a0d0b" stroke="${GOLD}" stroke-width="4"/>
+    ${Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return `<line x1="${800 + 12 * Math.cos(a)}" y1="${480 + 12 * Math.sin(a)}" x2="${800 + 40 * Math.cos(a)}" y2="${480 + 40 * Math.sin(a)}" stroke="${GOLD}" stroke-width="2.5"/>`; }).join("")}
+    ${roof(800, 420, 330, 80)}
+    <circle cx="800" cy="320" r="12" fill="${GOLD}"/>`,
+  dtmon: `
+    <rect x="500" y="580" width="600" height="320" fill="${STONE}" stroke="#8a7660" stroke-width="2"/>
+    <path d="M560 900 V700 Q600 676 640 700 V900 Z M960 900 V700 Q1000 676 1040 700 V900 Z" fill="#2a120d"/>
+    <rect x="690" y="590" width="220" height="40" fill="${RED}" stroke="${GOLD}" stroke-width="2"/>
+    <text x="800" y="619" text-anchor="middle" font-family="serif" font-size="24" fill="${GOLD}" letter-spacing="8">大成門</text>
+    ${roof(800, 580, 700, 120)}
+    <path d="M380 900 V770 H470 V900 Z M1130 900 V770 H1220 V900 Z" fill="${STONE}"/>
+    ${roof(425, 770, 120, 36)}${roof(1175, 770, 120, 36)}`,
+  th: `
+    <circle cx="800" cy="420" r="260" fill="url(#th-sun)"/>
+    <rect x="420" y="620" width="760" height="280" fill="${RED}" stroke="${GOLD}" stroke-width="2"/>
+    <path d="M460 620 V900 M560 620 V900 M660 620 V900 M940 620 V900 M1040 620 V900 M1140 620 V900" stroke="${ROOF}" stroke-width="16"/>
+    <rect x="720" y="700" width="160" height="200" fill="#3a0c0a" stroke="${GOLD}" stroke-width="2"/>
+    ${roof(800, 620, 860, 120)}
+    <rect x="540" y="430" width="520" height="90" fill="${RED}" stroke="${GOLD}" stroke-width="2"/>
+    <rect x="690" y="450" width="220" height="44" fill="#6e1a12" stroke="${GOLD}" stroke-width="2"/>
+    <text x="800" y="482" text-anchor="middle" font-family="serif" font-size="28" fill="${GOLD}" letter-spacing="8">太學門</text>
+    ${roof(800, 430, 640, 110)}`,
+};
+
+const svgFor = (l: Layer, i: number) => {
+  const id = `ls-${l.key}`;
+  const content = `
+    <defs>
+      <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l.sky[0]}"/><stop offset="1" stop-color="${l.sky[1]}"/></linearGradient>
+      ${l.key === "th" ? `<radialGradient id="th-sun"><stop offset="0" stop-color="#fff3d0" stop-opacity=".95"/><stop offset=".5" stop-color="#e6c788" stop-opacity=".5"/><stop offset="1" stop-color="#e6c788" stop-opacity="0"/></radialGradient>` : ""}
+      ${hole[l.key] ? `<mask id="${id}-m"><rect width="1600" height="1000" fill="#fff"/><path d="${hole[l.key]}" fill="#000"/></mask>` : ""}
+    </defs>
+    <g ${hole[l.key] ? `mask="url(#${id}-m)"` : ""}>
+      <rect width="1600" height="1000" fill="url(#${id}-sky)"/>
+      ${trees(i + 1)}
+      <rect x="0" y="640" width="1600" height="260" fill="${l.wall}"/>
+      <rect x="0" y="632" width="1600" height="10" fill="#c7a46a"/>
+      <g opacity=".18" stroke="#2a120d" stroke-width="1.5">${Array.from({ length: 9 }, (_, k) => `<line x1="0" y1="${670 + k * 26}" x2="1600" y2="${670 + k * 26}"/>`).join("")}</g>
+      ${building[l.key]}
+      <path d="M0 900 H1600 V1000 H0 Z" fill="#c9b28f"/>
+      <path d="M700 1000 L760 900 H840 L900 1000 Z" fill="#b59a74"/>
+    </g>
+    ${hole[l.key] ? `<path d="${hole[l.key]}" fill="none" stroke="${GOLD}" stroke-width="3"/>` : ""}`;
+  return content;
+};
+---
+
+<section class="lopsan" aria-label="Hành trình năm lớp sân" data-lopsan style={`--n:${layers.length}`}>
+  <div class="stage">
+    <div class="layers">
+      {
+        layers.map((l, i) => (
+          <svg
+            class="layer"
+            data-layer={i}
+            data-cx={l.cx}
+            data-cy={l.cy}
+            viewBox="0 0 1600 1000"
+            preserveAspectRatio="xMidYMid slice"
+            style={`z-index:${layers.length - i}; transform-origin:${(l.cx / 1600) * 100}% ${(l.cy / 1000) * 100}%`}
+            aria-hidden="true"
+            set:html={svgFor(l, i)}
+          />
+        ))
+      }
+    </div>
+
+    <div class="caption" aria-live="polite">
+      {
+        layers.map((l, i) => (
+          <div class="cap" data-cap={i} hidden={i !== 0}>
+            <p class="no">{l.no}</p>
+            <p class="name">{l.name}</p>
+            <p class="line">{l.line}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <nav class="plan" aria-label="Sơ đồ năm lớp sân">
+      <p class="plan-t">Mặt bằng · Bắc ↑</p>
+      <ol>
+        {layers.slice().reverse().map((l, k) => <li data-plan={layers.length - 1 - k}><span>{l.name}</span></li>)}
+      </ol>
+      <p class="plan-t">Hồ Văn · Nam</p>
+    </nav>
+
+    <a class="vr" href="https://vr360.com.vn/projects/van-mieu-quoc-tu-giam/" target="_blank" rel="noopener">Tham quan 360° ↗</a>
+    <p class="hint" data-hint>Cuộn để bước qua từng cổng ↓</p>
+  </div>
+</section>
+
+<script>
+  import { ScrollTrigger, reducedMotion } from "../../scripts/motion";
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>("[data-lopsan]");
+    if (!root) return;
+    const layers = [...root.querySelectorAll<SVGSVGElement>("[data-layer]")];
+    const caps = [...root.querySelectorAll<HTMLElement>("[data-cap]")];
+    const plan = [...root.querySelectorAll<HTMLElement>("[data-plan]")];
+    const hint = root.querySelector<HTMLElement>("[data-hint]")!;
+    const last = layers.length - 1;
+    let shown = -1;
+
+    const render = (p: number) => {
+      const x = p * last; // 0 → 4
+      layers.forEach((el, i) => {
+        const t = Math.min(1, Math.max(0, x - i)); // tiến qua lớp i
+        const pre = Math.min(1, Math.max(0, x - (i - 1))); // tiến tới lớp i từ lớp trước
+        let scale = i === 0 ? 1 : 0.86 + 0.14 * pre;
+        let op = 1;
+        if (i < last && t > 0) { scale = 1 + Math.pow(t, 2.2) * 9; op = t < 0.75 ? 1 : 1 - (t - 0.75) / 0.25; }
+        el.style.transform = `scale(${scale})`;
+        el.style.opacity = String(op);
+        el.style.visibility = op <= 0.01 ? "hidden" : "visible";
+      });
+      const cur = Math.min(last, Math.floor(x + 0.35));
+      if (cur !== shown) {
+        shown = cur;
+        caps.forEach((c, i) => (c.hidden = i !== cur));
+        plan.forEach((li) => li.classList.toggle("on", Number(li.dataset.plan) === cur));
+      }
+      hint.style.opacity = p > 0.03 ? "0" : "1";
+    };
+
+    if (reducedMotion()) {
+      root.classList.add("static");
+      // Không chạy hiệu ứng: bấm sơ đồ để chuyển lớp
+      plan.forEach((li) => li.addEventListener("click", () => {
+        const k = Number(li.dataset.plan);
+        layers.forEach((el, i) => { el.style.visibility = i === k ? "visible" : "hidden"; el.style.opacity = "1"; el.style.transform = "none"; });
+        caps.forEach((c, i) => (c.hidden = i !== k));
+        plan.forEach((x) => x.classList.toggle("on", x === li));
+      }));
+      plan.find((li) => li.dataset.plan === "0")?.click();
+      return;
+    }
+    render(0);
+    ScrollTrigger.create({ trigger: root, start: "top top", end: "bottom bottom", scrub: 0.5, onUpdate: (s) => render(s.progress) });
+  });
+</script>
+
+<style>
+  .lopsan { position: relative; height: calc(var(--n) * 110vh); margin: var(--space-6) 0; background: #2a120d; }
+  .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .layers { position: absolute; inset: 0; }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform, opacity; }
+
+  .caption { position: absolute; left: clamp(1rem, 4vw, 3rem); bottom: clamp(1rem, 6vh, 3rem); z-index: 20; max-width: 26rem; }
+  .cap {
+    background: rgb(40 8 12 / 0.82); color: var(--ivory); padding: var(--space-5); border-radius: 6px;
+    border-left: 3px solid var(--gold); backdrop-filter: blur(6px); animation: cap-in 0.5s var(--ease-out);
+  }
+  .cap[hidden] { display: none; }
+  @keyframes cap-in { from { opacity: 0; translate: 0 12px; } }
+  .no { font-size: var(--fs-xs); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .name { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 600; line-height: 1.05; margin: 0.2rem 0 0.5rem; }
+  .line { font-size: var(--fs-sm); opacity: 0.9; }
+
+  .plan {
+    position: absolute; right: clamp(0.8rem, 3vw, 2.5rem); top: calc(var(--header-h) + 2vh); z-index: 20;
+    background: rgb(40 8 12 / 0.78); color: var(--ivory); border-radius: 6px; padding: 0.7rem 0.8rem; width: 11.5rem;
+    backdrop-filter: blur(6px); border: 1px solid rgb(204 158 74 / 0.4);
+  }
+  .plan-t { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; text-align: center; }
+  .plan ol { list-style: none; padding: 0; margin: 0.4rem auto; width: 70%; display: grid; gap: 3px; position: relative; }
+  .plan ol::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--gold); }
+  .plan li {
+    position: relative; height: 1.7rem; border: 1px solid rgb(204 158 74 / 0.5); border-radius: 2px; display: grid; place-items: center;
+    font-size: 0.62rem; background: rgb(255 255 255 / 0.04); transition: background 0.3s, color 0.3s; cursor: default;
+  }
+  .plan li span { position: relative; padding: 0 0.3rem; background: inherit; }
+  .plan li:global(.on) { background: var(--gold); color: var(--obsidian); font-weight: 600; }
+  .vr {
+    position: absolute; right: clamp(0.8rem, 3vw, 2.5rem); bottom: clamp(1rem, 6vh, 3rem); z-index: 20;
+    background: var(--ivory); color: var(--crimson-dark); text-decoration: none; padding: 0.6rem 1.1rem; border-radius: 999px;
+    font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .vr:hover { background: var(--gold); }
+  .hint {
+    position: absolute; left: 50%; top: calc(var(--header-h) + 3vh); translate: -50% 0; z-index: 20; color: var(--crimson-dark);
+    font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; transition: opacity 0.4s;
+  }
+  .static .plan li { cursor: pointer; }
+  @media (max-width: 700px) {
+    .plan { width: 8.5rem; padding: 0.5rem; }
+    .plan li { height: 1.4rem; font-size: 0.55rem; }
+    .caption { right: 1rem; bottom: 4.5rem; }
+    .vr { left: 1rem; right: auto; bottom: 1rem; }
+    .hint { display: none; }
+  }
+</style>
