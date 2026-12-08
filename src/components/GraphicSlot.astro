@@ -1,0 +1,37 @@
+---
+/**
+ * Khung chờ đồ họa: đánh dấu chỗ sẽ dựng đồ họa theo ý tưởng của nhóm (Giai đoạn 4).
+ * Khi đồ họa xong, thay <GraphicSlot> bằng component đồ họa thật.
+ */
+interface Props {
+  type: "timeline" | "map" | "infographic" | "chart" | "flipcards" | "video" | "gallery" | "quote" | "interactive" | "zoom" | "3d";
+  title: string;
+  /** Mô tả ý tưởng của nhóm (chép từ docx) */
+  idea: string;
+}
+const { type, title, idea } = Astro.props;
+const show = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_SLOTS === "1";
+---
+
+{
+  show ? (
+    <aside class="slot" data-slot-type={type}>
+      <p class="slot-type">Đồ họa chờ dựng · {type}</p>
+      <p class="slot-title">{title}</p>
+      <p class="slot-idea">{idea}</p>
+    </aside>
+  ) : (
+    <Fragment set:html={`<!-- graphic-slot: ${type} | ${title} -->`} />
+  )
+}
+
+<style>
+  .slot {
+    width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto; padding: var(--space-5);
+    border: 2px dashed var(--gold); border-radius: 8px; background: rgb(204 158 74 / 0.08);
+    font-size: var(--fs-sm);
+  }
+  .slot-type { font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); font-weight: 600; }
+  .slot-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; margin: 0.3rem 0; }
+  .slot-idea { color: var(--text-muted); }
+</style>

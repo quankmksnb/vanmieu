@@ -1,0 +1,27 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import PartCover from "../components/PartCover.astro";
+import PrevNext from "../components/PrevNext.astro";
+import "../styles/prose.css";
+import type { ImageMetadata } from "astro";
+import { partBySlug } from "../data/parts";
+
+interface Props {
+  slug: string;
+  sapo: string;
+  cover?: ImageMetadata;
+  coverTone?: "photo" | "night";
+}
+const { slug, sapo, cover, coverTone = "photo" } = Astro.props;
+const part = partBySlug(slug);
+---
+
+<BaseLayout title={`Phần ${part.no}. ${part.title}`} description={sapo} current={slug}>
+  <PartCover part={part} image={cover} sapo={sapo} tone={coverTone}>
+    <slot name="art" slot="art" />
+  </PartCover>
+  <article class="prose paper" data-part={part.no}>
+    <slot />
+  </article>
+  <PrevNext part={part} />
+</BaseLayout>

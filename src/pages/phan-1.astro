@@ -1,0 +1,11 @@
+---
+import PartLayout from "../layouts/PartLayout.astro";
+import { Content } from "../content/parts/phan-1.mdx";
+import cover from "../assets/img/p1/day-bia-tien-si.jpg";
+import { partBySlug } from "../data/parts";
+const part = partBySlug("phan-1");
+---
+
+<PartLayout slug="phan-1" sapo={part.lead} cover={cover} coverTone="photo">
+  <Content />
+</PartLayout>

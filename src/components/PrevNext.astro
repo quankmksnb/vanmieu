@@ -1,0 +1,53 @@
+---
+import { parts, type Part } from "../data/parts";
+interface Props { part: Part }
+const { part } = Astro.props;
+const prev = parts.find((p) => p.no === part.no - 1);
+const next = parts.find((p) => p.no === part.no + 1);
+---
+
+<nav class="prevnext crimson torn-top" aria-label="Chuyển phần">
+  <div class="container grid">
+    {
+      prev ? (
+        <a href={`/${prev.slug}`} class="card prev">
+          <span class="dir">← Phần {prev.no}</span>
+          <span class="t">{prev.title}</span>
+        </a>
+      ) : (
+        <a href="/" class="card prev">
+          <span class="dir">← Trang chủ</span>
+          <span class="t">Mục lục 5 phần</span>
+        </a>
+      )
+    }
+    {
+      next ? (
+        <a href={`/${next.slug}`} class="card next">
+          <span class="dir">Phần {next.no} →</span>
+          <span class="t">{next.title}</span>
+        </a>
+      ) : (
+        <a href="/nguon" class="card next">
+          <span class="dir">Kết thúc →</span>
+          <span class="t">Nguồn tư liệu & nhóm thực hiện</span>
+        </a>
+      )
+    }
+  </div>
+</nav>
+
+<style>
+  .prevnext { padding: var(--space-8) 0 var(--space-7); margin-top: var(--space-9); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+  .card {
+    display: grid; gap: 0.4rem; padding: var(--space-5) var(--space-6); text-decoration: none;
+    border: 1px solid rgb(204 158 74 / 0.4); border-radius: var(--radius);
+    transition: background 0.3s, border-color 0.3s, translate 0.3s var(--ease-out);
+  }
+  .card:hover { background: rgb(204 158 74 / 0.12); border-color: var(--gold); translate: 0 -3px; }
+  .next { text-align: right; }
+  .dir { font-size: var(--fs-xs); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+  .t { font-family: var(--font-display); font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); line-height: 1.15; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .next { text-align: left; } }
+</style>

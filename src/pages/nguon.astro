@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/prose.css";
+
+/** Nguồn tư liệu nhắc tới trong nội dung + nguồn ảnh. Nhóm cập nhật dần. */
+const sources = [
+  { name: "Đại Việt sử ký toàn thư", note: "Mốc dựng Văn Miếu (1070), lập Quốc Tử Giám (1076).", parts: "Phần 1" },
+  { name: "Trung tâm Hoạt động Văn hóa Khoa học Văn Miếu – Quốc Tử Giám", url: "https://vanmieu.gov.vn/vi", note: "Giới thiệu kiến trúc, bia Tiến sĩ, hoạt động giáo dục di sản, tour đêm.", parts: "Phần 2, 3, 4, 5" },
+  { name: "GS. Ngô Đức Thịnh", note: "Ý nghĩa hình tượng rùa đội bia.", parts: "Phần 2" },
+  { name: "UNESCO – Chương trình Ký ức Thế giới", url: "https://www.unesco.org/en/memory-world", note: "82 bia Tiến sĩ được ghi danh Di sản tư liệu thế giới (2010/2011).", parts: "Phần 3" },
+  { name: "Bưu chính Việt Nam", note: "Các mẫu tem in hình Khuê Văn Các.", parts: "Phần 3" },
+  { name: "VR360 – Văn Miếu Quốc Tử Giám", url: "https://vr360.com.vn/projects/van-mieu-quoc-tu-giam/", note: "Tham quan không gian 360°.", parts: "Phần 2" },
+  { name: "Báo Tuyên Quang", url: "https://baotuyenquang.com.vn/du-lich/202609/chiem-nguong-ve-dep-nghin-nam-cua-van-mieu-quoc-tu-giam-b0f1ff3/", note: "Tư liệu ảnh.", parts: "Ảnh" },
+  { name: "VinWonders – Wonderpedia", url: "https://vinwonders.com/vi/wonderpedia/news/van-mieu-quoc-tu-giam/", note: "Tư liệu ảnh.", parts: "Ảnh" },
+  { name: "Báo Dân trí", url: "https://dantri.com.vn/van-hoa/nguoi-dan-xep-hang-kin-san-van-mieu-xem-trinh-chieu-3d-trong-tour-dem-20231102021530839.htm", note: "Ảnh tour đêm và trình chiếu 3D mapping.", parts: "Phần 5" },
+];
+
+const ai = [
+  { part: "Nội dung chữ", use: "Có dùng AI hỗ trợ biên tập một số đoạn (nhóm ghi rõ đoạn nào)." },
+  { part: "Ảnh / đồ họa", use: "Nhóm cập nhật: liệt kê ảnh hoặc đồ họa có dùng AI." },
+  { part: "Mã nguồn website", use: "Nhóm cập nhật mức độ dùng AI hỗ trợ lập trình." },
+];
+---
+
+<BaseLayout title="Nguồn tư liệu & nhóm thực hiện" current="nguon">
+  <header class="head crimson">
+    <div class="container">
+      <p class="eyebrow">Phụ lục</p>
+      <h1>Nguồn tư liệu,<br />ghi chú AI & nhóm thực hiện</h1>
+    </div>
+  </header>
+
+  <article class="prose paper">
+    <h2>Nguồn tư liệu</h2>
+    <ul>
+      {
+        sources.map((s) => (
+          <li>
+            {s.url ? <a href={s.url} rel="noopener" target="_blank">{s.name}</a> : <strong>{s.name}</strong>}
+            {" "}({s.parts}): {s.note}
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      Ảnh trong MegaStory có chú thích nguồn ngay dưới ảnh. Ảnh ghi “đang cập nhật” là ảnh tư liệu tạm thời, sẽ được thay bằng
+      ảnh nhóm tự chụp hoặc bổ sung nguồn đầy đủ trước khi nộp.
+    </p>
+
+    <h2>Ghi chú sử dụng AI</h2>
+    <p>Theo yêu cầu đề bài, AI chỉ hỗ trợ tối đa 30% sản phẩm; mọi phần có dùng AI được ghi rõ dưới đây.</p>
+    <ul>
+      {ai.map((a) => <li><strong>{a.part}:</strong> {a.use}</li>)}
+    </ul>
+
+    <h2>Nhóm thực hiện & phân công</h2>
+    <p>Nhóm cập nhật danh sách thành viên và phần việc của từng người.</p>
+    <ul>
+      <li><strong>Thành viên 1:</strong> (họ tên) · nội dung Phần …</li>
+      <li><strong>Thành viên 2:</strong> (họ tên) · …</li>
+      <li><strong>Thành viên 3:</strong> (họ tên) · …</li>
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .head { padding: calc(var(--header-h) + var(--space-8)) 0 var(--space-8); }
+  h1 { font-size: var(--fs-h1); text-transform: uppercase; margin-top: 0.6rem; }
+  .prose { padding-bottom: var(--space-9); }
+  .prose a { color: var(--crimson); text-underline-offset: 3px; }
+</style>

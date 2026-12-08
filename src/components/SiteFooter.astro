@@ -1,0 +1,38 @@
+---
+import { parts, site } from "../data/parts";
+---
+
+<footer class="site-footer crimson">
+  <div class="container grid">
+    <div>
+      <p class="name">{site.title}</p>
+      <p class="sub">{site.subtitle}</p>
+    </div>
+    <nav aria-label="Liên kết cuối trang">
+      <ul>
+        {parts.map((p) => <li><a href={`/${p.slug}`}>Phần {p.no}. {p.title}</a></li>)}
+      </ul>
+    </nav>
+    <div class="meta">
+      <a href="/nguon">Nguồn tư liệu · Ghi chú AI · Nhóm thực hiện</a>
+      <p>MegaStory, đồ án môn Thiết kế đồ họa.</p>
+    </div>
+  </div>
+  <p class="motto">Di sản hôm nay, tương lai mai sau</p>
+</footer>
+
+<style>
+  .site-footer { padding: var(--space-8) 0 var(--space-6); font-size: var(--fs-sm); }
+  .grid { display: grid; grid-template-columns: 1.2fr 1.6fr 1.2fr; gap: var(--space-6); }
+  .name { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .sub { font-family: var(--font-display); font-style: italic; color: var(--gold-light); }
+  ul { list-style: none; padding: 0; display: grid; gap: 0.35rem; }
+  a { text-decoration: none; opacity: 0.85; }
+  a:hover { opacity: 1; color: var(--gold-light); }
+  .meta { display: grid; gap: 0.5rem; align-content: start; opacity: 0.85; }
+  .motto {
+    text-align: center; margin-top: var(--space-7); font-family: var(--font-display); font-style: italic;
+    font-size: 1.3rem; color: var(--gold);
+  }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+</style>

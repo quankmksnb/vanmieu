@@ -1,0 +1,34 @@
+/* Kiểu chữ phần đọc của các trang phần */
+.prose {
+  padding: var(--space-8) 0 0;
+  font-size: var(--fs-base);
+}
+.prose > p, .prose > ul, .prose > ol, .prose > h2, .prose > h3 {
+  width: min(100% - 2.5rem, var(--measure));
+  margin-inline: auto;
+}
+.prose > p { margin-block: 0 1.25em; }
+.prose > p:first-of-type::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 600; color: var(--crimson);
+  font-size: 4.6em; line-height: 0.82; padding: 0.08em 0.12em 0 0;
+}
+.prose > h2 {
+  font-size: var(--fs-h2); color: var(--crimson);
+  margin-top: var(--space-8); margin-bottom: var(--space-5);
+  padding-top: var(--space-5);
+  position: relative;
+}
+.prose > h2::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 64px; height: 2px; background: var(--gold);
+}
+.prose > h3 {
+  font-size: var(--fs-h3); color: var(--ink);
+  margin-top: var(--space-7); margin-bottom: var(--space-3);
+}
+.prose > ul { padding-left: 1.2em; margin-block: 0 1.4em; }
+.prose > ul li { margin-bottom: 0.6em; }
+.prose > ul li::marker { color: var(--gold); content: "◆  "; font-size: 0.8em; }
+.prose strong { color: var(--crimson); font-weight: 600; }
+.prose > .photo { width: min(100% - 2.5rem, 56rem); margin: var(--space-7) auto; }
+.prose > .photo--polaroid { width: min(100% - 2.5rem, 34rem); }
+.prose > .photo--full { width: 100%; }

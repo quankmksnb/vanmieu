@@ -11,15 +11,16 @@ Bạn đưa nội dung chữ của nhóm vào web MegaStory "Văn Miếu – Qu�
 2. Đọc docx bằng script:
    `python tools/extract_docx.py <thư_mục_tạm> "docs/văn miếu3.docx"`
    Thư mục tạm phải nằm ngoài repo (dùng scratchpad của phiên). Script báo nếu file hỏng.
-3. Đọc trang HTML hiện có của phần đó (nếu có) và file CSS/JS dùng chung để theo đúng class/component sẵn có.
+3. Đọc `src/content/parts/phan-N.mdx` hiện có và các component trong `src/components/` (Photo, Gallery, Quote, GraphicSlot) để dùng đúng component sẵn có.
 
 ## Quy tắc
 - **Giữ nguyên chữ của nhóm.** Không viết lại, không tóm tắt, không thêm ý. Chỉ được sửa lỗi chính tả rõ ràng, và phải liệt kê từng chỗ đã sửa trong báo cáo.
 - Bỏ các bảng ghi chú nội bộ "Nội dung | Dạng đồ họa | Idea" và lời nhắn của nhóm ("bọn em…", "anh…"): đó là chỉ dẫn thiết kế, không phải nội dung web.
-- Tại vị trí mỗi bảng Idea, chèn khung chờ đồ họa:
-  `<div class="graphic-slot" data-type="timeline|map|infographic|chart|flipcards|video|gallery|quote|interactive|zoom">` kèm comment HTML chép nguyên mô tả idea của nhóm, để bước sau dựng hiệu ứng.
+- Nội dung viết vào `src/content/parts/phan-N.mdx` (MDX). Tại vị trí mỗi bảng Idea, chèn
+  `<GraphicSlot type="timeline|map|infographic|chart|flipcards|video|gallery|quote|interactive|zoom" title="…" idea="…" />` với idea chép từ docx.
+- Trong MDX phải thoát ký tự `{`, `}`, `<` trong chữ thường.
 - Cấu trúc tiêu đề: tên phần là `h1`, mục lớn là `h2`, mục con là `h3`. Đúng theo Heading trong docx.
-- Ảnh: chỉ dùng ảnh có trong repo (ví dụ `assets/img/`). Thiếu ảnh thì để khung chờ `data-type="gallery"` và ghi rõ cần ảnh gì. Không tự tải ảnh trên mạng về.
+- Ảnh: chỉ dùng ảnh có trong `src/assets/img/pN/`, chèn bằng `<Photo src={…} alt caption credit />` (import ở đầu MDX). Thiếu ảnh thì dùng `<GraphicSlot type="gallery">` và ghi rõ cần ảnh gì. Không tự tải ảnh trên mạng về.
 - Ghi lại nguồn mỗi khi nội dung nhắc tới (Đại Việt sử ký toàn thư, Trung tâm Hoạt động Văn hóa Khoa học Văn Miếu – Quốc Tử Giám, GS Ngô Đức Thịnh…) để sau đưa vào trang Nguồn tư liệu.
 - Không commit git.
 

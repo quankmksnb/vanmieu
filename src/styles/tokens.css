@@ -1,0 +1,56 @@
+/* Design tokens — MegaStory Văn Miếu (mẫu 2: đỏ crimson + giấy ivory) */
+:root {
+  /* Màu gốc */
+  --crimson: #9e0e18;
+  --crimson-deep: #5c0a10;
+  --crimson-dark: #3d070b;
+  --gold: #cc9e4a;
+  --gold-light: #e6c788;
+  --ivory: #f7ebe0;
+  --paper: #efe2d0;
+  --paper-dark: #e2d0b8;
+  --obsidian: #171721;
+  --navy: #1b2a52;
+  --ink: #2a1a14;
+  --ink-soft: #5a463c;
+
+  /* Vai trò */
+  --bg: var(--ivory);
+  --text: var(--ink);
+  --text-muted: var(--ink-soft);
+  --accent: var(--crimson);
+  --highlight: var(--gold);
+
+  /* Font */
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
+
+  /* Thang cỡ chữ (responsive) */
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+  --fs-h3: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+  --fs-h2: clamp(1.8rem, 1.4rem + 1.8vw, 2.8rem);
+  --fs-h1: clamp(2.4rem, 1.6rem + 3.6vw, 4.6rem);
+  --fs-hero: clamp(4.5rem, 1rem + 17vw, 17rem);
+
+  /* Khoảng cách */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --measure: 42rem; /* độ rộng khối đọc */
+  --wide: 72rem;
+  --radius: 4px;
+  --shadow-photo: 0 10px 30px rgb(40 15 10 / 0.25), 0 2px 6px rgb(40 15 10 / 0.15);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 64px;
+}

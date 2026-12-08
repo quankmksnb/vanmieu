@@ -88,4 +88,15 @@ Nhóm viết nội dung + ý tưởng đồ họa; user dựng web. Tên tác ph
 
 ## Ghi chú kỹ thuật
 
-_(Cập nhật khi bắt đầu code: cấu trúc thư mục, cách chạy local, cách deploy.)_
+- Chạy: `npm install` → `npm run dev` (http://localhost:4321) · `npm run build` → `npm run preview`.
+- Deploy: Vercel (preset Astro), cache header trong `vercel.json`.
+- Cấu trúc:
+  - `src/pages/` – `index.astro` (cover + mục lục), `phan-1..5.astro`, `nguon.astro`.
+  - `src/content/parts/phan-N.mdx` – **nội dung chữ** từng phần (giữ nguyên chữ của nhóm) + component ảnh/đồ họa chèn giữa.
+  - `src/layouts/` – `BaseLayout` (head, font, View Transitions, header/footer), `PartLayout` (cover phần + bài + trước/sau).
+  - `src/components/` – `Photo` (ảnh AVIF/WebP + chú thích nguồn), `Gallery`, `Quote`, `PartCover`, `PrevNext`, `KhueVanCac` (SVG tự vẽ), `GraphicSlot` (khung chờ đồ họa, chỉ hiện ở dev hoặc khi build với `PUBLIC_SHOW_SLOTS=1`).
+  - `src/scripts/motion.ts` – Lenis + GSAP ScrollTrigger; khởi tạo ở `astro:page-load`, dọn ở `astro:before-swap`.
+  - `src/scripts/lazy-graphics.ts` – phần tử `data-graphic="ten"` sẽ tự nạp `src/scripts/graphics/ten.ts` khi sắp cuộn tới.
+  - `src/data/parts.ts` – tên, câu dẫn 5 phần (dùng cho menu, mục lục, trước/sau).
+  - `src/assets/img/{common,p1..p5}/` – ảnh gốc (Astro tự nén khi build). Ảnh hiện tại là ảnh tạm lấy từ docx của nhóm.
+- Hiệu ứng chỉ animate `transform`/`opacity`; luôn tôn trọng `prefers-reduced-motion`.

@@ -8,6 +8,11 @@ Repo hiện có: CLAUDE.md, docs/, tools/extract_docx.py, .claude/agents/ (conte
 Mục tiêu điểm: Nội dung 2 · Thiết kế 2,5 · Đồ họa 2,5 · Trải nghiệm 1,5 · Hoàn thiện 1,5.
 Quy tắc: commit chỉ tên user (không Co-Authored-By); push khi user đồng ý.
 
+## Tiến độ (cập nhật 2026-12-09)
+- ✅ GĐ0–3: khung Astro, hệ thống thiết kế, trang chủ (cover + mục lục), 5 trang phần đã có đủ chữ của nhóm + khung chờ đồ họa, trang Nguồn tư liệu (bản nháp).
+- ⚠️ Số chữ (đếm theo từ): P1 ≈ 1.390 · P2 ≈ 1.670 · P3 ≈ 1.330 · **P4 ≈ 1.060 · P5 ≈ 1.050 (dưới 1.200)** → nhóm cần bổ sung (P5: mục “bảo tồn & phát triển bền vững”).
+- ⏭️ Tiếp theo: GĐ4 đợt A.
+
 ---
 
 ## Công nghệ (chọn vì tốc độ trên Vercel)
@@ -30,7 +35,7 @@ Quy tắc: commit chỉ tên user (không Co-Authored-By); push khi user đồng
 
 ---
 
-## Giai đoạn 0 — Khởi tạo dự án
+## Giai đoạn 0 — Khởi tạo dự án ✅
 - `npm create astro@latest` (template minimal, TypeScript nhẹ) ngay trong repo; cài `gsap lenis @fontsource/cormorant-garamond @fontsource/be-vietnam-pro @fontsource/dancing-script`.
 - `.gitignore`: `node_modules/`, `dist/`, `.vercel/`, `docs/văn miếu*.docx` (62 MB; giữ `docs/yêu_cầu_và_cơ_chế_chấm.docx`).
 - Cấu trúc:
@@ -50,18 +55,18 @@ vercel.json
 - Cập nhật agent `content-builder` cho đúng đường dẫn mới (`src/pages/phan-N.astro`, ảnh trong `src/assets/img/pN/`, dùng component có sẵn).
 - Nối repo GitHub với Vercel (preset Astro) → mỗi lần push có link preview.
 
-## Giai đoạn 1 — Hệ thống thiết kế (nền cho 2,5đ Thiết kế)
+## Giai đoạn 1 — Hệ thống thiết kế (nền cho 2,5đ Thiết kế) ✅ (còn: styleguide)
 - `tokens.css`: Crimson `#9E0E18`, Gold `#CC9E4A`, Ivory `#F7EBE0`, Obsidian `#171721`, Navy dịu; thang cỡ chữ (`clamp()` responsive), khoảng cách, bóng.
 - Chất liệu: texture giấy (SVG noise nhỏ, inline), mép giấy xé (SVG mask), họa tiết mây (SVG), con dấu đỏ — tất cả vector, gần như không tốn dung lượng.
 - Component dùng chung (liệt kê ở cấu trúc trên) + header menu 5 phần, thanh tiến độ đọc, footer.
 - `styleguide.astro` để xem mọi component ở một chỗ.
 
-## Giai đoạn 2 — Trang chủ
+## Giai đoạn 2 — Trang chủ ✅
 - **Cover** 3 lớp: nền trời/cây → chữ "VĂN MIẾU" cực lớn → Khuê Văn Các tách nền (PNG/AVIF có alpha) đè lên. Parallax + glow vàng nhẹ. Ảnh cover là LCP → preload, ưu tiên cao, kích thước vừa đủ.
 - Nút **"Watch now"** ở ô cửa → Lenis cuộn mượt xuống mục lục.
 - **Mục lục 5 phần** theo mẫu 2: dải xen kẽ đỏ/giấy xé mép, ảnh + tiêu đề + câu dẫn + nút. Link có prefetch.
 
-## Giai đoạn 3 — Đổ nội dung 5 phần (2đ Nội dung)
+## Giai đoạn 3 — Đổ nội dung 5 phần (2đ Nội dung) ✅ (còn: deploy Vercel; P4, P5 thiếu chữ)
 - Agent **content-builder** lần lượt Phần 1 → 5 (file 3: P1+P2, file 5: P3, file 6: P4+P5; file 1 là dàn ý).
 - Mỗi trang: PartCover → nội dung giữ nguyên chữ, h1/h2/h3 đúng → `<GraphicSlot>` ở mỗi chỗ có Idea → PrevNext.
 - Kiểm tra số chữ ≥ 1.200/phần (P3 sát ngưỡng; P5 có thể thiếu mục "bảo tồn & phát triển bền vững" → báo nhóm).

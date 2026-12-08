@@ -1,0 +1,61 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "../styles/fonts.css";
+import "../styles/base.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { site } from "../data/parts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: string;
+}
+const { title, description = site.description, current } = Astro.props;
+const fullTitle = title ? `${title} | ${site.title}` : `${site.title}: ${site.subtitle}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#5c0a10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="vi_VN" />
+    <slot name="head" />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip sr-only" href="#main">Bỏ qua tới nội dung</a>
+    <SiteHeader current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      import "../scripts/motion";
+      import "../scripts/lazy-graphics";
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip:focus {
+    position: fixed; left: 1rem; top: 1rem; z-index: 100; width: auto; height: auto; clip: auto;
+    padding: 0.6rem 1rem; background: var(--ivory); color: var(--ink);
+  }
+  /* Chuyển trang: mờ nhẹ + trượt lên, ngắn để cảm giác nhanh */
+  ::view-transition-old(root) { animation: 280ms var(--ease-out) both vt-out; }
+  ::view-transition-new(root) { animation: 420ms var(--ease-out) both vt-in; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+</style>
