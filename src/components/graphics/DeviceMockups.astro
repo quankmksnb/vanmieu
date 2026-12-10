@@ -8,7 +8,7 @@ import fb from "../../assets/img/p5/fanpage-van-mieu.jpg";
 <section class="devices" aria-label="Website và fanpage của Văn Miếu – Quốc Tử Giám">
   <figure class="laptop" data-reveal>
     <div class="screen">
-      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>vanmieu.gov.vn</span></div>
+      <div class="chrome" aria-hidden="true"><span>vanmieu.gov.vn</span></div>
       <Picture src={web} alt="Trang chủ website chính thức Văn Miếu – Quốc Tử Giám" formats={["avif", "webp"]} widths={[600, 1000, 1400]} sizes="(max-width: 800px) 90vw, 760px" />
     </div>
     <div class="base" aria-hidden="true"></div>
@@ -16,7 +16,7 @@ import fb from "../../assets/img/p5/fanpage-van-mieu.jpg";
   </figure>
   <figure class="browser" data-reveal data-reveal-delay="200">
     <div class="screen">
-      <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>facebook.com</span></div>
+      <div class="chrome" aria-hidden="true"><span>facebook.com</span></div>
       <Picture src={fb} alt="Fanpage Facebook Di tích Văn Miếu – Quốc Tử Giám" formats={["avif", "webp"]} widths={[500, 900, 1300]} sizes="(max-width: 800px) 90vw, 440px" />
     </div>
     <figcaption><strong>Fanpage</strong> · cập nhật hoạt động, sự kiện hằng ngày</figcaption>
@@ -34,8 +34,7 @@ import fb from "../../assets/img/p5/fanpage-van-mieu.jpg";
   figcaption strong { color: var(--crimson); }
   .screen { border: 10px solid #1d1b22; border-bottom-width: 14px; border-radius: 12px 12px 0 0; background: #1d1b22; overflow: hidden; }
   .chrome { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #2b2931; color: #aaa; font-size: 0.7rem; }
-  .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #555; }
-  .chrome span { margin-left: 8px; background: #1d1b22; padding: 2px 10px; border-radius: 10px; }
+  .chrome span { margin-inline: auto; background: #1d1b22; padding: 2px 10px; border-radius: 10px; }
   .screen :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
   .base { height: 14px; margin: 0 -5%; background: linear-gradient(#cfcfd4, #9a9aa2); border-radius: 0 0 14px 14px; }
   .browser .screen { border-width: 6px; border-radius: 6px; }

@@ -185,8 +185,8 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
 
   .cover-top { position: absolute; top: calc(var(--header-h) + 4vh); width: 100%; text-align: center; }
   .kicker {
-    font-family: var(--font-display); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
-    font-size: clamp(1rem, 0.8rem + 1vw, 1.6rem);
+    font-family: var(--font-display); font-weight: 600; letter-spacing: 0.02em;
+    font-size: clamp(1.2rem, 0.95rem + 1.1vw, 1.9rem);
   }
   .tagline {
     font-family: var(--font-display); font-style: italic; letter-spacing: 0.01em;
@@ -252,7 +252,6 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
   @media (max-width: 700px) {
     .cover-title { top: 25%; font-size: clamp(5rem, 30vw, 9rem); line-height: 0.85; }
     .word > span, .word-glow > span { display: block; }
-    .kicker { letter-spacing: 0.12em; }
     .tagline { padding-inline: 1rem; }
     .cover-gate { width: min(76vw, 340px, calc(50svh * 400 / 480)); }
   }
@@ -269,6 +268,7 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
   .band:nth-of-type(odd) .band-text { order: 2; }
   .band h2 { font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.4rem); line-height: 1.05; margin: 0.4rem 0 1rem; }
   .band--paper h2 { color: var(--crimson); }
+  .band:not(.band--paper) :global(figcaption) { color: rgb(247 235 224 / 0.75); }
   .band .lead { color: inherit; opacity: 0.88; margin-bottom: 1.8rem; max-width: 30rem; }
   .band--paper .eyebrow { color: var(--crimson); }
   .read-link {
