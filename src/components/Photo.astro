@@ -53,7 +53,8 @@ if (!widths.length || widths.at(-1)! < src.width) widths.push(src.width);
 </figure>
 
 <style>
-  .photo { margin: 0; }
+  /* :where để các rule bố cục của prose (căn giữa) thắng */
+  :where(.photo) { margin: 0; }
   .photo :global(img) { width: 100%; height: auto; }
   figcaption { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.55rem; font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); }
   .cap { font-style: italic; }

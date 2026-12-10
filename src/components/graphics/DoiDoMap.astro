@@ -74,6 +74,7 @@ const ROUTE = "M420 538 C 452 486, 470 430, 455 372 S 404 262, 380 214 S 344 152
       bar.style.transform = `scaleX(${t})`;
       root.classList.toggle("moving", t > 0.02 && t < 0.98);
       root.classList.toggle("arrived", t >= 0.98);
+      root.classList.toggle("half", t >= 0.6);
     };
     if (reducedMotion()) return place(1);
     place(0);
@@ -133,8 +134,8 @@ const ROUTE = "M420 538 C 452 486, 470 430, 455 372 S 404 262, 380 214 S 344 152
   }
   .state { grid-area: 1 / 1; transition: opacity 0.5s, transform 0.5s var(--ease-out); }
   .s-to { opacity: 0; transform: translateY(14px); pointer-events: none; }
-  .arrived .s-from { opacity: 0; transform: translateY(-14px); }
-  .arrived .s-to { opacity: 1; transform: none; }
+  .half .s-from { opacity: 0; transform: translateY(-14px); }
+  .half .s-to { opacity: 1; transform: none; }
   .year { font-variant-numeric: lining-nums; font-family: var(--font-display); font-size: clamp(3rem, 1.8rem + 3.5vw, 5rem); line-height: 0.9; color: var(--gold); font-weight: 600; }
   .cap-title { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--crimson); font-weight: 600; margin: 0.4rem 0 0.6rem; }
   .state p:not(.year):not(.cap-title) { font-size: var(--fs-sm); color: var(--text-muted); }

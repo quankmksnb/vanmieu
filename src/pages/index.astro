@@ -280,7 +280,10 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
   }
   .scroll-hint::after { content: ""; display: inline-block; width: 1px; height: 48px; background: var(--gold); margin-top: 0.8rem; animation: drip 2s ease-in-out infinite; }
   @keyframes drip { 0% { scale: 1 0; transform-origin: top; } 50% { scale: 1 1; transform-origin: top; } 51% { transform-origin: bottom; } 100% { scale: 1 0; transform-origin: bottom; } }
-  @media (max-width: 700px) { .scroll-hint { display: none; } }
+  @media (max-width: 700px) {
+    .scroll-hint { right: 50%; translate: 50% 0; bottom: 0.4rem; font-size: 0; letter-spacing: 0; }
+    .scroll-hint::after { height: 34px; margin-top: 0; }
+  }
   @media (prefers-reduced-motion: reduce) { .dust, .ring { display: none; } }
 
 

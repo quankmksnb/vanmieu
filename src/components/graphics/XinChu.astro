@@ -195,8 +195,9 @@ const wishes = [
   .xinchu:not(.is-empty) .paper-red { animation: unroll 0.7s var(--ease-out) both; }
   @keyframes unroll { from { transform: perspective(800px) rotateX(18deg) translateY(-8px); opacity: 0.6; } }
   .glyph { position: absolute; inset: 9% 8% 11%; width: 84%; height: 80%; }
-  .ghost path { fill: rgb(40 0 4 / 0.13); }
-  .is-empty .ghost path { fill: rgb(40 0 4 / 0.2); }
+  /* path do JS tạo không mang scope của Astro → cần :global */
+  .ghost :global(path) { fill: rgb(40 0 4 / 0.13); }
+  .is-empty .ghost :global(path) { fill: rgb(40 0 4 / 0.2); }
   .ink { filter: drop-shadow(0 2px 0 rgb(90 30 0 / 0.55)) drop-shadow(0 0 6px rgb(255 205 110 / 0.35)); }
   .ink :global(.stroke) { fill: none; stroke: url(#xc-gold); stroke-width: 150; stroke-linecap: round; stroke-linejoin: round; }
   .sheen :global(path) { fill: url(#xc-sheen); opacity: 0; transition: opacity 0.8s; }
@@ -211,6 +212,7 @@ const wishes = [
   .src { grid-column: 1 / -1; text-align: center; font-size: 0.75rem; opacity: 0.55; margin: 0; }
   @media (max-width: 760px) {
     .xinchu { grid-template-columns: 1fr; padding-inline: var(--space-5); }
+    .opt { flex-direction: column; gap: 0.15rem; padding: 0.6rem 0.5rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .is-done .ink { animation: none; }

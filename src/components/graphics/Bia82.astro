@@ -104,6 +104,7 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
   }
   .head { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-5); }
   .count { font-family: var(--font-display); font-size: clamp(3.4rem, 2rem + 5vw, 6rem); line-height: 0.9; color: var(--gold); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; min-width: 2.2ch; }
+  .count [data-count] { display: inline-block; min-width: 2ch; text-align: right; }
   .count small { font-size: 0.35em; color: rgb(247 235 224 / 0.5); }
   .title { font-family: var(--font-display); font-size: var(--fs-h3); }
   .range { font-size: var(--fs-sm); opacity: 0.75; }
@@ -142,7 +143,7 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
   .sw.y1717 { background: var(--c-1717); } .sw.lth { background: var(--c-lth); }
   .foot { margin-top: var(--space-4); font-size: var(--fs-sm); opacity: 0.75; }
   @media (max-width: 700px) {
-    .bia82 { padding: var(--space-5) var(--space-4); }
+    .bia82 { padding: calc(var(--space-5) + 18px) var(--space-4); }
     .head { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
     .grid { grid-template-columns: repeat(11, 1fr); gap: 4px; }
   }
