@@ -1,7 +1,7 @@
 ---
 /**
  * Ảnh có chú thích + nguồn. Build ra AVIF/WebP nhiều kích thước, lazy mặc định.
- * variant: "plain" | "polaroid" (khung giấy trắng, nghiêng nhẹ) | "full" (tràn chiều ngang)
+ * variant: "plain" | "polaroid" (khung giấy trắng, nghiêng nhẹ) | "full" (ảnh rộng bằng khung nội dung, cắt kiểu điện ảnh)
  */
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -20,7 +20,7 @@ interface Props {
 }
 const {
   src, alt, caption, credit, variant = "plain", tilt = 0,
-  sizes = variant === "full" ? "100vw" : "(max-width: 800px) 100vw, 720px",
+  sizes = variant === "full" ? "(max-width: 1200px) 100vw, 1200px" : "(max-width: 800px) 100vw, 720px",
   priority = false, class: cls = "", reveal = true,
 } = Astro.props;
 const widths = [480, 800, 1200, 1600, 2000].filter((w) => w <= src.width);
@@ -70,6 +70,12 @@ if (!widths.length || widths.at(-1)! < src.width) widths.push(src.width);
   .photo--polaroid figcaption { color: #5a463c; justify-content: center; text-align: center; }
   .photo--polaroid .cap { font-family: var(--font-script); font-style: normal; font-size: 1.05rem; }
 
-  .photo--full :global(img) { border-radius: 0; }
-  .photo--full figcaption { width: min(100% - 2.5rem, var(--wide)); margin-inline: auto; }
+  /* Ảnh rộng: không tràn mép màn hình, khung 21:9 vừa một màn, ảnh trôi nhẹ khi rê chuột */
+  .photo--full :global(picture) { display: block; overflow: hidden; border-radius: 4px; box-shadow: 0 18px 40px rgb(40 15 10 / 0.18); }
+  .photo--full :global(img) {
+    aspect-ratio: 21 / 9; max-height: 72vh; object-fit: cover;
+    transition: transform 1.2s var(--ease-out);
+  }
+  .photo--full:hover :global(img) { transform: scale(1.04); }
+  @media (max-width: 700px) { .photo--full :global(img) { aspect-ratio: 4 / 3; } }
 </style>

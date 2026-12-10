@@ -1,0 +1,16 @@
+---
+/** Dải hoa văn hồi văn (chữ 回 nối nhau) dùng làm viền trang trí trên/dưới các khối. */
+interface Props {
+  tone?: "gold" | "brown";
+  class?: string;
+}
+const { tone = "gold", class: cls } = Astro.props;
+---
+
+<div class:list={["hoivan", `hoivan--${tone}`, cls]} aria-hidden="true"></div>
+
+<style>
+  .hoivan { height: 18px; background-repeat: repeat-x; background-size: auto 18px; background-position: center; }
+  .hoivan--gold { background-image: url("/svg/hoi-van-gold.svg"); }
+  .hoivan--brown { background-image: url("/svg/hoi-van-brown.svg"); }
+</style>

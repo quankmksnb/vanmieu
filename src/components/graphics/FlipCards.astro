@@ -60,6 +60,15 @@ const { cards, label, hint = "Lật từng thẻ để đọc", columns = 3 } = 
     transition: width 0.3s, height 0.3s;
   }
   .card:hover .front::after { width: 34px; height: 34px; }
+  /* khung chỉ vàng trong thẻ + nổi lên, chữ Hán sáng khi rê chuột */
+  .front::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgb(230 199 136 / 0.45); pointer-events: none; }
+  .front { background-image: radial-gradient(circle at 50% 30%, rgb(255 210 140 / 0.16), transparent 60%), url("/tex/noise-crimson.webp"); }
+  .card { transition: transform 0.4s var(--ease-out); }
+  .card:hover { transform: translateY(-6px); }
+  .face { box-shadow: 0 10px 24px rgb(80 10 10 / 0.12); }
+  .card:hover .face { box-shadow: 0 20px 34px rgb(80 10 10 / 0.25); }
+  .han { transition: text-shadow 0.4s, transform 0.4s var(--ease-out); }
+  .card:hover .han { text-shadow: 0 0 18px rgb(255 214 130 / 0.75); transform: scale(1.06); }
   .han { font-family: "LXGW WenKai TC", serif; font-size: clamp(3.6rem, 2.6rem + 3vw, 5rem); line-height: 1; color: var(--gold-light); margin-bottom: 0.4rem; }
   .name { font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 0.9vw, 1.9rem); font-weight: 600; line-height: 1.1; }
   .sub { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--gold-light); margin-top: 0.3rem; }

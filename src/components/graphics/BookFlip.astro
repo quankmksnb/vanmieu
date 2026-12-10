@@ -125,7 +125,13 @@ const n = names.length;
   .page {
     height: 100%; padding: clamp(1rem, 7%, 2.6rem);
     background: #f4e7d2 url("/tex/noise-paper.webp");
-    display: flex; flex-direction: column; justify-content: center; gap: 0.6rem;
+    display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; position: relative;
+  }
+  /* Trang lời: nội dung ra giữa trang, có hồi văn nhỏ dưới niên đại */
+  .note-page { align-items: center; text-align: center; padding-inline: clamp(1rem, 9%, 3.2rem); }
+  .page .era::after {
+    content: ""; display: block; width: 84px; height: 12px; margin: 0.7rem auto 0.2rem;
+    background: url("/svg/hoi-van-brown.svg") repeat-x center / auto 12px; opacity: 0.8;
   }
   .note-page { border-radius: 0 3px 3px 0; box-shadow: inset 22px 0 26px -20px rgb(80 40 10 / 0.35), 6px 10px 24px rgb(60 20 10 / 0.16); }
   .name-page {
@@ -134,8 +140,8 @@ const n = names.length;
   }
   .era { font-family: var(--font-display); font-style: italic; font-size: clamp(0.95rem, 0.8rem + 0.5vw, 1.15rem); color: var(--crimson); }
   .name { font-family: var(--font-display); font-size: clamp(1.4rem, 0.8rem + 3vw, 3.1rem); font-weight: 600; line-height: 1.05; color: var(--crimson-deep); }
-  .note { font-family: var(--font-display); font-size: clamp(0.9rem, 0.7rem + 0.9vw, 1.3rem); line-height: 1.45; color: var(--ink); }
-  .pg { margin-top: auto; font-size: 0.75rem; color: var(--ink-soft); font-variant-numeric: lining-nums; }
+  .note { font-family: var(--font-display); font-size: clamp(0.95rem, 0.72rem + 1vw, 1.45rem); line-height: 1.5; color: var(--ink); }
+  .pg { position: absolute; left: 0; right: 0; bottom: clamp(0.6rem, 4%, 1.4rem); text-align: center; margin: 0; font-size: 0.75rem; color: var(--ink-soft); font-variant-numeric: lining-nums; }
 
   .cover {
     position: relative; height: 100%; border-radius: 2px 4px 4px 2px; padding: 8%;
