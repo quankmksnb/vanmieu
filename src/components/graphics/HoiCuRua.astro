@@ -81,9 +81,9 @@ const qa = [
   .top { display: flex; gap: 0.8rem; align-items: center; padding: 0.9rem 1.1rem; background: var(--crimson-deep); color: var(--ivory); }
   .avatar { width: 46px; height: 46px; flex: none; }
   .name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1.1; }
-  .status { font-size: 0.72rem; opacity: 0.8; display: flex; align-items: center; gap: 0.4rem; }
+  .status { font-size: 0.78rem; opacity: 0.8; display: flex; align-items: center; gap: 0.4rem; }
   .online { width: 7px; height: 7px; border-radius: 50%; background: #5fd38a; }
-  .log { height: 20rem; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; overscroll-behavior: contain; }
+  .log { min-height: 10rem; max-height: 24rem; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; overscroll-behavior: contain; }
   .log :global(.msg) { max-width: 85%; padding: 0.6rem 0.9rem; border-radius: 14px; font-size: var(--fs-sm); line-height: 1.55; margin: 0; }
   .log :global(.bot) { background: #fff; border: 1px solid #ecdcc7; align-self: flex-start; border-bottom-left-radius: 4px; }
   .log :global(.me) { background: var(--crimson); color: var(--ivory); align-self: flex-end; border-bottom-right-radius: 4px; }
@@ -92,7 +92,7 @@ const qa = [
   .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.8rem 1rem 1rem; border-top: 1px solid #ecdcc7; }
   .chip {
     border: 1px solid var(--crimson); color: var(--crimson); background: transparent; border-radius: 999px;
-    padding: 0.4rem 0.9rem; font-size: 0.82rem; transition: background 0.2s, color 0.2s;
+    min-height: 44px; padding: 0.4rem 1rem; font-size: 0.875rem; text-align: left; transition: background 0.2s, color 0.2s;
   }
   .chip:hover:not(:disabled) { background: var(--crimson); color: var(--ivory); }
   .chip:disabled { opacity: 0.4; cursor: default; }

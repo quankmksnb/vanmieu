@@ -48,15 +48,31 @@ const { current, variant = "light" } = Astro.props;
     const menu = document.querySelector<HTMLElement>("[data-menu]");
     if (!btn || !menu || btn.dataset.bound) return;
     btn.dataset.bound = "1";
-    const set = (open: boolean) => {
+    const label = btn.querySelector(".sr-only");
+    const isOpen = () => btn.getAttribute("aria-expanded") === "true";
+    const set = (open: boolean, focusBtn = false) => {
       btn.setAttribute("aria-expanded", String(open));
+      if (label) label.textContent = open ? "Đóng menu" : "Mở menu";
       document.documentElement.classList.toggle("menu-open", open);
+      // Menu phủ màn hình (mobile): đưa tiêu điểm vào link đầu; khi đóng trả về nút
+      if (open && getComputedStyle(btn).display !== "none") menu.querySelector("a")?.focus();
+      if (!open && focusBtn) btn.focus();
     };
-    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    btn.addEventListener("click", () => set(!isOpen()));
     menu.addEventListener("click", (e) => {
       if ((e.target as HTMLElement).closest("a")) set(false);
     });
-    document.addEventListener("keydown", (e) => e.key === "Escape" && set(false));
+    document.addEventListener("keydown", (e) => {
+      if (!isOpen()) return;
+      if (e.key === "Escape") return set(false, true);
+      if (e.key !== "Tab") return;
+      // Giữ Tab trong menu đang mở: nút đóng + các link
+      const items = [btn, ...menu.querySelectorAll<HTMLElement>("a")];
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === -1 || i === items.length - 1 ? 0 : i + 1);
+      e.preventDefault();
+      items[next].focus();
+    });
   });
   // Header giữ nguyên giữa các trang: cập nhật trang đang xem + kiểu màu
   document.addEventListener("astro:after-swap", () => {

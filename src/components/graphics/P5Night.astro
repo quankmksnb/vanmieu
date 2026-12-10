@@ -54,5 +54,10 @@ import KhueVanCac from "../KhueVanCac.astro";
     background: radial-gradient(circle at 68% 55%, rgb(255 225 163 / 0.35), rgb(158 14 24 / 0.2) 30%, transparent 60%);
   }
   @property --kvc-stroke { syntax: "<color>"; inherits: true; initial-value: #ffe1a3; }
-  @media (max-width: 800px) { .p5night :global(.kvc-map) { width: 80vw; translate: 0 -12%; opacity: 0.6; } }
+  /* Mobile: lầu sáng đứng ở khoảng trống dưới chữ, không cắt ngang tiêu đề */
+  @media (max-width: 800px) {
+    .p5night { place-items: end center; padding-bottom: 4svh; }
+    .p5night :global(.kvc-map) { width: min(46vw, 24svh); translate: 0; }
+  }
+  @media (max-width: 800px) and (max-height: 700px) { .p5night :global(.kvc-map) { opacity: 0.45; } }
 </style>
