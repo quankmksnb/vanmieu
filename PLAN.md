@@ -9,7 +9,7 @@ Mục tiêu điểm: Nội dung 2 · Thiết kế 2,5 · Đồ họa 2,5 · Tr�
 Quy tắc: commit chỉ tên user (không Co-Authored-By); push khi user đồng ý.
 
 ## Tiến độ (cập nhật 2026-12-10)
-- 🔄 **GĐ8** (bản nội dung mới + feedback + bớt cảm giác AI): xem mục Giai đoạn 8 ngay dưới.
+- ✅ **GĐ8** (bản nội dung mới + feedback + bớt cảm giác AI): xem mục Giai đoạn 8 ngay dưới.
 - ✅ GĐ0–3: khung Astro, hệ thống thiết kế, trang chủ (cover + mục lục), 5 trang phần đã có đủ chữ của nhóm + khung chờ đồ họa, trang Nguồn tư liệu (bản nháp).
 - ⚠️ Số chữ (đếm theo từ): P1 ≈ 1.390 · P2 ≈ 1.670 · P3 ≈ 1.330 · **P4 ≈ 1.060 · P5 ≈ 1.050 (dưới 1.200)** → nhóm cần bổ sung (P5: mục “bảo tồn & phát triển bền vững”).
 - ✅ GĐ4 đợt A, B, C: so sánh VM/QTG, timeline thời Trần, thẻ lật (chức quan, giá trị), xin chữ, lớp học mở, Hỏi Cụ Rùa, khung thiết bị · biểu đồ 82 bia, bản đồ dời đô, sách lật tên di tích, zoom Khuê Văn Các, bia + rùa · 5 lớp sân, mở đầu P5 nét sáng. Còn chờ tài nguyên: ảnh xưa/nay (P1), 3 video 3D mapping (P5), quote khách (P4, P5).
@@ -20,7 +20,7 @@ Quy tắc: commit chỉ tên user (không Co-Authored-By); push khi user đồng
 
 ---
 
-## Giai đoạn 8 — Bản nội dung mới (docx 8–15) + feedback hiệu ứng + bớt "cảm giác AI" 🔄 (2026-12-10)
+## Giai đoạn 8 — Bản nội dung mới (docx 8–15) + feedback hiệu ứng + bớt "cảm giác AI" ✅ (2026-12-10 → 11)
 
 **Đầu vào:** docx văn miếu8–15 (8 = dàn ý, giống 1; 9 = ý tưởng cover + đoạn dẫn trang chủ mới; 10–14 = Phần 1–5 bản mới; 15 = feedback hiệu ứng). 3 agent đánh giá độc lập trên bản live: art director (chấm "độ AI" 6/10), UX/QA responsive (16 lỗi), biên tập nội dung + chấm điểm.
 
@@ -29,19 +29,23 @@ Quy tắc: commit chỉ tên user (không Co-Authored-By); push khi user đồng
 Mỗi đợt một commit riêng, push luôn:
 
 1. ✅ **Bỏ trang Nguồn tư liệu** (link ở header/footer/trước-sau; `/nguon` chuyển về trang chủ).
-2. 🔄 **Đồng bộ nội dung mới**
+2. ✅ **Đồng bộ nội dung mới**
    - P1: đoạn "Có thể nói…" xuống sau thẻ chức quan; thêm mục "Học, thi và vinh danh"; thanh kéo so sánh Văn Miếu Môn xưa/nay (ảnh mới của nhóm) thay ảnh polaroid + khung chờ.
    - P3: cấu tạo bia viết lại 3 phần (trán bia · bài ký gồm lời tựa và đề danh · rùa đá); bỏ mục "Vì sao bia đặt trên lưng rùa" (đã gộp vào rùa đá).
    - P4: bộ ảnh mùa thi (ảnh mới), lời chia sẻ có ảnh của chị Thúy Hà; Lớp học mở thành lưới ảnh thật + chữ.
    - P5: lời chia sẻ có ảnh của anh Vũ Hoàng Anh Tuấn (đặt cạnh đoạn 3D mapping), ảnh tour đêm.
    - Trang chủ: đoạn dẫn mới của nhóm.
    - Biên tập nhẹ: gạch "–" thống nhất, bỏ quote/danh sách lặp, chữ Hán thẻ giá trị P3 đúng nghĩa (學 師 賢), mốc UNESCO 2010/2011, tiêu đề mục P2, bỏ mọi chú thích "Ảnh: đang cập nhật".
-3. **Feedback hiệu ứng (docx 15)**: bản đồ dời đô nhỏ lại, tới giữa màn đã tới Thăng Long và thấy toàn cảnh · 82 bia sáng hết khi tới giữa màn · sách đổi tên: bấm để mở (bìa sách đóng "biến thiên cùng thời cuộc"), trang tên bên trái, lời bên phải · bia Tiến sĩ: bấm chọn vùng (giữ khung sáng bên trái, danh sách bên phải) · bỏ nút 360° · xin chữ: chỉnh tốc độ nét, nền giấy vàng hoàng cung · bỏ khung polaroid.
-4. **Bớt cảm giác AI (art director)**: bỏ kiểu chữ nhỏ in hoa giãn chữ ở khắp nơi (chỉ giữ ở cover) · cover trang chủ bớt hiệu ứng chồng (bỏ vòng xoay, nhịp đập), "Watch now" → nút tiếng Việt, luôn thấy ngay khi vào trang · mục lục trang chủ: bỏ nút viên thuốc "Khám phá…", câu dẫn tự nhiên · cover phần: số phần chữ Hán 壹 貳 參 肆 伍, tiêu đề chữ thường, số kiểu lining · thẻ thông tin bớt đổ bóng/bo góc, thẻ lật nền phẳng · ảnh không đổ bóng · trước/sau nền giấy, footer bỏ khẩu hiệu, thay bằng câu văn bia có nguồn · microcopy "Cuộn để…", "Chạm vào thẻ…".
-5. **UX/responsive (QA)**: menu mobile giữ focus + trả focus · khung đọc ≤ 70 ký tự · chữ ≥ 12px, vùng chạm ≥ 44px · KVC zoom bị mờ khi phóng · P5 cover: nét sáng gạch qua chữ trên mobile · 5 lớp sân: bản giảm chuyển động gọn, sơ đồ nhỏ trên mobile · thẻ lật 2 cột trên mobile, mặt sau có tên · khung chat bớt khoảng trống · chú thích ảnh đủ tương phản.
-6. **Chấm lại**: chạy lại agent art director + UX trên bản mới → sửa phần còn lại → cập nhật PLAN/CLAUDE → push.
+3. ✅ **Feedback hiệu ứng (docx 15)**: bản đồ dời đô nhỏ lại, tới giữa màn đã tới Thăng Long và thấy toàn cảnh · 82 bia sáng hết khi tới giữa màn · sách đổi tên: bấm để mở (bìa sách đóng "biến thiên cùng thời cuộc"), trang tên bên trái, lời bên phải · bia Tiến sĩ: bấm chọn vùng (giữ khung sáng bên trái, danh sách bên phải) · bỏ nút 360° · xin chữ: chỉnh tốc độ nét, nền giấy vàng hoàng cung · bỏ khung polaroid.
+4. ✅ **Bớt cảm giác AI (art director)**: bỏ kiểu chữ nhỏ in hoa giãn chữ ở khắp nơi (nhãn nhỏ → chữ nghiêng Cormorant; chỉ giữ dòng tên ở cover) · cover trang chủ bớt hiệu ứng chồng (bỏ vòng xoay, gợi ý cuộn); giữ nút "Watch now" vì là ý của nhóm nhưng luôn thấy ngay khi vào trang (sửa lỗi GSAP giữ lại `translate` đang chạy làm cổng tụt 120px) · mục lục trang chủ: bỏ nút viên thuốc "Khám phá…", câu dẫn tự nhiên · cover phần: số phần chữ Hán 壹 貳 參 肆 伍, tiêu đề chữ thường, số kiểu lining · thẻ thông tin bớt đổ bóng/bo góc, thẻ lật nền phẳng · ảnh không đổ bóng · trước/sau nền giấy, footer bỏ khẩu hiệu, thay bằng câu văn bia có nguồn · microcopy "Cuộn để…", "Chạm vào thẻ…".
+5. ✅ **UX/responsive (QA)**: menu mobile giữ focus + trả focus · khung đọc ≤ 70 ký tự · chữ ≥ 12px, vùng chạm ≥ 44px · KVC zoom bị mờ khi phóng · P5 cover: nét sáng gạch qua chữ trên mobile · 5 lớp sân: bản giảm chuyển động gọn, sơ đồ nhỏ trên mobile · thẻ lật 2 cột trên mobile, mặt sau có tên · khung chat bớt khoảng trống · chú thích ảnh đủ tương phản.
+6. ✅ **Chấm lại** (2026-12-11): art director chấm "độ AI" còn 4/10 (trước 6/10); UX/grader ước ~8,0/10.
+   - Đã sửa theo đợt chấm lại: mỗi cover phần một bố cục (P1 dưới trái · P2 trên phải · P3 giữa trên chữ Hán lớn · P4 tờ giấy đặt lên ảnh · P5 đêm); chú thích ảnh đọc được trên dải tối; khung chat/trình duyệt phẳng; **menu mobile vỡ sau khi cuộn** (backdrop-filter trên header làm menu fixed chỉ cao bằng header); tiêu điểm menu; thẻ lật 3 thẻ không lẻ; vùng chạm sơ đồ 5 lớp sân; tương phản nhãn mục lục.
+   - Chưa làm (cân nhắc nếu còn thời gian): Bia82 bớt dáng dashboard (đặt lên nền giấy, bia dạng vòm); FlipCards P1 thành sơ đồ thứ bậc chức quan; Xin chữ thành dải giấy treo chữ dọc; mặt bằng 5 lớp sân vẽ nhìn từ trên. BiaAnatomy (danh sách 01–04) và Lớp học mở (ảnh + chữ) giữ theo đúng mock/feedback của nhóm.
 
-**Vẫn chờ nhóm:** ảnh thật 5 lớp sân (Văn Miếu Môn, Đại Trung Môn, Khuê Văn Các, Đại Thành Môn, Thái Học) · 3 video 3D mapping · nguồn/tác giả từng ảnh · P3/P4/P5 văn xuôi còn dưới 1.200 chữ (gợi ý: P5 "bảo tồn & phát triển bền vững", P4 lễ dâng hương/vinh danh thủ khoa) · xác nhận 1236 là "Quốc Học Viện" hay "Quốc Tử Viện" (thân bài và ghi chú của nhóm đang khác nhau) · P2 và P3 lặp ý (tám mái/cửa sổ tròn, trời tròn đất vuông, rùa đội bia).
+**Rủi ro chấm điểm (do bỏ trang Nguồn):** hiện chỉ 3/26 ảnh có ghi nguồn, chưa có ghi chú phần dùng AI và danh sách thành viên/phân công trên web → cần nhóm gửi để thêm vào chú thích ảnh + vài dòng ở footer (hoặc nộp kèm file riêng). Chưa có video nào (khung 3D mapping P5 đang ẩn khi build).
+
+**Vẫn chờ nhóm:** ảnh thật 5 lớp sân (Văn Miếu Môn, Đại Trung Môn, Khuê Văn Các, Đại Thành Môn, Thái Học) · 3 video 3D mapping · nguồn/tác giả từng ảnh · P3/P4/P5 văn xuôi còn dưới 1.200 chữ (đếm lại 2026-12-11: P1 1.386 · P2 1.664 · P3 983 · P4 1.105 · P5 1.089 · tổng 6.227; tính cả chữ trong đồ họa thì P3–P5 ≈ 1.220–1.240) (gợi ý: P5 "bảo tồn & phát triển bền vững", P4 lễ dâng hương/vinh danh thủ khoa) · xác nhận 1236 là "Quốc Học Viện" hay "Quốc Tử Viện" (thân bài và ghi chú của nhóm đang khác nhau) · P2 và P3 lặp ý (tám mái/cửa sổ tròn, trời tròn đất vuông, rùa đội bia).
 
 ---
 

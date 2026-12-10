@@ -95,6 +95,9 @@ Nhóm viết nội dung + ý tưởng đồ họa; user dựng web. Tên tác ph
   - `src/content/parts/phan-N.mdx` – **nội dung chữ** từng phần (giữ nguyên chữ của nhóm) + component ảnh/đồ họa chèn giữa.
   - `src/layouts/` – `BaseLayout` (head, font, View Transitions, header/footer), `PartLayout` (cover phần + bài + trước/sau).
   - `src/components/` – `Photo` (ảnh AVIF/WebP + chú thích nguồn), `Gallery`, `Quote`, `PartCover`, `PrevNext`, `KhueVanCac` (SVG tự vẽ), `GraphicSlot` (khung chờ đồ họa, chỉ hiện ở dev hoặc khi build với `PUBLIC_SHOW_SLOTS=1`).
+  - `Voice` (ảnh + lời chia sẻ của khách/hướng dẫn viên), `graphics/XuaNay` (kéo so sánh ảnh xưa/nay), các đồ họa khác trong `src/components/graphics/`.
+  - Font chữ Hán: `public/fonts/wenkai-han.woff2` là bản cắt chỉ chứa các chữ đang dùng (智達福心學師賢文廟國子監門壹貳參肆伍). Thêm chữ Hán mới → tải lại subset từ Google Fonts CSS2 với `text=` và sửa `unicode-range` trong `src/styles/fonts.css`.
+  - Ngôn ngữ hình ảnh (sau GĐ8, để bớt "cảm giác AI"): không đổ bóng thẻ/ảnh, bo góc ≤ 2px, nhãn nhỏ dùng Cormorant nghiêng thay vì chữ in hoa giãn chữ, không dùng khung polaroid. GSAP không đặt lên phần tử đang có `translate`/animation CSS (bọc thêm một lớp).
   - `src/scripts/motion.ts` – Lenis + GSAP ScrollTrigger; khởi tạo ở `astro:page-load`, dọn ở `astro:before-swap`.
   - `src/scripts/lazy-graphics.ts` – phần tử `data-graphic="ten"` sẽ tự nạp `src/scripts/graphics/ten.ts` khi sắp cuộn tới.
   - `src/data/parts.ts` – tên, câu dẫn 5 phần (dùng cho menu, mục lục, trước/sau).
