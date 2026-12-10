@@ -68,7 +68,9 @@ const wishes = [
     };
     opts.forEach((o, i) => o.addEventListener("click", () => pick(i)));
     root.addEventListener("keydown", (e) => {
-      const cur = opts.findIndex((o) => o.getAttribute("aria-checked") === "true");
+      const checked = opts.findIndex((o) => o.getAttribute("aria-checked") === "true");
+      // Chưa chọn mục nào: tính từ mục đang có tiêu điểm
+      const cur = checked >= 0 ? checked : opts.indexOf(document.activeElement as HTMLButtonElement);
       if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); pick((cur + 1) % opts.length); opts[(cur + 1) % opts.length].focus(); }
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); const n = (cur - 1 + opts.length) % opts.length; pick(n); opts[n].focus(); }
     });

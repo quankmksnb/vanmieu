@@ -71,6 +71,9 @@ const { cards, label, hint = "Lật từng thẻ để đọc", columns = 3 } = 
   .card[aria-pressed="true"] .front { transform: rotateY(-180deg); }
   .card[aria-pressed="true"] .back { transform: rotateY(0deg); }
   @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  /* Bộ 3 thẻ: không để thẻ lẻ một mình ở hàng dưới */
+  @media (min-width: 621px) and (max-width: 900px) { .flip[style*="--cols:3"] .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 620px) { .flip[style*="--cols:3"] .grid { grid-template-columns: 1fr; } }
   @media (max-width: 520px) {
     .grid { gap: 0.6rem; }
     .card { min-height: 11rem; }

@@ -247,6 +247,7 @@ const svgFor = (l: Layer, i: number) => {
     transition: background 0.3s, color 0.3s;
   }
   .plan button:hover { background: rgb(204 158 74 / 0.25); }
+  @media (pointer: coarse) { .plan button { min-height: 44px; } }
   .plan .pn { display: none; }
   .plan li:global(.on) button { background: var(--gold); color: var(--obsidian); font-weight: 600; }
   /* giảm chuyển động: không ghim dài 5 màn hình, chỉ một khung bấm chuyển lớp */

@@ -55,7 +55,8 @@ const { current, variant = "light" } = Astro.props;
       if (label) label.textContent = open ? "Đóng menu" : "Mở menu";
       document.documentElement.classList.toggle("menu-open", open);
       // Menu phủ màn hình (mobile): đưa tiêu điểm vào link đầu; khi đóng trả về nút
-      if (open && getComputedStyle(btn).display !== "none") menu.querySelector("a")?.focus();
+      // Chờ menu hết visibility:hidden rồi mới đưa tiêu điểm vào
+      if (open && getComputedStyle(btn).display !== "none") setTimeout(() => menu.querySelector("a")?.focus(), 60);
       if (!open && focusBtn) btn.focus();
     };
     btn.addEventListener("click", () => set(!isOpen()));
@@ -94,7 +95,14 @@ const { current, variant = "light" } = Astro.props;
     color: var(--ivory);
     transition: transform 0.45s var(--ease-out), background 0.4s, box-shadow 0.4s;
   }
-  .site-header:global(.is-scrolled) {
+  /* Nền mờ đặt ở lớp giả ::before: nếu đặt backdrop-filter lên chính header thì header thành
+     khối chứa cho menu position:fixed, menu mobile sẽ chỉ cao bằng header khi đã cuộn */
+  .site-header::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgb(20 5 8 / 0.55), transparent);
+    transition: background 0.4s, box-shadow 0.4s;
+  }
+  .site-header:global(.is-scrolled)::before {
     background: rgb(40 8 12 / 0.86);
     backdrop-filter: blur(10px);
     box-shadow: 0 1px 0 rgb(204 158 74 / 0.25);
@@ -149,7 +157,7 @@ const { current, variant = "light" } = Astro.props;
     :global(.menu-open) .menu { opacity: 1; visibility: visible; }
     .menu a { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.02em; text-transform: none; }
     .menu .no::before { content: ""; }
-    .menu .no { font-size: 0.9rem; min-width: 2rem; }
+    .menu .no { font-size: 0.95rem; min-width: 2rem; font-variant-numeric: lining-nums; }
     .menu .label { display: inline; }
   }
 </style>
