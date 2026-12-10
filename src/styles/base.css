@@ -63,17 +63,16 @@ p { text-wrap: pretty; }
   color: var(--ivory);
 }
 
-/* Mép giấy xé: dùng ở trên/dưới dải nội dung */
+/* Đường nối giữa hai dải: dải hoa văn hồi văn (thay cho mép giấy xé trước đây).
+   Tên lớp torn-top / torn-bottom giữ nguyên để không phải sửa nơi dùng. */
 .torn-top, .torn-bottom { position: relative; }
 .torn-top::before, .torn-bottom::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 28px; z-index: 2;
-  background: inherit; background-color: var(--edge, var(--ivory));
-  -webkit-mask: url("/svg/torn-edge.svg") repeat-x 0 0 / 600px 28px;
-  mask: url("/svg/torn-edge.svg") repeat-x 0 0 / 600px 28px;
+  content: ""; position: absolute; left: 0; right: 0; height: 22px; z-index: 3;
+  background: url("/svg/hoi-van-gold.svg") repeat-x center / auto 22px;
   pointer-events: none;
 }
-.torn-top::before { top: -27px; }
-.torn-bottom::after { bottom: -27px; transform: scaleY(-1); }
+.torn-top::before { top: -11px; }
+.torn-bottom::after { bottom: -11px; }
 
 /* ---------- Bố cục ---------- */
 .container { width: min(100% - 2.5rem, var(--wide)); margin-inline: auto; }

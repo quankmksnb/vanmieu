@@ -127,11 +127,10 @@ const n = names.length;
     background: #f4e7d2 url("/tex/noise-paper.webp");
     display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; position: relative;
   }
-  /* Trang lời: nội dung ra giữa trang, có hồi văn nhỏ dưới niên đại */
+  /* Trang lời: nội dung ra giữa trang, gạch vàng mảnh dưới niên đại */
   .note-page { align-items: center; text-align: center; padding-inline: clamp(1rem, 9%, 3.2rem); }
   .page .era::after {
-    content: ""; display: block; width: 84px; height: 12px; margin: 0.7rem auto 0.2rem;
-    background: url("/svg/hoi-van-brown.svg") repeat-x center / auto 12px; opacity: 0.8;
+    content: ""; display: block; width: 48px; height: 1px; margin: 0.7rem auto 0.2rem; background: var(--gold);
   }
   .note-page { border-radius: 0 3px 3px 0; box-shadow: inset 22px 0 26px -20px rgb(80 40 10 / 0.35), 6px 10px 24px rgb(60 20 10 / 0.16); }
   .name-page {

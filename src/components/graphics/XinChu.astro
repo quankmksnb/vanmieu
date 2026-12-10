@@ -5,7 +5,6 @@
  * nét mực vàng óng kiểu hoàng cung, viết xong có ánh kim chạy qua.
  * Nội dung chữ và giải nghĩa theo tài liệu của nhóm (Phần 4).
  */
-import HoiVan from "../HoiVan.astro";
 const wishes = [
   { key: "hoc", label: "Học hành", han: "智", viet: "Trí", mean: "Tượng trưng cho trí tuệ, sự hiểu biết, tinh thần ham học hỏi và mong muốn thành tài." },
   { key: "cong", label: "Công danh", han: "達", viet: "Đạt", mean: "Mong muốn đạt được thành tựu, công danh thuận lợi, thực hiện được những mục tiêu đã đặt ra." },
@@ -15,7 +14,6 @@ const wishes = [
 ---
 
 <section class="xinchu crimson" aria-label="Xin chữ đầu xuân" data-xinchu data-reveal>
-  <HoiVan class="hv hv-top" />
   <div class="ask">
     <p class="eyebrow">Xin chữ đầu xuân</p>
     <h3>Năm nay bạn mong điều gì?</h3>
@@ -66,7 +64,6 @@ const wishes = [
     </div>
   </div>
   <p class="src">Thứ tự nét theo dữ liệu Make Me a Hanzi / Hanzi Writer (Arphic Public License)</p>
-  <HoiVan class="hv hv-bottom" />
 
   <script type="application/json" data-wishes set:html={JSON.stringify(wishes)} />
 </section>
@@ -165,12 +162,9 @@ const wishes = [
   .xinchu {
     position: relative; width: min(100% - 2.5rem, 62rem); margin: var(--space-7) auto; border-radius: 4px; overflow: hidden;
     display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--space-6);
-    padding: calc(var(--space-7) + 10px) var(--space-6) calc(var(--space-6) + 18px);
+    padding: var(--space-7) var(--space-6) var(--space-6);
     box-shadow: 0 24px 50px rgb(60 6 10 / 0.35);
   }
-  .xinchu > :global(.hv), .bia82 > :global(.hv) { position: absolute; left: 14px; right: 14px; opacity: 0.85; }
-  .xinchu > :global(.hv-top), .bia82 > :global(.hv-top) { top: 14px; }
-  .xinchu > :global(.hv-bottom), .bia82 > :global(.hv-bottom) { bottom: 14px; }
   h3 { font-size: var(--fs-h2); margin: 0.5rem 0 1.4rem; }
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
   .opt {

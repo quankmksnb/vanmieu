@@ -19,8 +19,7 @@
   position: relative;
 }
 .prose > h2::before {
-  content: ""; position: absolute; top: -4px; left: 0; width: 96px; height: 12px;
-  background: url("/svg/hoi-van-brown.svg") repeat-x left center / auto 12px;
+  content: ""; position: absolute; top: 0; left: 0; width: 64px; height: 2px; background: var(--gold);
 }
 .prose > h3 {
   font-size: var(--fs-h3); color: var(--crimson-deep, var(--crimson));
