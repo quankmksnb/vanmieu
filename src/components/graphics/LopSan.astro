@@ -150,13 +150,15 @@ const svgFor = (l: Layer, i: number) => {
     <nav class="plan" aria-label="Sơ đồ năm lớp sân">
       <p class="plan-t">Mặt bằng · Bắc ↑</p>
       <ol>
-        {layers.slice().reverse().map((l, k) => <li data-plan={layers.length - 1 - k}><span>{l.name}</span></li>)}
+        {layers.slice().reverse().map((l, k) => (
+          <li data-plan={layers.length - 1 - k}>
+            <button type="button" aria-label={`Lớp ${layers.length - k}: ${l.name}`}><span class="pn">{layers.length - k}</span><span class="pl">{l.name}</span></button>
+          </li>
+        ))}
       </ol>
       <p class="plan-t">Hồ Văn · Nam</p>
     </nav>
 
-    <a class="vr" href="https://vr360.com.vn/projects/van-mieu-quoc-tu-giam/" target="_blank" rel="noopener">Tham quan 360° ↗</a>
-    <p class="hint" data-hint>Cuộn để bước qua từng cổng ↓</p>
   </div>
 </section>
 
@@ -168,7 +170,6 @@ const svgFor = (l: Layer, i: number) => {
     const layers = [...root.querySelectorAll<SVGSVGElement>("[data-layer]")];
     const caps = [...root.querySelectorAll<HTMLElement>("[data-cap]")];
     const plan = [...root.querySelectorAll<HTMLElement>("[data-plan]")];
-    const hint = root.querySelector<HTMLElement>("[data-hint]")!;
     const last = layers.length - 1;
     let shown = -1;
 
@@ -190,23 +191,27 @@ const svgFor = (l: Layer, i: number) => {
         caps.forEach((c, i) => (c.hidden = i !== cur));
         plan.forEach((li) => li.classList.toggle("on", Number(li.dataset.plan) === cur));
       }
-      hint.style.opacity = p > 0.03 ? "0" : "1";
     };
 
     if (reducedMotion()) {
+      // Không chạy hiệu ứng: khối gọn một màn hình, bấm sơ đồ để chuyển lớp
       root.classList.add("static");
-      // Không chạy hiệu ứng: bấm sơ đồ để chuyển lớp
-      plan.forEach((li) => li.addEventListener("click", () => {
-        const k = Number(li.dataset.plan);
+      const show = (k: number) => {
         layers.forEach((el, i) => { el.style.visibility = i === k ? "visible" : "hidden"; el.style.opacity = "1"; el.style.transform = "none"; });
         caps.forEach((c, i) => (c.hidden = i !== k));
-        plan.forEach((x) => x.classList.toggle("on", x === li));
-      }));
-      plan.find((li) => li.dataset.plan === "0")?.click();
+        plan.forEach((x) => x.classList.toggle("on", Number(x.dataset.plan) === k));
+      };
+      plan.forEach((li) => li.querySelector("button")!.addEventListener("click", () => show(Number(li.dataset.plan))));
+      show(0);
       return;
     }
     render(0);
-    ScrollTrigger.create({ trigger: root, start: "top top", end: "bottom bottom", scrub: 0.5, onUpdate: (s) => render(s.progress) });
+    const st = ScrollTrigger.create({ trigger: root, start: "top top", end: "bottom bottom", scrub: 0.5, onUpdate: (s) => render(s.progress) });
+    // bấm một lớp trên sơ đồ: cuộn tới đúng chỗ lớp đó hiện ra
+    plan.forEach((li) => li.querySelector("button")!.addEventListener("click", () => {
+      const k = Number(li.dataset.plan);
+      window.scrollTo({ top: st.start + (st.end - st.start) * (k / last), behavior: "smooth" });
+    }));
   });
 </script>
 
@@ -223,7 +228,7 @@ const svgFor = (l: Layer, i: number) => {
   }
   .cap[hidden] { display: none; }
   @keyframes cap-in { from { opacity: 0; translate: 0 12px; } }
-  .no { font-size: var(--fs-xs); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .no { font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--gold); }
   .name { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 600; line-height: 1.05; margin: 0.2rem 0 0.5rem; }
   .line { font-size: var(--fs-sm); opacity: 0.9; }
 
@@ -232,31 +237,33 @@ const svgFor = (l: Layer, i: number) => {
     background: rgb(40 8 12 / 0.78); color: var(--ivory); border-radius: 6px; padding: 0.7rem 0.8rem; width: 11.5rem;
     backdrop-filter: blur(6px); border: 1px solid rgb(204 158 74 / 0.4);
   }
-  .plan-t { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; text-align: center; }
+  .plan-t { font-family: var(--font-display); font-style: italic; font-size: 0.85rem; opacity: 0.75; text-align: center; }
   .plan ol { list-style: none; padding: 0; margin: 0.4rem auto; width: 70%; display: grid; gap: 3px; position: relative; }
   .plan ol::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--gold); }
-  .plan li {
-    position: relative; height: 1.7rem; border: 1px solid rgb(204 158 74 / 0.5); border-radius: 2px; display: grid; place-items: center;
-    font-size: 0.62rem; background: rgb(255 255 255 / 0.04); transition: background 0.3s, color 0.3s; cursor: default;
+  .plan li { position: relative; }
+  .plan button {
+    width: 100%; min-height: 1.9rem; border: 1px solid rgb(204 158 74 / 0.5); border-radius: 2px; display: grid; place-items: center;
+    font: 500 0.75rem/1.2 var(--font-body); color: inherit; background: rgb(40 8 12 / 0.9); cursor: pointer;
+    transition: background 0.3s, color 0.3s;
   }
-  .plan li span { position: relative; padding: 0 0.3rem; background: inherit; }
-  .plan li:global(.on) { background: var(--gold); color: var(--obsidian); font-weight: 600; }
-  .vr {
-    position: absolute; right: clamp(0.8rem, 3vw, 2.5rem); bottom: clamp(1rem, 6vh, 3rem); z-index: 20;
-    background: var(--ivory); color: var(--crimson-dark); text-decoration: none; padding: 0.6rem 1.1rem; border-radius: 999px;
-    font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
-  }
-  .vr:hover { background: var(--gold); }
-  .hint {
-    position: absolute; left: 50%; top: calc(var(--header-h) + 3vh); translate: -50% 0; z-index: 20; color: var(--crimson-dark);
-    font-size: var(--fs-xs); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; transition: opacity 0.4s;
-  }
-  .static .plan li { cursor: pointer; }
+  .plan button:hover { background: rgb(204 158 74 / 0.25); }
+  .plan .pn { display: none; }
+  .plan li:global(.on) button { background: var(--gold); color: var(--obsidian); font-weight: 600; }
+  /* giảm chuyển động: không ghim dài 5 màn hình, chỉ một khung bấm chuyển lớp */
+  .lopsan:global(.static) { height: auto; }
+  .lopsan:global(.static) .stage { position: relative; height: min(100svh, 52rem); }
+  /* mobile: sơ đồ thu thành hàng 5 nút số (Nam → Bắc) ở trên, chú thích gọn ở dưới, không che cổng */
   @media (max-width: 700px) {
-    .plan { width: 8.5rem; padding: 0.5rem; }
-    .plan li { height: 1.4rem; font-size: 0.55rem; }
-    .caption { right: 1rem; bottom: 4.5rem; }
-    .vr { left: 1rem; right: auto; bottom: 1rem; }
-    .hint { display: none; }
+    .plan { left: 1rem; right: 1rem; width: auto; padding: 0.35rem; top: calc(var(--header-h) + 0.5rem); }
+    .plan-t { display: none; }
+    .plan ol { width: 100%; margin: 0; display: flex; flex-direction: row-reverse; gap: 4px; }
+    .plan ol::before { display: none; }
+    .plan li { flex: 1; }
+    .plan button { min-height: 44px; }
+    .plan .pn { display: inline; font-size: 0.95rem; }
+    .plan .pl { display: none; }
+    .caption { left: 1rem; right: 1rem; bottom: 1rem; max-width: none; }
+    .cap { padding: 0.9rem 1rem; }
+    .name { font-size: 1.6rem; }
   }
 </style>

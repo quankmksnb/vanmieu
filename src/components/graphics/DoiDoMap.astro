@@ -49,7 +49,6 @@
     <p class="year">1010</p>
     <p class="cap-title">Dời đô ra Thăng Long</p>
     <p>Vua Lý Thái Tổ dời đô từ Hoa Lư ra Đại La và đặt tên là Thăng Long, mở ra thời kỳ xây dựng bộ máy nhà nước quy củ, nơi Nho học dần có chỗ đứng.</p>
-    <p class="hint" aria-hidden="true">Cuộn để đi theo đường dời đô ↓</p>
   </div>
 </section>
 
@@ -73,7 +72,8 @@
     const s = { t: 0 };
     gsap.to(s, {
       t: 1, ease: "none",
-      scrollTrigger: { trigger: root, start: "top 70%", end: "bottom 60%", scrub: 0.8 },
+      // tới khi bản đồ nằm giữa màn hình là đã tới Thăng Long (feedback nhóm: giữa màn phải thấy toàn cảnh)
+      scrollTrigger: { trigger: root.querySelector(".map"), start: "top 90%", end: "center 55%", scrub: 0.6 },
       onUpdate: () => place(s.t),
     });
   });
@@ -82,10 +82,11 @@
 <style>
   .doido {
     width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto;
-    display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--space-6); align-items: center;
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr); gap: var(--space-7); align-items: center;
   }
-  .map { background: #f3e6d2; border-radius: 8px; box-shadow: inset 0 0 0 1px #e0ccb0, var(--shadow-photo); padding: var(--space-3); }
-  svg { width: 100%; }
+  /* bản đồ luôn lọt trọn trong màn hình: cao tối đa ~64vh */
+  .map { justify-self: center; width: min(100%, calc(66vh * 600 / 520)); background: #f3e6d2; border: 1px solid #e0ccb0; padding: var(--space-3); }
+  svg { display: block; width: 100%; height: auto; }
   .coast { fill: none; stroke: #7d9aa0; stroke-width: 1.5; }
   .mts path { fill: none; stroke: #8b6d55; stroke-width: 1.4; stroke-linejoin: round; }
   .river { fill: none; stroke: #6f9fb0; stroke-width: 5; stroke-linecap: round; opacity: 0.8; }
@@ -100,13 +101,12 @@
   .compass circle { fill: none; stroke: #8b6d55; } .compass path { fill: #8b6d55; }
   .lbl { font-family: var(--font-body); font-size: 13px; fill: #5a463c; }
   .city { font-family: var(--font-display); font-size: 22px; font-weight: 600; fill: var(--crimson-deep); }
-  .small { font-size: 11px; opacity: 0.8; }
+  .small { font-size: 13px; opacity: 0.85; }
   .sea { font-style: italic; fill: #4f6f78; font-size: 15px; }
   .river-lbl { font-style: italic; fill: #4f7f90; }
 
-  .year { font-family: var(--font-display); font-size: clamp(4rem, 2rem + 6vw, 7rem); line-height: 0.9; color: var(--gold); font-weight: 600; }
+  .year { font-variant-numeric: lining-nums; font-family: var(--font-display); font-size: clamp(4rem, 2rem + 6vw, 7rem); line-height: 0.9; color: var(--gold); font-weight: 600; }
   .cap-title { font-family: var(--font-display); font-size: var(--fs-h3); color: var(--crimson); font-weight: 600; margin: 0.4rem 0 0.6rem; }
   .caption p:not(.year):not(.cap-title) { font-size: var(--fs-sm); color: var(--text-muted); }
-  .hint { margin-top: 1rem; font-size: var(--fs-xs) !important; letter-spacing: 0.15em; text-transform: uppercase; color: var(--crimson) !important; }
-  @media (max-width: 800px) { .doido { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) { .doido { grid-template-columns: 1fr; gap: var(--space-5); } .map { width: 100%; } }
 </style>

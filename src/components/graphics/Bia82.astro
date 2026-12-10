@@ -42,7 +42,7 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
     }
   </ul>
   <p class="foot">
-    68 trên 82 bia thuộc thời Lê Trung Hưng, với hai đợt dựng lớn vào năm 1653 và 1717. Bấm vào chú giải để làm nổi từng nhóm.
+    68 trên 82 bia thuộc thời Lê Trung Hưng, với hai đợt dựng lớn vào năm 1653 và 1717. Bấm từng nhóm để xem riêng.
   </p>
 </section>
 
@@ -73,7 +73,8 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
     gsap.to(state, {
       n: 82,
       ease: "none",
-      scrollTrigger: { trigger: root.querySelector("[data-grid]"), start: "top 80%", end: "bottom 45%", scrub: 0.6 },
+      // feedback nhóm: khi lưới bia tới giữa màn hình thì đã sáng đủ 82 bia
+      scrollTrigger: { trigger: root.querySelector("[data-grid]"), start: "top 95%", end: "center 58%", scrub: 0.5 },
       onUpdate: () => {
         const n = Math.round(state.n);
         counter.textContent = String(n);
@@ -86,11 +87,11 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
 <style>
   .bia82 {
     width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto; padding: var(--space-6);
-    background: var(--obsidian); color: var(--ivory); border-radius: 8px; box-shadow: var(--shadow-photo);
+    background: var(--obsidian); color: var(--ivory);
     --c-leso: #8a6a52; --c-mac: #6f8fa0; --c-1653: var(--gold); --c-1717: #e6c788; --c-lth: #b23a3a;
   }
   .head { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-5); }
-  .count { font-family: var(--font-display); font-size: clamp(4rem, 2rem + 6vw, 7rem); line-height: 0.9; color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 2.2ch; }
+  .count { font-family: var(--font-display); font-size: clamp(3.4rem, 2rem + 5vw, 6rem); line-height: 0.9; color: var(--gold); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; min-width: 2.2ch; }
   .count small { font-size: 0.35em; color: rgb(247 235 224 / 0.5); }
   .title { font-family: var(--font-display); font-size: var(--fs-h3); }
   .range { font-size: var(--fs-sm); opacity: 0.75; }
@@ -116,7 +117,7 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
   .legend { list-style: none; padding: 0; margin-top: var(--space-5); display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .legend button {
     display: inline-flex; align-items: center; gap: 0.5rem; background: rgb(247 235 224 / 0.06); border: 1px solid rgb(247 235 224 / 0.15);
-    border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.8rem; color: inherit;
+    border-radius: 2px; min-height: 44px; padding: 0.35rem 0.8rem; font-size: 0.85rem; color: inherit; cursor: pointer;
   }
   .legend button[aria-pressed="true"] { border-color: var(--gold); background: rgb(204 158 74 / 0.18); }
   .legend strong { color: var(--gold-light); font-weight: 600; }
@@ -126,6 +127,7 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
   .foot { margin-top: var(--space-4); font-size: var(--fs-sm); opacity: 0.75; }
   @media (max-width: 700px) {
     .bia82 { padding: var(--space-5) var(--space-4); }
+    .head { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
     .grid { grid-template-columns: repeat(11, 1fr); gap: 4px; }
   }
 </style>
