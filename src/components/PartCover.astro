@@ -13,6 +13,9 @@ interface Props {
   tone?: "photo" | "night";
 }
 const { part, image, sapo, tone = "photo" } = Astro.props;
+// Số phần viết bằng chữ Hán đại tự (kiểu ghi số trong văn bản cổ) + cách đọc tiếng Việt
+const HAN = ["壹", "貳", "參", "肆", "伍"];
+const VIET = ["một", "hai", "ba", "bốn", "năm"];
 const bg = image ? await getImage({ src: image, width: Math.min(1920, image.width), format: "avif", quality: 60 }) : null;
 const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.width), format: "avif", quality: 60 }) : null;
 ---
@@ -35,13 +38,12 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
   <slot name="art" />
   <div class="pc-inner container">
     <p class="pc-no" data-pc-item>
-      <span class="num">{String(part.no).padStart(2, "0")}</span>
-      <span class="eyebrow">Phần {part.no}</span>
+      <span class="han" aria-hidden="true">{HAN[part.no - 1]}</span>
+      <span class="eyebrow">Phần {VIET[part.no - 1]}</span>
     </p>
     <h1 data-pc-item set:html={part.titleLines.replace("\n", "<br />")} />
     <p class="sapo" data-pc-item>{sapo}</p>
   </div>
-  <div class="pc-scroll" aria-hidden="true"><span></span></div>
 </header>
 
 <script>
@@ -73,16 +75,14 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
       linear-gradient(90deg, rgb(40 7 10 / 0.65), transparent 70%);
   }
   .pc-no { display: flex; align-items: baseline; gap: 1rem; }
-  .num { font-family: var(--font-display); font-size: clamp(3.5rem, 2rem + 6vw, 7rem); line-height: 1; color: var(--gold); font-weight: 500; }
-  h1 { font-size: var(--fs-h1); text-transform: uppercase; margin: 0.4rem 0 1.2rem; max-width: 18ch; }
+  .han { font-family: "LXGW WenKai TC", var(--font-display); font-size: clamp(3.2rem, 2rem + 4.5vw, 5.6rem); line-height: 1; color: var(--gold); }
+  .pc-no .eyebrow { color: var(--gold-light); }
+  h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.2rem); line-height: 1.02; margin: 0.4rem 0 1.2rem; max-width: 16ch; }
   .sapo { max-width: 38rem; font-size: var(--fs-lg); line-height: 1.6; opacity: 0.92; }
-  .pc-scroll { position: absolute; left: 50%; bottom: 1.2rem; width: 1px; height: 52px; background: rgb(247 235 224 / 0.25); overflow: hidden; }
-  .pc-scroll span { position: absolute; inset: 0; background: var(--gold); animation: pc-drip 2s ease-in-out infinite; }
   [data-pc-item] { animation: pc-in 1.2s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
   [data-pc-item]:nth-child(2) { animation-delay: 0.3s; }
   [data-pc-item]:nth-child(3) { animation-delay: 0.45s; }
   .pc-bg img { animation: pc-zoom 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; }
   @keyframes pc-in { from { opacity: 0.01; translate: 0 40px; } }
   @keyframes pc-zoom { from { scale: 1.12; } }
-  @keyframes pc-drip { from { translate: 0 -100%; } to { translate: 0 100%; } }
 </style>

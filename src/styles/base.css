@@ -79,12 +79,13 @@ p { text-wrap: pretty; }
 .container { width: min(100% - 2.5rem, var(--wide)); margin-inline: auto; }
 .measure { width: min(100% - 2.5rem, var(--measure)); margin-inline: auto; }
 
+/* Dòng dẫn nhỏ phía trên tiêu đề: chữ nghiêng kiểu sách, không in hoa giãn chữ */
 .eyebrow {
-  font-family: var(--font-body);
-  font-size: var(--fs-xs);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
   font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--gold);
 }
 .script { font-family: var(--font-script); font-weight: 500; }
@@ -92,10 +93,10 @@ p { text-wrap: pretty; }
 /* Nút */
 .btn {
   display: inline-flex; align-items: center; gap: 0.75em;
-  padding: 0.7em 1.5em;
-  border: 1px solid currentColor; border-radius: 999px;
+  padding: 0.65em 1.2em;
+  border: 1px solid currentColor; border-radius: 2px;
   background: transparent;
-  font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  font-size: var(--fs-sm); font-weight: 500; letter-spacing: 0.01em;
   text-decoration: none;
   transition: background 0.3s, color 0.3s, transform 0.3s var(--ease-out);
 }

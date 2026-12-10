@@ -17,21 +17,22 @@ import { parts, site } from "../data/parts";
       <p>MegaStory, đồ án môn Thiết kế đồ họa.</p>
     </div>
   </div>
-  <p class="motto">Di sản hôm nay, tương lai mai sau</p>
+  <p class="motto">“Hiền tài là nguyên khí của quốc gia”<span>Thân Nhân Trung, văn bia khoa thi năm 1442</span></p>
 </footer>
 
 <style>
   .site-footer { padding: var(--space-8) 0 var(--space-6); font-size: var(--fs-sm); }
   .grid { display: grid; grid-template-columns: 1.2fr 1.6fr 1.2fr; gap: var(--space-6); }
-  .name { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
   .sub { font-family: var(--font-display); font-style: italic; color: var(--gold-light); }
   ul { list-style: none; padding: 0; display: grid; gap: 0.35rem; }
-  a { text-decoration: none; opacity: 0.85; }
+  a { display: inline-block; padding-block: 0.45rem; text-decoration: none; opacity: 0.9; }
   a:hover { opacity: 1; color: var(--gold-light); }
   .meta { display: grid; gap: 0.5rem; align-content: start; opacity: 0.85; }
   .motto {
     text-align: center; margin-top: var(--space-7); font-family: var(--font-display); font-style: italic;
     font-size: 1.3rem; color: var(--gold);
   }
+  .motto span { display: block; margin-top: 0.3rem; font-family: var(--font-body); font-style: normal; font-size: 0.8rem; color: var(--ivory); opacity: 0.75; }
   @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
 </style>

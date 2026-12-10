@@ -20,8 +20,10 @@ const part = partBySlug(slug);
   <PartCover part={part} image={cover} sapo={sapo} tone={coverTone}>
     <slot name="art" slot="art" />
   </PartCover>
-  <article class="prose paper" data-part={part.no}>
-    <slot />
-  </article>
-  <PrevNext part={part} />
+  <div class="paper">
+    <article class="prose" data-part={part.no}>
+      <slot />
+    </article>
+    <PrevNext part={part} />
+  </div>
 </BaseLayout>

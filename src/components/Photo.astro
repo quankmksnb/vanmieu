@@ -55,11 +55,11 @@ if (!widths.length || widths.at(-1)! < src.width) widths.push(src.width);
 <style>
   .photo { margin: 0; }
   .photo :global(img) { width: 100%; height: auto; }
-  figcaption { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.6rem; font-size: var(--fs-xs); line-height: 1.5; color: var(--text-muted); }
+  figcaption { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin-top: 0.55rem; font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); }
   .cap { font-style: italic; }
-  .credit { opacity: 0.8; }
+  .credit { color: var(--ink-soft); }
 
-  .photo--plain :global(img) { border-radius: var(--radius); box-shadow: var(--shadow-photo); }
+  .photo--plain :global(img) { border-radius: 0; }
 
   .photo--polaroid {
     background: #fbf7f0; padding: 0.7rem 0.7rem 0.9rem; box-shadow: var(--shadow-photo);
