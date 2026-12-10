@@ -31,7 +31,7 @@ const { layout = "collage" } = Astro.props;
   .gallery--collage > :global(:nth-child(4)) { grid-column: 1 / 5; grid-row: 4 / span 2; }
 
   .gallery--stamps { grid-template-columns: repeat(4, 1fr); align-items: center; gap: var(--space-6); }
-  .gallery--stamps :global(img) { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+  .gallery--stamps > :global(figure > picture > img) { aspect-ratio: 4 / 3; object-fit: contain; box-shadow: none; border-radius: 0; }
 
   @media (max-width: 800px) {
     .gallery--pair, .gallery--stamps { grid-template-columns: 1fr 1fr; gap: var(--space-4); }

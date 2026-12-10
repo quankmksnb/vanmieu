@@ -1,44 +1,63 @@
 ---
-/** P4 · Infographic "Lớp học mở giữa di tích": các hoạt động giáo dục di sản (theo nội dung Phần 4). */
+/**
+ * P4 · "Lớp học mở giữa di tích": các hoạt động giáo dục di sản, mỗi hoạt động là một ảnh thật + chữ đè.
+ * Bố cục so le (ô rộng / ô hẹp xen kẽ) thay cho lưới thẻ icon. Ảnh lấy từ bộ ảnh nhóm gửi (docx văn miếu13).
+ */
+import { Picture } from "astro:assets";
+import imgKienTruc from "../../assets/img/p2/mai-ngoi-dau-dao.jpg";
+import imgBia from "../../assets/img/p4/hoc-sinh-tham-quan.jpg";
+import imgLopXua from "../../assets/img/p4/lop-thu-phap.jpg";
+import imgLinhVat from "../../assets/img/p2/rong-da-cham-noi.jpg";
+import imgThuPhap from "../../assets/img/p4/du-khach-viet-thu-phap.jpg";
+import imgThuyetMinh from "../../assets/img/p4/thuyet-minh-khach-quoc-te.jpg";
+
 const items = [
-  { t: "Quan sát kiến trúc cổ", d: "Cổng, gác, mái ngói, cột gỗ lim", icon: "M8 26h32M12 26V14l12-6 12 6v12M18 26v-8h12v8" },
-  { t: "Tìm hiểu bia Tiến sĩ", d: "82 tấm bia trên lưng rùa đá", icon: "M16 34V14a8 8 0 0 1 16 0v20M12 34h24M20 18h8M20 23h8M20 28h8" },
-  { t: "Khám phá lớp học xưa", d: "Không gian Quốc Tử Giám, giám sinh", icon: "M10 16l14-6 14 6-14 6zM16 19v8c4 3 12 3 16 0v-8M38 16v9" },
-  { t: "Nhận diện linh vật", d: "Rồng, rùa trong tứ linh", icon: "M12 30c4-10 20-10 24 0M16 30l-2 4M32 30l2 4M24 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8" },
-  { t: "Thực hành thư pháp", d: "Nét bút, ý nghĩa con chữ", icon: "M30 10l6 6-16 16h-6v-6zM26 14l6 6M10 38h28" },
-  { t: "Nghe thuyết minh", d: "Cho khách trong nước và quốc tế", icon: "M16 22a8 8 0 0 1 16 0v6M14 26h4v8h-4zM30 26h4v8h-4z" },
+  { t: "Quan sát kiến trúc cổ", d: "Cổng, gác, mái ngói, cột gỗ lim", img: imgKienTruc, alt: "Mái ngói mũi hài và đầu đao cong" },
+  { t: "Tìm hiểu bia Tiến sĩ", d: "82 tấm bia trên lưng rùa đá", img: imgBia, alt: "Học sinh nghe giới thiệu tại nhà bia Tiến sĩ" },
+  { t: "Khám phá lớp học xưa", d: "Không gian Quốc Tử Giám, giám sinh", img: imgLopXua, alt: "Thầy đồ giảng chữ cho một nhóm người trẻ" },
+  { t: "Nhận diện linh vật", d: "Rồng, rùa trong tứ linh", img: imgLinhVat, alt: "Rồng đá chạm nổi" },
+  { t: "Thực hành thư pháp", d: "Nét bút, ý nghĩa con chữ", img: imgThuPhap, alt: "Du khách nước ngoài tập viết thư pháp cùng thầy đồ" },
+  { t: "Nghe thuyết minh", d: "Cho khách trong nước và quốc tế", img: imgThuyetMinh, alt: "Hướng dẫn viên thuyết minh cho đoàn khách quốc tế tại nhà bia" },
 ];
 ---
 
-<section class="lhm" aria-label="Các hoạt động giáo dục di sản">
-  <p class="center-label" data-reveal><span>Lớp học mở</span>giữa di tích</p>
-  <ol class="grid">
-    {
-      items.map((it, i) => (
-        <li data-reveal data-reveal-delay={i * 90}>
-          <span class="no">{String(i + 1).padStart(2, "0")}</span>
-          <svg viewBox="0 0 48 48" aria-hidden="true"><path d={it.icon} /></svg>
+<ul class="lhm" aria-label="Các hoạt động giáo dục di sản tại Văn Miếu">
+  {
+    items.map((it, i) => (
+      <li data-reveal data-reveal-delay={(i % 2) * 90}>
+        <Picture src={it.img} alt={it.alt} formats={["avif", "webp"]} widths={[480, 800, 1200]} sizes="(max-width: 800px) 100vw, 60vw" />
+        <div class="txt">
           <p class="t">{it.t}</p>
           <p class="d">{it.d}</p>
-        </li>
-      ))
-    }
-  </ol>
-</section>
+        </div>
+      </li>
+    ))
+  }
+</ul>
 
 <style>
-  .lhm { width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto; text-align: center; }
-  .center-label { font-family: var(--font-display); font-size: var(--fs-h3); font-style: italic; color: var(--ink-soft); margin-bottom: var(--space-5); }
-  .center-label span { display: block; font-style: normal; font-weight: 600; font-size: var(--fs-h2); color: var(--crimson); text-transform: uppercase; }
-  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); counter-reset: n; }
-  li {
-    position: relative; padding: var(--space-5) var(--space-4); border-radius: 6px; background: #fbf4ea;
-    border: 1px solid #ecdcc7; transition: translate 0.3s var(--ease-out), box-shadow 0.3s;
+  .lhm {
+    list-style: none; padding: 0; width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 15rem; gap: 6px;
   }
-  li:hover { translate: 0 -4px; box-shadow: var(--shadow-photo); }
-  .no { position: absolute; top: 0.6rem; left: 0.8rem; font-family: var(--font-display); color: var(--gold); font-weight: 600; }
-  svg { width: 52px; height: 52px; margin: 0 auto 0.6rem; fill: none; stroke: var(--crimson); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .t { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
-  .d { font-size: var(--fs-sm); color: var(--text-muted); }
-  @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  /* so le: hàng 1 rộng–hẹp, hàng 2 hẹp–rộng, hàng 3 rộng–hẹp */
+  li:nth-child(1), li:nth-child(4), li:nth-child(5) { grid-column: span 2; }
+  li { position: relative; overflow: hidden; background: var(--obsidian); }
+  li :global(picture), li :global(img) { display: block; width: 100%; height: 100%; }
+  li :global(img) { object-fit: cover; transition: scale 0.8s var(--ease-out); }
+  li:hover :global(img) { scale: 1.04; }
+  .txt {
+    position: absolute; inset: auto 0 0 0; padding: 3rem 1.1rem 0.9rem;
+    background: linear-gradient(transparent, rgb(20 10 8 / 0.82)); color: var(--ivory);
+  }
+  .t { font-family: var(--font-display); font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); font-weight: 600; line-height: 1.15; }
+  .d { font-size: var(--fs-sm); opacity: 0.85; }
+  @media (max-width: 800px) {
+    .lhm { grid-template-columns: 1fr 1fr; grid-auto-rows: 11rem; }
+    li:nth-child(n) { grid-column: auto; }
+    li:nth-child(1), li:nth-child(6) { grid-column: 1 / -1; grid-row: span 1; }
+    .txt { padding: 2.2rem 0.7rem 0.6rem; }
+    .t { font-size: 1.05rem; }
+    .d { display: none; }
+  }
 </style>

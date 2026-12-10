@@ -8,7 +8,8 @@ Repo hiện có: CLAUDE.md, docs/, tools/extract_docx.py, .claude/agents/ (conte
 Mục tiêu điểm: Nội dung 2 · Thiết kế 2,5 · Đồ họa 2,5 · Trải nghiệm 1,5 · Hoàn thiện 1,5.
 Quy tắc: commit chỉ tên user (không Co-Authored-By); push khi user đồng ý.
 
-## Tiến độ (cập nhật 2026-12-09)
+## Tiến độ (cập nhật 2026-12-10)
+- 🔄 **GĐ8** (bản nội dung mới + feedback + bớt cảm giác AI): xem mục Giai đoạn 8 ngay dưới.
 - ✅ GĐ0–3: khung Astro, hệ thống thiết kế, trang chủ (cover + mục lục), 5 trang phần đã có đủ chữ của nhóm + khung chờ đồ họa, trang Nguồn tư liệu (bản nháp).
 - ⚠️ Số chữ (đếm theo từ): P1 ≈ 1.390 · P2 ≈ 1.670 · P3 ≈ 1.330 · **P4 ≈ 1.060 · P5 ≈ 1.050 (dưới 1.200)** → nhóm cần bổ sung (P5: mục “bảo tồn & phát triển bền vững”).
 - ✅ GĐ4 đợt A, B, C: so sánh VM/QTG, timeline thời Trần, thẻ lật (chức quan, giá trị), xin chữ, lớp học mở, Hỏi Cụ Rùa, khung thiết bị · biểu đồ 82 bia, bản đồ dời đô, sách lật tên di tích, zoom Khuê Văn Các, bia + rùa · 5 lớp sân, mở đầu P5 nét sáng. Còn chờ tài nguyên: ảnh xưa/nay (P1), 3 video 3D mapping (P5), quote khách (P4, P5).
@@ -16,6 +17,31 @@ Quy tắc: commit chỉ tên user (không Co-Authored-By); push khi user đồng
   - Đã làm: bỏ subset latin-ext + độ đậm 300 không dùng; vân giấy feTurbulence → ảnh WebP dựng sẵn (`public/tex/`); mở màn cover chạy bằng CSS (không chờ JS), lớp phát sáng chỉ đổi opacity; nhịp đập nút Watch now bằng scale/opacity; sửa tương phản + thứ tự tiêu đề (h4 → h3); sửa lỗi mobile (chữ phát sáng lệch dòng, nhãn bia mất chữ).
   - Kết quả mobile / desktop (Performance): trang chủ 81 / 81–85 · P1 77 / 98 · P2 82 / 98 · P3 78 / 98 · P4 83 / 98 · P5 86 / 99 · Nguồn 92 / 100. TBT mobile trang chủ 2.450 ms → 30 ms. Accessibility 98–100. LCP đo thật ≈ 0,9–1,5 s (LCP mô phỏng ~4 s vì server preview không nén HTML; đo lại trên Vercel). Best-practices 81 chỉ do script Kaspersky http ở máy.
   - Còn: đo lại trên link Vercel, chạy grader, kiểm tra điện thoại thật.
+
+---
+
+## Giai đoạn 8 — Bản nội dung mới (docx 8–15) + feedback hiệu ứng + bớt "cảm giác AI" 🔄 (2026-12-10)
+
+**Đầu vào:** docx văn miếu8–15 (8 = dàn ý, giống 1; 9 = ý tưởng cover + đoạn dẫn trang chủ mới; 10–14 = Phần 1–5 bản mới; 15 = feedback hiệu ứng). 3 agent đánh giá độc lập trên bản live: art director (chấm "độ AI" 6/10), UX/QA responsive (16 lỗi), biên tập nội dung + chấm điểm.
+
+**Quyết định của nhóm:** bỏ hẳn trang Nguồn tư liệu; ảnh 5 lớp sân sẽ thay hình vẽ bằng ảnh thật khi nhóm gửi đủ (pending).
+
+Mỗi đợt một commit riêng, push luôn:
+
+1. ✅ **Bỏ trang Nguồn tư liệu** (link ở header/footer/trước-sau; `/nguon` chuyển về trang chủ).
+2. 🔄 **Đồng bộ nội dung mới**
+   - P1: đoạn "Có thể nói…" xuống sau thẻ chức quan; thêm mục "Học, thi và vinh danh"; thanh kéo so sánh Văn Miếu Môn xưa/nay (ảnh mới của nhóm) thay ảnh polaroid + khung chờ.
+   - P3: cấu tạo bia viết lại 3 phần (trán bia · bài ký gồm lời tựa và đề danh · rùa đá); bỏ mục "Vì sao bia đặt trên lưng rùa" (đã gộp vào rùa đá).
+   - P4: bộ ảnh mùa thi (ảnh mới), lời chia sẻ có ảnh của chị Thúy Hà; Lớp học mở thành lưới ảnh thật + chữ.
+   - P5: lời chia sẻ có ảnh của anh Vũ Hoàng Anh Tuấn (đặt cạnh đoạn 3D mapping), ảnh tour đêm.
+   - Trang chủ: đoạn dẫn mới của nhóm.
+   - Biên tập nhẹ: gạch "–" thống nhất, bỏ quote/danh sách lặp, chữ Hán thẻ giá trị P3 đúng nghĩa (學 師 賢), mốc UNESCO 2010/2011, tiêu đề mục P2, bỏ mọi chú thích "Ảnh: đang cập nhật".
+3. **Feedback hiệu ứng (docx 15)**: bản đồ dời đô nhỏ lại, tới giữa màn đã tới Thăng Long và thấy toàn cảnh · 82 bia sáng hết khi tới giữa màn · sách đổi tên: bấm để mở (bìa sách đóng "biến thiên cùng thời cuộc"), trang tên bên trái, lời bên phải · bia Tiến sĩ: bấm chọn vùng (giữ khung sáng bên trái, danh sách bên phải) · bỏ nút 360° · xin chữ: chỉnh tốc độ nét, nền giấy vàng hoàng cung · bỏ khung polaroid.
+4. **Bớt cảm giác AI (art director)**: bỏ kiểu chữ nhỏ in hoa giãn chữ ở khắp nơi (chỉ giữ ở cover) · cover trang chủ bớt hiệu ứng chồng (bỏ vòng xoay, nhịp đập), "Watch now" → nút tiếng Việt, luôn thấy ngay khi vào trang · mục lục trang chủ: bỏ nút viên thuốc "Khám phá…", câu dẫn tự nhiên · cover phần: số phần chữ Hán 壹 貳 參 肆 伍, tiêu đề chữ thường, số kiểu lining · thẻ thông tin bớt đổ bóng/bo góc, thẻ lật nền phẳng · ảnh không đổ bóng · trước/sau nền giấy, footer bỏ khẩu hiệu, thay bằng câu văn bia có nguồn · microcopy "Cuộn để…", "Chạm vào thẻ…".
+5. **UX/responsive (QA)**: menu mobile giữ focus + trả focus · khung đọc ≤ 70 ký tự · chữ ≥ 12px, vùng chạm ≥ 44px · KVC zoom bị mờ khi phóng · P5 cover: nét sáng gạch qua chữ trên mobile · 5 lớp sân: bản giảm chuyển động gọn, sơ đồ nhỏ trên mobile · thẻ lật 2 cột trên mobile, mặt sau có tên · khung chat bớt khoảng trống · chú thích ảnh đủ tương phản.
+6. **Chấm lại**: chạy lại agent art director + UX trên bản mới → sửa phần còn lại → cập nhật PLAN/CLAUDE → push.
+
+**Vẫn chờ nhóm:** ảnh thật 5 lớp sân (Văn Miếu Môn, Đại Trung Môn, Khuê Văn Các, Đại Thành Môn, Thái Học) · 3 video 3D mapping · nguồn/tác giả từng ảnh · P3/P4/P5 văn xuôi còn dưới 1.200 chữ (gợi ý: P5 "bảo tồn & phát triển bền vững", P4 lễ dâng hương/vinh danh thủ khoa) · xác nhận 1236 là "Quốc Học Viện" hay "Quốc Tử Viện" (thân bài và ghi chú của nhóm đang khác nhau) · P2 và P3 lặp ý (tám mái/cửa sổ tròn, trời tròn đất vuông, rùa đội bia).
 
 ---
 

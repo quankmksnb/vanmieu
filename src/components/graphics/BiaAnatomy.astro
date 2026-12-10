@@ -1,45 +1,73 @@
 ---
 /**
- * P3 · Giải phẫu một tấm bia Tiến sĩ: ảnh bia + rùa đứng yên (sticky), cuộn qua từng vùng
- * (trán bia → bài ký → danh sách Tiến sĩ → rùa đá) thì khung sáng chạy tới vùng đó và hiện chữ + nhãn giá trị.
+ * P3 · Đọc một tấm bia Tiến sĩ (dạng bấm chọn).
+ * Trái: ảnh bia + rùa, khung sáng chạy tới vùng đang chọn, số thứ tự bấm được cạnh từng vùng.
+ * Phải: danh sách 4 vùng; bấm vào một vùng thì khung sáng di chuyển và hiện nội dung vùng đó.
+ * Chữ lấy nguyên từ bản nội dung mới của nhóm (docx văn miếu12).
  * Vùng tính theo % chiều cao ảnh bia khoa Bính Tuất 1766 (bia-tren-lung-rua.jpg).
  */
 import { Picture } from "astro:assets";
 import stela from "../../assets/img/p3/bia-tren-lung-rua.jpg";
 
-interface Step { key: string; label: string; tag: string; text: string; top: number; height: number }
+interface Step { label: string; short: string; tag: string; text: string[]; top: number; height: number }
 const steps: Step[] = [
-  { key: "tran", label: "Trán bia", tag: "Giá trị nghệ thuật", top: 5.5, height: 15.5,
-    text: "Phần đỉnh bia hình vòm cung, chạm khắc tinh xảo các họa tiết mang tính biểu tượng như lưỡng long chầu nhật nguyệt, mây lửa hoặc hoa lá, thể hiện sự tôn nghiêm và khát vọng vươn tới ánh sáng tri thức." },
-  { key: "ky", label: "Bài ký (văn bia)", tag: "Giá trị tư liệu", top: 20, height: 26,
-    text: "Nằm ở phần thân trên, do các đại thần, danh nho đương thời biên soạn. Nội dung ghi lại bối cảnh lịch sử của khoa thi, quy chế tuyển chọn, danh sách các quan giám khảo và gửi gắm tư tưởng giáo dục của triều đình." },
-  { key: "ds", label: "Danh sách Tiến sĩ", tag: "Giá trị lịch sử", top: 44, height: 23,
-    text: "Nằm ở phần thân dưới, khắc rõ họ tên, chức tước, học vị (Đệ nhất giáp, Đệ nhị giáp, Đệ tam giáp) và quê quán của từng người đỗ đạt trong khoa thi đó." },
-  { key: "rua", label: "Rùa đá đội bia", tag: "Biểu tượng trường tồn", top: 68, height: 30,
-    text: "Rùa thuộc bộ tứ linh (Long, Ly, Quy, Phượng), tượng trưng cho sự trường tồn: tên tuổi các bậc hiền tài và truyền thống trọng học sẽ sống mãi với thời gian." },
+  {
+    label: "Trán bia", short: "Trán bia", tag: "Nghệ thuật", top: 5.5, height: 15.5,
+    text: ["Phần đỉnh bia hình vòm cung, chạm khắc tinh xảo các họa tiết mang tính biểu tượng như lưỡng long chầu nhật nguyệt, mây lửa hoặc hoa lá, thể hiện sự tôn nghiêm và khát vọng vươn tới ánh sáng tri thức."],
+  },
+  {
+    label: "Bài ký: lời tựa và lịch sử khoa thi", short: "Bài ký", tag: "Tư liệu", top: 20, height: 26,
+    text: [
+      "Nằm ở phần trung tâm, được bao quanh bởi các đường diềm hoa văn tinh tế. Phần này gồm tiêu đề bia chạy ngang phía trên và khối văn khắc chữ Hán bên trong (gọi chung là bài ký văn bia).",
+      "Phần lời tựa và lịch sử khoa thi do các đại thần, danh nho đương thời biên soạn, ghi lại bối cảnh mở khoa, quy chế tuyển chọn, danh sách quan trường và gửi gắm tư tưởng trọng dụng hiền tài của triều đình.",
+    ],
+  },
+  {
+    label: "Bài ký: đề danh Tiến sĩ", short: "Đề danh Tiến sĩ", tag: "Lịch sử", top: 44, height: 23,
+    text: ["Phần đề danh Tiến sĩ khắc rõ học vị (Đệ nhất giáp, Đệ nhị giáp, Đệ tam giáp), họ tên và quê quán của từng người đỗ đạt trong khoa thi đó."],
+  },
+  {
+    label: "Rùa đá", short: "Rùa đá", tag: "Trường tồn", top: 68, height: 30,
+    text: [
+      "Trong văn hóa truyền thống Việt Nam, rùa là một trong bốn linh vật (Long, Ly, Quy, Phượng), tượng trưng cho sự trường tồn, sức sống bền bỉ và trí tuệ thâm trầm.",
+      "Việc chọn rùa làm bệ đỡ mang hai tầng ý nghĩa: về mặt vật lý, khối đá nặng vững chãi giúp nâng đỡ tấm bia trường tồn qua hàng thế kỷ; về mặt tinh thần, người xưa gửi gắm ước vọng rằng tên tuổi, công trạng của các bậc hiền tài cùng truyền thống trọng học của dân tộc sẽ sống mãi với thời gian, không bao giờ phai mờ.",
+    ],
+  },
 ];
 ---
 
-<section class="anatomy" aria-label="Cấu tạo một tấm bia Tiến sĩ" data-anatomy>
-  <div class="visual">
+<section class="anatomy" aria-label="Đọc một tấm bia Tiến sĩ" data-anatomy>
+  <figure class="visual">
     <div class="frame">
-      <Picture src={stela} alt="Bia Tiến sĩ khoa Bính Tuất (1766) đặt trên lưng rùa đá" formats={["avif", "webp"]} widths={[500, 800, 1067]} sizes="(max-width: 800px) 70vw, 420px" />
-      <div class="hl" data-hl aria-hidden="true"><span data-hl-label></span></div>
+      <Picture src={stela} alt="Bia Tiến sĩ khoa Bính Tuất (1766) đặt trên lưng rùa đá" formats={["avif", "webp"]} widths={[500, 800, 1067]} sizes="(max-width: 800px) 60vw, 420px" />
+      <div class="hl" data-hl aria-hidden="true" style={`top:${steps[0].top}%;height:${steps[0].height}%`}></div>
     </div>
-    <p class="credit">Bia khoa Bính Tuất, Cảnh Hưng 27 (1766) · Ảnh: Trung tâm Hoạt động Văn hóa Khoa học Văn Miếu – Quốc Tử Giám</p>
-  </div>
-  <ol class="steps">
-    {
-      steps.map((s, i) => (
-        <li class="step" data-step={i} data-top={s.top} data-height={s.height} data-label={s.label}>
-          <p class="no">0{i + 1}</p>
+    <ol class="pins" aria-hidden="true">
+      {steps.map((s, i) => (
+        <li><button type="button" tabindex="-1" data-pick={i} data-top={s.top} data-height={s.height} class:list={{ on: i === 0 }} style={`top:${s.top + s.height / 2}%`}>0{i + 1}</button></li>
+      ))}
+    </ol>
+    <figcaption>Bia khoa Bính Tuất, Cảnh Hưng 27 (1766)</figcaption>
+  </figure>
+
+  <div class="read">
+    <div class="panels" aria-live="polite">
+      {steps.map((s, i) => (
+        <article class="panel" data-panel={i} hidden={i !== 0}>
           <h3>{s.label}</h3>
           <p class="tag">{s.tag}</p>
-          <p>{s.text}</p>
-        </li>
-      ))
-    }
-  </ol>
+          {s.text.map((t) => <p>{t}</p>)}
+        </article>
+      ))}
+    </div>
+    <div class="list" role="group" aria-label="Chọn một phần của tấm bia">
+      {steps.map((s, i) => (
+        <button type="button" data-pick={i} data-top={s.top} data-height={s.height} aria-pressed={i === 0 ? "true" : "false"} class:list={{ on: i === 0 }}>
+          <span class="n">0{i + 1}</span> {s.short}
+        </button>
+      ))}
+    </div>
+  </div>
 </section>
 
 <script>
@@ -47,84 +75,70 @@ const steps: Step[] = [
     const root = document.querySelector<HTMLElement>("[data-anatomy]");
     if (!root) return;
     const hl = root.querySelector<HTMLElement>("[data-hl]")!;
-    const label = root.querySelector<HTMLElement>("[data-hl-label]")!;
-    const steps = [...root.querySelectorAll<HTMLElement>("[data-step]")];
-    const activate = (el: HTMLElement) => {
-      steps.forEach((s) => s.classList.toggle("on", s === el));
-      hl.style.top = `${el.dataset.top}%`;
-      hl.style.height = `${el.dataset.height}%`;
-      label.textContent = el.dataset.label!;
-      // vùng sát đỉnh ảnh (trán bia): đặt nhãn xuống dưới khung để không bị cắt mất
-      hl.classList.toggle("label-below", Number(el.dataset.top) < 12);
-      root.classList.add("started");
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
+    const picks = [...root.querySelectorAll<HTMLButtonElement>("[data-pick]")];
+    const select = (i: number) => {
+      const src = picks.find((b) => Number(b.dataset.pick) === i)!;
+      hl.style.top = `${src.dataset.top}%`;
+      hl.style.height = `${src.dataset.height}%`;
+      panels.forEach((p, k) => (p.hidden = k !== i));
+      picks.forEach((b) => {
+        const on = Number(b.dataset.pick) === i;
+        b.classList.toggle("on", on);
+        if (b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", String(on));
+      });
     };
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && activate(e.target as HTMLElement)),
-      // mobile: ảnh ghim chiếm nửa trên, nên lấy thẻ ở dải nửa dưới làm thẻ đang đọc
-      { rootMargin: matchMedia("(max-width: 800px)").matches ? "-58% 0px -12% 0px" : "-45% 0px -45% 0px" },
-    );
-    steps.forEach((s) => io.observe(s));
-    activate(steps[0]);
-    document.addEventListener("astro:before-swap", () => io.disconnect(), { once: true });
+    picks.forEach((b) => b.addEventListener("click", () => select(Number(b.dataset.pick))));
   });
 </script>
 
 <style>
   .anatomy {
     width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto;
-    display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-7);
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-7); align-items: center;
   }
-  .visual { position: sticky; top: calc(var(--header-h) + 2vh); height: fit-content; align-self: start; }
-  .frame { position: relative; width: min(100%, 26rem); margin-inline: auto; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-photo); background: #1b1512; }
-  .frame :global(img) { width: 100%; height: auto; filter: saturate(0.85) brightness(0.92); }
+  .visual { position: relative; margin: 0; width: min(100%, 24rem); justify-self: center; }
+  .frame { position: relative; overflow: hidden; border-radius: 3px; background: #1b1512; }
+  .frame :global(img) { display: block; width: 100%; height: auto; filter: saturate(0.85) brightness(0.92); }
   .hl {
-    position: absolute; left: 6%; right: 6%; top: 5%; height: 15%;
-    border: 2px solid var(--gold); border-radius: 6px;
-    box-shadow: 0 0 0 9999px rgb(10 5 4 / 0.55), 0 0 24px rgb(230 199 136 / 0.7) inset;
-    transition: top 0.7s var(--ease-out), height 0.7s var(--ease-out);
+    position: absolute; left: 6%; right: 6%;
+    border: 2px solid var(--gold); border-radius: 4px;
+    box-shadow: 0 0 0 9999px rgb(10 5 4 / 0.5), 0 0 24px rgb(230 199 136 / 0.6) inset;
+    transition: top 0.6s var(--ease-out), height 0.6s var(--ease-out);
   }
-  .hl span {
-    position: absolute; left: -2px; top: -1.9rem; background: var(--gold); color: var(--obsidian);
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px 4px 4px 0;
+  .pins { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0 auto 0 100%; width: 3rem; }
+  .pins button {
+    position: absolute; left: 0.7rem; translate: 0 -50%;
+    width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--gold);
+    background: var(--ivory); color: var(--crimson); font: 600 0.72rem/1 var(--font-body); cursor: pointer;
+    transition: background 0.3s, color 0.3s;
   }
-  .hl.label-below span { top: auto; bottom: -1.9rem; border-radius: 0 4px 4px 4px; }
-  .credit { font-size: var(--fs-xs); color: var(--text-muted); text-align: center; margin-top: 0.6rem; }
-  .steps { list-style: none; padding: 0; }
-  .step {
-    min-height: 70vh; display: flex; flex-direction: column; justify-content: center;
-    color: var(--ink-soft); transition: opacity 0.5s, color 0.5s;
-  }
-  /* Bước chưa tới: nhạt màu (không dùng opacity để chữ vẫn đủ tương phản) */
-  .step:not(.on) .no { color: #b9a68e; }
-  .step:not(.on) h3 { color: var(--ink-soft); }
-  .step:not(.on) .tag { background: var(--ink-soft); }
-  .step.on { color: var(--ink); }
-  .no { font-family: var(--font-display); color: var(--gold); font-size: 2.4rem; line-height: 1; font-weight: 600; }
-  h3 { font-size: var(--fs-h2); color: var(--crimson); transition: color 0.5s; }
+  .pins button.on, .pins button:hover { background: var(--crimson); color: var(--ivory); border-color: var(--crimson); }
+  figcaption { margin-top: 0.6rem; font-size: var(--fs-xs); color: var(--text-muted); }
+
+  .panels { min-height: 15rem; }
+  .panel h3 { font-size: var(--fs-h2); color: var(--crimson); line-height: 1.1; }
   .tag {
-    display: inline-block; width: fit-content; margin: 0.4rem 0 0.8rem; padding: 0.2rem 0.7rem; border-radius: 999px;
-    background: var(--crimson); color: var(--ivory); font-size: var(--fs-xs); transition: background 0.5s; letter-spacing: 0.12em; text-transform: uppercase;
+    display: inline-block; margin: 0.6rem 0 0.9rem; padding: 0.15rem 0.6rem;
+    border: 1px solid rgb(158 14 24 / 0.35); color: var(--crimson); font-size: var(--fs-xs);
   }
-  /* Mobile: ảnh bia ghim ở trên, có nền giấy che kín; các thẻ chữ cuộn lên và trượt XUỐNG DƯỚI ảnh,
-     nên chữ không bao giờ đè lên ảnh. Thẻ đang đọc nằm ở nửa dưới màn hình. */
+  .panel p:not(.tag) { margin-top: 0.6rem; }
+  .list { display: grid; gap: 0.5rem; margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid rgb(90 70 60 / 0.2); }
+  .list button {
+    display: flex; align-items: center; gap: 0.9rem; min-height: 2.9rem; padding: 0.55rem 1rem; text-align: left;
+    background: transparent; border: 1px solid rgb(158 14 24 / 0.45); border-radius: 3px;
+    color: var(--crimson); font: 500 var(--fs-sm)/1.3 var(--font-body); cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .list button:hover { background: rgb(158 14 24 / 0.07); }
+  .list button.on { background: var(--crimson); color: var(--ivory); border-color: var(--crimson); }
+  .n { font-variant-numeric: tabular-nums; opacity: 0.8; }
+
   @media (max-width: 800px) {
-    .anatomy { grid-template-columns: 1fr; gap: 0; }
-    .visual {
-      /* dính sát mép trên; chừa chỗ cho header (header ẩn khi cuộn xuống thì phần này vẫn là nền giấy, không lộ thẻ chữ) */
-      top: 0; z-index: 2;
-      margin-inline: -1.25rem; padding: calc(var(--header-h) + 0.5rem) 1.25rem 1.75rem;
-      background: linear-gradient(var(--paper-bg, var(--ivory)) calc(100% - 1.25rem), transparent);
-    }
-    .frame { width: auto; height: 36vh; aspect-ratio: 1067 / 1600; }
-    .frame :global(img) { height: 100%; object-fit: cover; }
-    .credit { display: none; }
-    .steps { position: relative; z-index: 1; padding-top: 1rem; }
-    .step {
-      min-height: 0; margin-bottom: 42vh; padding: 1.1rem 1.2rem 1.3rem;
-      background: #fbf4ea; border-left: 3px solid var(--gold); border-radius: 6px; box-shadow: var(--shadow-photo);
-    }
-    .step:last-child { margin-bottom: 12vh; }
-    .no { font-size: 1.8rem; }
-    h3 { font-size: var(--fs-h3); }
+    .anatomy { grid-template-columns: 1fr; gap: var(--space-5); }
+    .visual { width: min(62vw, 15rem); translate: -1.2rem 0; }
+    .list { grid-template-columns: 1fr 1fr; order: -1; margin: 0 0 var(--space-4); padding: 0; border: 0; }
+    .read { display: flex; flex-direction: column; }
+    .panels { min-height: 0; }
   }
 </style>
