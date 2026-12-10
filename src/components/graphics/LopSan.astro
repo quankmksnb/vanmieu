@@ -163,7 +163,7 @@ const svgFor = (l: Layer, i: number) => {
 </section>
 
 <script>
-  import { ScrollTrigger, reducedMotion } from "../../scripts/motion";
+  import { gsap, ScrollTrigger, reducedMotion } from "../../scripts/motion";
   document.addEventListener("astro:page-load", () => {
     const root = document.querySelector<HTMLElement>("[data-lopsan]");
     if (!root) return;
@@ -172,6 +172,8 @@ const svgFor = (l: Layer, i: number) => {
     const plan = [...root.querySelectorAll<HTMLElement>("[data-plan]")];
     const last = layers.length - 1;
     let shown = -1;
+    // Nhớ giá trị đã đặt để không ghi lại style khi không đổi (đỡ tính lại layout/style mỗi khung hình)
+    const prev = layers.map(() => ({ s: -1, o: -1 }));
 
     const render = (p: number) => {
       const x = p * last; // 0 → 4
@@ -181,9 +183,12 @@ const svgFor = (l: Layer, i: number) => {
         let scale = i === 0 ? 1 : 0.86 + 0.14 * pre;
         let op = 1;
         if (i < last && t > 0) { scale = 1 + Math.pow(t, 2.2) * 9; op = t < 0.75 ? 1 : 1 - (t - 0.75) / 0.25; }
-        el.style.transform = `scale(${scale})`;
-        el.style.opacity = String(op);
-        el.style.visibility = op <= 0.01 ? "hidden" : "visible";
+        scale = Math.round(scale * 1000) / 1000;
+        op = op < 0.01 ? 0 : Math.round(op * 1000) / 1000;
+        // Không bật/tắt visibility: lớp đã ẩn mà hiện lại khi đang phóng to ~10 lần buộc trình duyệt
+        // vẽ lại cả lớp ở kích thước khổng lồ (nguyên nhân giật khi cuộn ngược lên). Chỉ đổi opacity.
+        if (prev[i].s !== scale) { el.style.transform = `scale(${scale})`; prev[i].s = scale; }
+        if (prev[i].o !== op) { el.style.opacity = String(op); prev[i].o = op; }
       });
       const cur = Math.min(last, Math.floor(x + 0.35));
       if (cur !== shown) {
@@ -206,7 +211,14 @@ const svgFor = (l: Layer, i: number) => {
       return;
     }
     render(0);
-    const st = ScrollTrigger.create({ trigger: root, start: "top top", end: "bottom bottom", scrub: 0.5, onUpdate: (s) => render(s.progress) });
+    // Tiến độ đi qua một tween có scrub để chuyển động được làm mượt đều cả khi cuộn xuống lẫn cuộn lên
+    const state = { p: 0 };
+    const tw = gsap.to(state, {
+      p: 1, ease: "none",
+      scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.6 },
+      onUpdate: () => render(state.p),
+    });
+    const st = tw.scrollTrigger!;
     // bấm một lớp trên sơ đồ: cuộn tới đúng chỗ lớp đó hiện ra
     plan.forEach((li) => li.querySelector("button")!.addEventListener("click", () => {
       const k = Number(li.dataset.plan);
@@ -219,12 +231,12 @@ const svgFor = (l: Layer, i: number) => {
   .lopsan { position: relative; height: calc(var(--n) * 110vh); margin: var(--space-6) 0; background: #2a120d; }
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .layers { position: absolute; inset: 0; }
-  .layer { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform, opacity; }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform, opacity; backface-visibility: hidden; }
 
   .caption { position: absolute; left: clamp(1rem, 4vw, 3rem); bottom: clamp(1rem, 6vh, 3rem); z-index: 20; max-width: 26rem; }
   .cap {
     background: rgb(40 8 12 / 0.94); color: var(--ivory); padding: var(--space-5); border-radius: 2px;
-    border-left: 3px solid var(--gold); backdrop-filter: blur(6px); animation: cap-in 0.5s var(--ease-out);
+    border-left: 3px solid var(--gold); animation: cap-in 0.5s var(--ease-out);
   }
   .cap[hidden] { display: none; }
   @keyframes cap-in { from { opacity: 0; translate: 0 12px; } }
@@ -235,7 +247,7 @@ const svgFor = (l: Layer, i: number) => {
   .plan {
     position: absolute; right: clamp(0.8rem, 3vw, 2.5rem); top: calc(var(--header-h) + 2vh); z-index: 20;
     background: rgb(40 8 12 / 0.94); color: var(--ivory); border-radius: 2px; padding: 0.7rem 0.8rem; width: 11.5rem;
-    backdrop-filter: blur(6px); border: 1px solid rgb(204 158 74 / 0.4);
+    border: 1px solid rgb(204 158 74 / 0.4);
   }
   .plan-t { font-family: var(--font-display); font-style: italic; font-size: 0.85rem; opacity: 0.75; text-align: center; }
   .plan ol { list-style: none; padding: 0; margin: 0.4rem auto; width: 70%; display: grid; gap: 3px; position: relative; }
