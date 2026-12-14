@@ -29,7 +29,7 @@
   /* Thang cỡ chữ (responsive) */
   --fs-xs: 0.78rem;
   --fs-sm: 0.9rem;
-  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-base: clamp(1.05rem, 0.98rem + 0.3vw, 1.1875rem);
   --fs-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
   --fs-h3: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
   --fs-h2: clamp(1.8rem, 1.4rem + 1.8vw, 2.8rem);
@@ -47,7 +47,7 @@
   --space-8: 4.5rem;
   --space-9: 7rem;
 
-  --measure: 48rem; /* độ rộng khối đọc */
+  --measure: 54rem; /* độ rộng khối đọc */
   --wide: 72rem;
   --radius: 4px;
   --shadow-photo: 0 10px 30px rgb(40 15 10 / 0.25), 0 2px 6px rgb(40 15 10 / 0.15);
