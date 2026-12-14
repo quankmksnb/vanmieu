@@ -13,10 +13,8 @@ interface Props {
   tone?: "photo" | "night";
 }
 const { part, image, sapo, tone = "photo" } = Astro.props;
-// Bố cục riêng từng phần: 1 góc dưới trái · 2 góc trên phải · 3 chính giữa, chữ Hán làm nền · 4 tờ giấy đặt lên ảnh
+// Bố cục riêng từng phần: 1 góc dưới trái · 2 góc trên phải · 3 chính giữa · 4 tờ giấy đặt lên ảnh
 const layout = tone === "night" ? "night" : `l${part.no}`;
-// Số phần viết bằng chữ Hán đại tự (kiểu ghi số trong văn bản cổ) + cách đọc tiếng Việt
-const HAN = ["壹", "貳", "參", "肆", "伍"];
 const VIET = ["một", "hai", "ba", "bốn", "năm"];
 const bg = image ? await getImage({ src: image, width: Math.min(1920, image.width), format: "avif", quality: 60 }) : null;
 const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.width), format: "avif", quality: 60 }) : null;
@@ -38,10 +36,8 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
     )
   }
   <slot name="art" />
-  {layout === "l3" && <span class="han-bg" aria-hidden="true">{HAN[part.no - 1]}</span>}
   <div class:list={["pc-inner container", layout === "l4" && "paper"]}>
     <p class="pc-no" data-pc-item>
-      <span class="han" aria-hidden="true">{HAN[part.no - 1]}</span>
       <span class="eyebrow">Phần {VIET[part.no - 1]}</span>
     </p>
     <h1 data-pc-item set:html={part.titleLines.replace("\n", "<br />")} />
@@ -78,8 +74,6 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
     background: linear-gradient(180deg, rgb(30 6 8 / 0.35) 0%, rgb(30 6 8 / 0.25) 35%, rgb(40 7 10 / 0.92) 100%),
       linear-gradient(90deg, rgb(40 7 10 / 0.65), transparent 70%);
   }
-  .pc-no { display: flex; align-items: baseline; gap: 1rem; }
-  .han { font-family: "LXGW WenKai TC", var(--font-display); font-size: clamp(3.2rem, 2rem + 4.5vw, 5.6rem); line-height: 1; color: var(--gold); }
   .pc-no .eyebrow { color: var(--gold-light); }
   h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.2rem); line-height: 1.02; margin: 0.4rem 0 1.2rem; text-wrap: balance; }
   .sapo { max-width: 38rem; font-size: var(--fs-lg); line-height: 1.6; opacity: 0.92; }
@@ -93,21 +87,13 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
   /* ---- Phần 2: chữ ở góc trên phải, ảnh tối dần từ trên xuống ---- */
   .pc--l2 { align-items: flex-start; }
   .pc--l2 .pc-inner { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-  .pc--l2 .pc-no { flex-direction: row-reverse; }
   .pc--l2 .pc-bg::after {
     background: linear-gradient(0deg, rgb(30 6 8 / 0.2) 0%, rgb(30 6 8 / 0.3) 45%, rgb(40 7 10 / 0.9) 100%),
       linear-gradient(270deg, rgb(40 7 10 / 0.6), transparent 70%);
   }
-  /* ---- Phần 3: chính giữa, chữ Hán lớn mờ làm nền ---- */
+  /* ---- Phần 3: chính giữa ---- */
   .pc--l3 { align-items: center; text-align: center; }
   .pc--l3 .pc-inner { display: flex; flex-direction: column; align-items: center; }
-  /* Chữ Hán nền đặt ngoài .pc-inner (khối này bị GSAP transform khi cuộn) */
-  .pc--l3 .pc-no .han { display: none; }
-  .han-bg {
-    position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: -1; line-height: 1;
-    font-family: "LXGW WenKai TC", var(--font-display); font-size: min(64svh, 60vw);
-    color: var(--gold); opacity: 0.22; pointer-events: none;
-  }
   .pc--l3 .sapo { max-width: 34rem; }
   .pc--l3 .pc-bg::after {
     background: radial-gradient(ellipse at 50% 55%, rgb(30 6 8 / 0.82), rgb(30 6 8 / 0.55) 60%, rgb(30 6 8 / 0.35));
@@ -118,13 +104,11 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
     padding: clamp(1.5rem, 3vw, 2.6rem); color: var(--ink); border-top: 3px solid var(--crimson);
   }
   .pc--l4 h1 { color: var(--crimson); font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); }
-  .pc--l4 .han { color: var(--crimson); }
   .pc--l4 .pc-no .eyebrow { color: var(--crimson); }
   .pc--l4 .sapo { font-size: var(--fs-base); opacity: 1; }
   .pc--l4 .pc-bg::after { background: linear-gradient(180deg, transparent 50%, rgb(30 6 8 / 0.45)); }
   @media (max-width: 700px) {
     .pc--l2 .pc-inner { align-items: flex-start; text-align: left; }
-    .pc--l2 .pc-no { flex-direction: row; }
     .pc--l2 { align-items: flex-end; }
     .pc--l2 .pc-bg::after {
       background: linear-gradient(180deg, rgb(30 6 8 / 0.35) 0%, rgb(30 6 8 / 0.25) 35%, rgb(40 7 10 / 0.92) 100%);

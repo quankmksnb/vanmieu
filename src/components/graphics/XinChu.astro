@@ -63,7 +63,6 @@ const wishes = [
       <p class="mean" data-mean>Ông đồ sẽ cho bạn một chữ.</p>
     </div>
   </div>
-  <p class="src">Thứ tự nét theo dữ liệu Make Me a Hanzi / Hanzi Writer (Arphic Public License)</p>
 
   <script type="application/json" data-wishes set:html={JSON.stringify(wishes)} />
 </section>
@@ -203,7 +202,6 @@ const wishes = [
   .meaning { text-align: center; max-width: 22rem; min-height: 6.5rem; }
   .viet { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; color: var(--gold-light); }
   .mean { font-size: var(--fs-sm); opacity: 0.9; }
-  .src { grid-column: 1 / -1; text-align: center; font-size: 0.75rem; opacity: 0.55; margin: 0; }
   @media (max-width: 760px) {
     .xinchu { grid-template-columns: 1fr; padding-inline: var(--space-5); }
     .opt { flex-direction: column; gap: 0.15rem; padding: 0.6rem 0.5rem; }

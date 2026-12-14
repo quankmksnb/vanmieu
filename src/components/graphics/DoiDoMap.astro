@@ -2,7 +2,7 @@
 /**
  * P1 · Bản đồ dời đô: Hoa Lư → Đại La (Thăng Long), năm 1010.
  * Khối bản đồ ghim giữa màn hình: người xem thấy rõ Hoa Lư trước, cuộn tiếp thì đường vàng
- * mới chạy dần từ Hoa Lư lên Thăng Long (thuyền đi theo), tới nơi thì Thăng Long sáng lên.
+ * mới chạy dần từ Hoa Lư lên Thăng Long (biểu tượng kinh thành đi theo), tới nơi thì Thăng Long sáng lên.
  * Nền bản đồ: ảnh do nhóm cung cấp; đường đi là minh họa, không theo tuyến chính xác.
  */
 import { Picture } from "astro:assets";
@@ -34,10 +34,9 @@ const ROUTE = "M420 538 C 452 486, 470 430, 455 372 S 404 262, 380 214 S 344 152
           <text x="12" y="29">Thăng Long · 1010</text>
         </g>
       </g>
-      <!-- Thuyền rồng đi theo đường -->
-      <g class="boat" data-boat transform="translate(420 538)">
-        <circle r="22" class="spark-halo" />
-        <circle r="9" class="spark" />
+      <!-- Biểu tượng kinh thành di chuyển theo đường dời đô -->
+      <g class="citadel" data-citadel transform="translate(420 538)">
+        <path d="M-14 4 h28 v8 h-28z M-11 -2 h22 v6 h-22z M-7 -9 h14 l4 7 h-22z M-2 12 v-6 h4 v6" />
       </g>
     </svg>
   </div>
@@ -63,14 +62,14 @@ const ROUTE = "M420 538 C 452 486, 470 430, 455 372 S 404 262, 380 214 S 344 152
     const root = document.querySelector<HTMLElement>("[data-doido]");
     if (!root) return;
     const route = root.querySelector<SVGPathElement>("[data-route]")!;
-    const boat = root.querySelector<SVGGElement>("[data-boat]")!;
+    const citadel = root.querySelector<SVGGElement>("[data-citadel]")!;
     const bar = root.querySelector<HTMLElement>("[data-bar]")!;
     const len = route.getTotalLength();
     route.style.strokeDasharray = `${len}`;
     const place = (t: number) => {
       route.style.strokeDashoffset = `${len * (1 - t)}`;
       const p = route.getPointAtLength(len * t);
-      boat.setAttribute("transform", `translate(${p.x} ${p.y})`);
+      citadel.setAttribute("transform", `translate(${p.x} ${p.y})`);
       bar.style.transform = `scaleX(${t})`;
       root.classList.toggle("moving", t > 0.02 && t < 0.98);
       root.classList.toggle("arrived", t >= 0.98);
@@ -122,10 +121,9 @@ const ROUTE = "M420 538 C 452 486, 470 430, 455 372 S 404 262, 380 214 S 344 152
   .tag text { font: 600 24px var(--font-display); fill: var(--crimson-deep); font-variant-numeric: lining-nums; }
   .to .tag { opacity: 0.35; transition: opacity 0.5s; }
   .arrived .to .tag { opacity: 1; }
-  .boat { opacity: 0; transition: opacity 0.3s; }
-  .moving .boat { opacity: 1; }
-  .spark { fill: #fff3c4; filter: drop-shadow(0 0 8px #ffd27a) drop-shadow(0 0 18px #e0ac3e); }
-  .spark-halo { fill: rgb(255 214 130 / 0.3); }
+  .citadel { opacity: 0; transition: opacity 0.3s; }
+  .moving .citadel { opacity: 1; }
+  .citadel path { fill: var(--crimson-deep); stroke: var(--gold); stroke-width: 1; }
 
   .caption {
     position: absolute; right: 3%; bottom: 6%; width: min(40%, 22rem); display: grid;
