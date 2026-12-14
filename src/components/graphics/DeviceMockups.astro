@@ -11,7 +11,7 @@ import fb from "../../assets/img/p5/fanpage-van-mieu.jpg";
       <div class="chrome" aria-hidden="true"><span>vanmieu.gov.vn</span></div>
       <Picture src={web} alt="Trang chủ website chính thức Văn Miếu – Quốc Tử Giám" formats={["avif", "webp"]} widths={[600, 1000, 1400]} sizes="(max-width: 800px) 90vw, 760px" />
     </div>
-    <div class="base" aria-hidden="true"></div>
+    <div class="base-spacer" aria-hidden="true"></div>
     <figcaption><strong>Website</strong> · tra cứu lịch sử, tham quan, chương trình giáo dục di sản</figcaption>
   </figure>
   <figure class="browser" data-reveal data-reveal-delay="200">
@@ -37,9 +37,8 @@ import fb from "../../assets/img/p5/fanpage-van-mieu.jpg";
   .chrome { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #2b2931; color: #aaa; font-size: 0.7rem; }
   .chrome span { margin-inline: auto; background: #1d1b22; padding: 2px 10px; border-radius: 10px; }
   .screen :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; display: block; }
-  .base { height: 14px; margin: 0 -5%; background: linear-gradient(#cfcfd4, #9a9aa2); border-radius: 0 0 14px 14px; }
+  .base-spacer { height: 14px; flex-shrink: 0; }
   .browser .screen { border-width: 10px; border-bottom-width: 14px; border-radius: 12px 12px 0 0; }
-  .browser .base-spacer { height: 14px; flex-shrink: 0; }
   .credit { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--text-muted); text-align: center; }
   @media (max-width: 760px) { .devices { grid-template-columns: 1fr; } }
 </style>
