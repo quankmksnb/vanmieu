@@ -13,8 +13,9 @@ interface Props {
   tone?: "photo" | "night";
 }
 const { part, image, sapo, tone = "photo" } = Astro.props;
-// Bố cục riêng từng phần: 1 góc dưới trái · 2 góc trên phải · 3 chính giữa · 4 tờ giấy đặt lên ảnh
-const layout = tone === "night" ? "night" : `l${part.no}`;
+// Bố cục riêng từng phần: 1 & 4 góc dưới trái · 2 góc trên phải · 3 chính giữa
+const layout =
+  tone === "night" ? "night" : part.no === 4 ? "l1" : `l${part.no}`;
 const VIET = ["một", "hai", "ba", "bốn", "năm"];
 const bg = image ? await getImage({ src: image, width: Math.min(1920, image.width), format: "avif", quality: 60 }) : null;
 const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.width), format: "avif", quality: 60 }) : null;
@@ -36,7 +37,7 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
     )
   }
   <slot name="art" />
-  <div class:list={["pc-inner container", layout === "l4" && "paper"]}>
+  <div class="pc-inner container">
     <p class="pc-no" data-pc-item>
       <span class="eyebrow">Phần {VIET[part.no - 1]}</span>
     </p>
@@ -98,15 +99,6 @@ const bgSm = image ? await getImage({ src: image, width: Math.min(900, image.wid
   .pc--l3 .pc-bg::after {
     background: radial-gradient(ellipse at 50% 55%, rgb(30 6 8 / 0.82), rgb(30 6 8 / 0.55) 60%, rgb(30 6 8 / 0.35));
   }
-  /* ---- Phần 4: tờ giấy ivory đặt lên ảnh ---- */
-  .pc--l4 .pc-inner {
-    width: min(100% - 2.5rem, 42rem); margin-inline: max(1.25rem, (100% - var(--wide)) / 2) auto;
-    padding: clamp(1.5rem, 3vw, 2.6rem); color: var(--ink); border-top: 3px solid var(--crimson);
-  }
-  .pc--l4 h1 { color: var(--crimson); font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); }
-  .pc--l4 .pc-no .eyebrow { color: var(--crimson); }
-  .pc--l4 .sapo { font-size: var(--fs-base); opacity: 1; }
-  .pc--l4 .pc-bg::after { background: linear-gradient(180deg, transparent 50%, rgb(30 6 8 / 0.45)); }
   @media (max-width: 700px) {
     .pc--l2 .pc-inner { align-items: flex-start; text-align: left; }
     .pc--l2 { align-items: flex-end; }

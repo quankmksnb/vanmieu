@@ -17,8 +17,9 @@ import fb from "../../assets/img/p5/fanpage-van-mieu.jpg";
   <figure class="browser" data-reveal data-reveal-delay="200">
     <div class="screen">
       <div class="chrome" aria-hidden="true"><span>facebook.com</span></div>
-      <Picture src={fb} alt="Fanpage Facebook Di tích Văn Miếu – Quốc Tử Giám" formats={["avif", "webp"]} widths={[500, 900, 1300]} sizes="(max-width: 800px) 90vw, 440px" />
+      <Picture src={fb} alt="Fanpage Facebook Di tích Văn Miếu – Quốc Tử Giám" formats={["avif", "webp"]} widths={[600, 1000, 1400]} sizes="(max-width: 800px) 90vw, 760px" />
     </div>
+    <div class="base-spacer" aria-hidden="true"></div>
     <figcaption><strong>Fanpage</strong> · cập nhật hoạt động, sự kiện hằng ngày</figcaption>
   </figure>
   <p class="credit">Ảnh chụp màn hình: vanmieu.gov.vn và fanpage Di tích Văn Miếu – Quốc Tử Giám</p>
@@ -27,18 +28,18 @@ import fb from "../../assets/img/p5/fanpage-van-mieu.jpg";
 <style>
   .devices {
     width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto;
-    display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--space-6); align-items: end;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start;
   }
-  figure { margin: 0; }
+  figure { margin: 0; display: flex; flex-direction: column; }
   figcaption { margin-top: 0.8rem; font-size: var(--fs-sm); color: var(--text-muted); text-align: center; }
   figcaption strong { color: var(--crimson); }
   .screen { border: 10px solid #1d1b22; border-bottom-width: 14px; border-radius: 12px 12px 0 0; background: #1d1b22; overflow: hidden; }
   .chrome { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: #2b2931; color: #aaa; font-size: 0.7rem; }
   .chrome span { margin-inline: auto; background: #1d1b22; padding: 2px 10px; border-radius: 10px; }
-  .screen :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  .screen :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; display: block; }
   .base { height: 14px; margin: 0 -5%; background: linear-gradient(#cfcfd4, #9a9aa2); border-radius: 0 0 14px 14px; }
-  .browser .screen { border-width: 6px; border-radius: 6px; }
-  .browser .screen :global(img) { aspect-ratio: 16 / 10; object-position: center top; background: #fff; object-fit: contain; }
+  .browser .screen { border-width: 10px; border-bottom-width: 14px; border-radius: 12px 12px 0 0; }
+  .browser .base-spacer { height: 14px; flex-shrink: 0; }
   .credit { grid-column: 1 / -1; font-size: var(--fs-xs); color: var(--text-muted); text-align: center; }
   @media (max-width: 760px) { .devices { grid-template-columns: 1fr; } }
 </style>

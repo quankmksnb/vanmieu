@@ -2,7 +2,7 @@
 /**
  * P3 · Đọc một tấm bia Tiến sĩ (dạng bấm chọn).
  * Trái: ảnh bia + rùa, khung sáng chạy tới vùng đang chọn, số thứ tự bấm được cạnh từng vùng.
- * Phải: danh sách 4 vùng; bấm vào một vùng thì khung sáng di chuyển và hiện nội dung vùng đó.
+ * Phải: danh sách 3 vùng (trán bia, bài ký, rùa đá); bấm vào một vùng thì khung sáng di chuyển và hiện nội dung vùng đó.
  * Chữ lấy nguyên từ bản nội dung mới của nhóm (docx văn miếu12).
  * Vùng tính theo % chiều cao ảnh bia khoa Bính Tuất 1766 (bia-tren-lung-rua.jpg).
  */
@@ -16,15 +16,12 @@ const steps: Step[] = [
     text: ["Phần đỉnh bia hình vòm cung, chạm khắc tinh xảo các họa tiết mang tính biểu tượng như lưỡng long chầu nhật nguyệt, mây lửa hoặc hoa lá, thể hiện sự tôn nghiêm và khát vọng vươn tới ánh sáng tri thức."],
   },
   {
-    label: "Bài ký: lời tựa và lịch sử khoa thi", short: "Bài ký", tag: "Tư liệu", top: 20, height: 26,
+    label: "Bài ký (Văn bia)", short: "Bài ký", tag: "Tư liệu", top: 20, height: 47,
     text: [
-      "Nằm ở phần trung tâm, được bao quanh bởi các đường diềm hoa văn tinh tế. Phần này gồm tiêu đề bia chạy ngang phía trên và khối văn khắc chữ Hán bên trong (gọi chung là bài ký văn bia).",
-      "Phần lời tựa và lịch sử khoa thi do các đại thần, danh nho đương thời biên soạn, ghi lại bối cảnh mở khoa, quy chế tuyển chọn, danh sách quan trường và gửi gắm tư tưởng trọng dụng hiền tài của triều đình.",
+      "Nằm ở phần trung tâm, được bao quanh bởi các đường diềm hoa văn tinh tế. Phần này gồm tiêu đề bia chạy ngang phía trên và khối văn khắc chữ Hán bên trong, bao gồm:",
+      "Phần lời tựa và lịch sử khoa thi: Do các đại thần, danh nho đương thời biên soạn, ghi lại bối cảnh mở khoa, quy chế tuyển chọn, danh sách quan trường và gửi gắm tư tưởng trọng dụng hiền tài của triều đình.",
+      "Phần đề danh Tiến sĩ: Khắc rõ học vị (Đệ nhất giáp, Đệ nhị giáp, Đệ tam giáp), họ tên và quê quán của từng người đỗ đạt trong khoa thi đó.",
     ],
-  },
-  {
-    label: "Bài ký: đề danh Tiến sĩ", short: "Đề danh Tiến sĩ", tag: "Lịch sử", top: 44, height: 23,
-    text: ["Phần đề danh Tiến sĩ khắc rõ học vị (Đệ nhất giáp, Đệ nhị giáp, Đệ tam giáp), họ tên và quê quán của từng người đỗ đạt trong khoa thi đó."],
   },
   {
     label: "Rùa đá", short: "Rùa đá", tag: "Trường tồn", top: 68, height: 30,
