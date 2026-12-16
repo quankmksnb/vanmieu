@@ -12,17 +12,18 @@ const { layout = "collage" } = Astro.props;
 
 <style>
   .gallery { width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto; display: grid; gap: var(--space-5); }
-  .gallery :global(img) { width: 100%; object-fit: cover; }
+  .gallery :global(img) { width: 100%; object-fit: contain; object-position: center; }
+  .gallery :global(figure > picture) { background: #f0e4d6; }
 
   .gallery--pair { grid-template-columns: 1fr 1fr; align-items: start; }
-  .gallery--pair :global(img) { aspect-ratio: 4 / 3; }
+  .gallery--pair :global(img) { height: auto; max-height: 28rem; }
 
   .gallery--collage { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 9rem; }
   /* Ảnh phải lấp đúng ô lưới: picture co giãn theo ô, img cao 100% và cắt bằng object-fit.
      Selector dài hơn để thắng `.photo img { height: auto }` của Photo (nếu không ảnh tràn đè lên chữ bên dưới). */
   .gallery--collage > :global(figure) { display: flex; flex-direction: column; min-height: 0; }
   .gallery--collage > :global(figure > picture) { display: block; flex: 1 1 0; min-height: 0; }
-  .gallery--collage > :global(figure > picture > img) { height: 100%; }
+  .gallery--collage > :global(figure > picture > img) { height: 100%; object-fit: contain; }
   .gallery--collage > :global(figure > figcaption) { flex: none; }
   /* So le: cột trái 3 + 2 hàng, cột phải 2 + 3 hàng, hai cột bằng nhau ở đáy */
   .gallery--collage > :global(:nth-child(1)) { grid-column: 1 / 5; grid-row: 1 / span 3; }
@@ -40,7 +41,7 @@ const { layout = "collage" } = Astro.props;
     .gallery--collage > :global(:nth-child(1)),
     .gallery--collage > :global(:last-child:nth-child(even)) { grid-column: 1 / -1 !important; }
     .gallery--collage > :global(figure > picture) { flex: none; }
-    .gallery--collage > :global(figure > picture > img) { aspect-ratio: 4 / 3; height: auto; }
+    .gallery--collage > :global(figure > picture > img) { height: auto; max-height: none; }
   }
   @media (max-width: 520px) { .gallery--pair { grid-template-columns: 1fr; } }
 </style>

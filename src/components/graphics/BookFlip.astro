@@ -139,7 +139,7 @@ const labels = [
   .face { position: absolute; inset: 0; backface-visibility: hidden; }
   .face.back { transform: rotateY(180deg); }
   .page.art { height: 100%; overflow: hidden; background: #2a120d; box-shadow: 6px 10px 24px rgb(60 20 10 / 0.16); }
-  .page.art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .page.art img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
   .leaf-base .page { border-radius: 0 3px 3px 0; }
   [data-leaf="0"] .face.front .page { border-radius: 2px 4px 4px 2px; }
   [data-leaf]:not([data-leaf="0"]) .face.front .page { border-radius: 0 3px 3px 0; }
