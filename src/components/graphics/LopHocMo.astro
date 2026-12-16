@@ -1,23 +1,22 @@
 ---
 /**
- * P4 · "Lớp học mở giữa di tích": các hoạt động giáo dục di sản, mỗi hoạt động là một ảnh thật + chữ đè.
- * Bố cục so le (ô rộng / ô hẹp xen kẽ) thay cho lưới thẻ icon. Ảnh lấy từ bộ ảnh nhóm gửi (docx văn miếu13).
+ * P4 · "Lớp học mở giữa di tích": các hoạt động giáo dục di sản (ảnh trong folder khi di tích thành lớp học mở).
  */
 import { Picture } from "astro:assets";
-import imgKienTruc from "../../assets/img/p2/mai-ngoi-dau-dao.jpg";
-import imgBia from "../../assets/img/p4/hoc-sinh-tham-quan.jpg";
-import imgLopXua from "../../assets/img/p4/lop-thu-phap.jpg";
-import imgLinhVat from "../../assets/img/p2/rong-da-cham-noi.jpg";
-import imgThuPhap from "../../assets/img/p4/du-khach-viet-thu-phap.jpg";
-import imgThuyetMinh from "../../assets/img/p4/thuyet-minh-khach-quoc-te.jpg";
+import imgKienTruc from "../../assets/img/folder/khi di tích thành lớp học mở/Quan sát kiến trúc cổ.jpg";
+import imgBia from "../../assets/img/folder/khi di tích thành lớp học mở/Tìm hiểu bia tiến sĩ.jpg";
+import imgLopXua from "../../assets/img/folder/khi di tích thành lớp học mở/khám phá lớp học xưa.jpg";
+import imgLinhVat from "../../assets/img/folder/khi di tích thành lớp học mở/Nhận diện linh vật.jpg";
+import imgThuPhap from "../../assets/img/folder/khi di tích thành lớp học mở/Thực hành thư pháp.jpg";
+import imgThuyetMinh from "../../assets/img/folder/khi di tích thành lớp học mở/Nghe thuyết minh.jpg";
 
 const items = [
-  { t: "Quan sát kiến trúc cổ", d: "Cổng, gác, mái ngói, cột gỗ lim", img: imgKienTruc, alt: "Mái ngói mũi hài và đầu đao cong" },
-  { t: "Tìm hiểu bia Tiến sĩ", d: "82 tấm bia trên lưng rùa đá", img: imgBia, alt: "Học sinh nghe giới thiệu tại nhà bia Tiến sĩ" },
-  { t: "Khám phá lớp học xưa", d: "Không gian Quốc Tử Giám, giám sinh", img: imgLopXua, alt: "Thầy đồ giảng chữ cho một nhóm người trẻ" },
-  { t: "Nhận diện linh vật", d: "Rồng, rùa trong tứ linh", img: imgLinhVat, alt: "Rồng đá chạm nổi" },
-  { t: "Thực hành thư pháp", d: "Nét bút, ý nghĩa con chữ", img: imgThuPhap, alt: "Du khách nước ngoài tập viết thư pháp cùng thầy đồ" },
-  { t: "Nghe thuyết minh", d: "Cho khách trong nước và quốc tế", img: imgThuyetMinh, alt: "Hướng dẫn viên thuyết minh cho đoàn khách quốc tế tại nhà bia" },
+  { t: "Quan sát kiến trúc cổ", d: "Cổng, gác, mái ngói, cột gỗ lim", img: imgKienTruc, alt: "Du khách đi trên lối gạch hướng tới Khuê Văn Các" },
+  { t: "Tìm hiểu bia Tiến sĩ", d: "82 tấm bia trên lưng rùa đá", img: imgBia, alt: "Hoạt động tìm hiểu bia Tiến sĩ" },
+  { t: "Khám phá lớp học xưa", d: "Không gian Quốc Tử Giám, giám sinh", img: imgLopXua, alt: "Khám phá không gian lớp học xưa" },
+  { t: "Nhận diện linh vật", d: "Rồng, rùa trong tứ linh", img: imgLinhVat, alt: "Nhận diện linh vật trên hiện vật di tích" },
+  { t: "Thực hành thư pháp", d: "Nét bút, ý nghĩa con chữ", img: imgThuPhap, alt: "Thực hành thư pháp tại di tích" },
+  { t: "Nghe thuyết minh", d: "Cho khách trong nước và quốc tế", img: imgThuyetMinh, alt: "Nghe thuyết minh có hướng dẫn viên" },
 ];
 ---
 
@@ -40,7 +39,6 @@ const items = [
     list-style: none; padding: 0; width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto;
     display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 15rem; gap: 6px;
   }
-  /* so le: hàng 1 rộng–hẹp, hàng 2 hẹp–rộng, hàng 3 rộng–hẹp */
   li:nth-child(1), li:nth-child(4), li:nth-child(5) { grid-column: span 2; }
   li { position: relative; overflow: hidden; background: var(--obsidian); }
   li :global(picture), li :global(img) { display: block; width: 100%; height: 100%; }

@@ -10,7 +10,7 @@ interface Props {
   idea: string;
 }
 const { type, title, idea } = Astro.props;
-const show = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_SLOTS === "1";
+const show = import.meta.env.PUBLIC_SHOW_SLOTS === "1";
 ---
 
 {

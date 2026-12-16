@@ -2,20 +2,20 @@
 /**
  * P3 · Zoom từ ô cửa sổ tròn ra toàn cảnh Khuê Văn Các.
  * Đầu tiên ô cửa sổ tròn (nan tỏa như tia sáng sao Khuê) chiếm gần hết màn hình trên nền tối;
- * cuộn tới đâu khung nhìn lùi ra tới đó: tầng gác → toàn bộ gác → ảnh thật bên giếng Thiên Quang.
+ * cuộn tới đâu khung nhìn lùi ra tới đó: tầng gác → toàn bộ gác → ảnh Khuê Văn Các (nhóm gửi).
  * Các đoạn văn (slot) hiện lần lượt theo mức zoom.
  */
 import KhueVanCac from "../KhueVanCac.astro";
 import { getImage } from "astro:assets";
-import photo from "../../assets/img/p3/khue-van-cac-ben-gieng.jpg";
-const ph = await getImage({ src: photo, width: 996, format: "webp", quality: 70 });
+import photo from "../../assets/img/folder/khuê văn các.png";
+const ph = await getImage({ src: photo, width: 1200, format: "webp", quality: 78 });
 ---
 
 <section class="kvczoom" aria-label="Khuê Văn Các: từ ô cửa sổ tròn ra toàn cảnh" data-kvczoom>
   <div class="stage" aria-hidden="true">
     <div class="stars"></div>
     <div class="zoomer" data-zoomer><KhueVanCac /></div>
-    <img class="photo" data-photo src={ph.src} alt="" loading="lazy" decoding="async" />
+    <img class="photo" data-photo src={ph.src} alt="Khuê Văn Các nhìn từ sân giếng Thiên Quang" loading="lazy" decoding="async" />
   </div>
   <div class="texts" data-texts><slot /></div>
 </section>
@@ -54,7 +54,7 @@ const ph = await getImage({ src: photo, width: 996, format: "webp", quality: 70 
   /* Không đặt will-change: trình duyệt sẽ vẽ lại SVG ở từng mức phóng nên nét luôn sắc */
   .zoomer { width: min(70vw, 54vh); }
   .zoomer :global(svg) { width: 100%; filter: drop-shadow(0 0 30px rgb(230 199 136 / 0.35)); }
-  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; opacity: 0; background: #120b0c; }
   .texts { position: relative; z-index: 2; margin-top: -100svh; padding-bottom: 30vh; }
   .texts > :global(p) {
     width: min(100% - 2.5rem, 30rem); margin: 0 0 0 max(1.25rem, calc(50% + 6rem));

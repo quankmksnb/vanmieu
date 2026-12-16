@@ -1,10 +1,19 @@
 ---
 /**
- * P2 · "Đi sâu qua năm lớp sân": phong cách cắt giấy (SVG tự vẽ).
+ * P2 · Đi sâu qua năm lớp sân: ảnh cổng nhóm gửi (folder 5 lớp cửa) + lỗ cửa SVG để nhìn xuyên khi cuộn.
  * Mỗi lớp là một bức tường + cổng có ô cửa khoét rỗng; cuộn tới đâu, khung nhìn tiến xuyên qua ô cửa
  * sang lớp kế tiếp. Góc màn hình có sơ đồ mặt bằng đánh dấu lớp đang đứng.
- * Ô cửa của mỗi lớp nằm tại (cx, cy) trên khung 1600×1000 → dùng làm tâm phóng to.
  */
+import { getImage } from "astro:assets";
+import l1 from "../../assets/img/folder/5 lớp cửa/1.webp";
+import l2 from "../../assets/img/folder/5 lớp cửa/2.jpg";
+import l3 from "../../assets/img/folder/5 lớp cửa/3.webp";
+import l4 from "../../assets/img/folder/5 lớp cửa/4.jpg";
+import l5 from "../../assets/img/folder/5 lớp cửa/5.png";
+
+const layerPhotoSrc = await Promise.all(
+  [l1, l2, l3, l4, l5].map((src) => getImage({ src, width: 1600, format: "webp", quality: 78 })),
+);
 interface Layer { key: string; no: string; name: string; line: string; cx: number; cy: number; wall: string; sky: [string, string] }
 const layers: Layer[] = [
   { key: "vmm", no: "Lớp 1", name: "Văn Miếu Môn", line: "Cổng tam quan hai tầng, ba lối đi; trên cổng là ba chữ “Văn Miếu Môn” và họa tiết lưỡng long chầu nguyệt.", cx: 800, cy: 740, wall: "#9b4b37", sky: ["#f3dfc4", "#e9c9a2"] },
@@ -92,8 +101,17 @@ const building: Record<string, string> = {
     ${roof(800, 430, 640, 110)}`,
 };
 
-const svgFor = (l: Layer, i: number) => {
+const svgFor = (l: Layer, i: number, photoHref: string) => {
   const id = `ls-${l.key}`;
+  const scene = photoHref
+    ? `<image href="${photoHref}" xlink:href="${photoHref}" width="1600" height="1000" preserveAspectRatio="xMidYMid slice"/>`
+    : `${trees(i + 1)}
+      <rect x="0" y="640" width="1600" height="260" fill="${l.wall}"/>
+      <rect x="0" y="632" width="1600" height="10" fill="#c7a46a"/>
+      <g opacity=".18" stroke="#2a120d" stroke-width="1.5">${Array.from({ length: 9 }, (_, k) => `<line x1="0" y1="${670 + k * 26}" x2="1600" y2="${670 + k * 26}"/>`).join("")}</g>
+      ${building[l.key]}
+      <path d="M0 900 H1600 V1000 H0 Z" fill="#c9b28f"/>
+      <path d="M700 1000 L760 900 H840 L900 1000 Z" fill="#b59a74"/>`;
   const content = `
     <defs>
       <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l.sky[0]}"/><stop offset="1" stop-color="${l.sky[1]}"/></linearGradient>
@@ -102,13 +120,7 @@ const svgFor = (l: Layer, i: number) => {
     </defs>
     <g ${hole[l.key] ? `mask="url(#${id}-m)"` : ""}>
       <rect width="1600" height="1000" fill="url(#${id}-sky)"/>
-      ${trees(i + 1)}
-      <rect x="0" y="640" width="1600" height="260" fill="${l.wall}"/>
-      <rect x="0" y="632" width="1600" height="10" fill="#c7a46a"/>
-      <g opacity=".18" stroke="#2a120d" stroke-width="1.5">${Array.from({ length: 9 }, (_, k) => `<line x1="0" y1="${670 + k * 26}" x2="1600" y2="${670 + k * 26}"/>`).join("")}</g>
-      ${building[l.key]}
-      <path d="M0 900 H1600 V1000 H0 Z" fill="#c9b28f"/>
-      <path d="M700 1000 L760 900 H840 L900 1000 Z" fill="#b59a74"/>
+      ${scene}
     </g>
     ${hole[l.key] ? `<path d="${hole[l.key]}" fill="none" stroke="${GOLD}" stroke-width="3"/>` : ""}`;
   return content;
@@ -129,7 +141,7 @@ const svgFor = (l: Layer, i: number) => {
             preserveAspectRatio="xMidYMid slice"
             style={`z-index:${layers.length - i}; transform-origin:${(l.cx / 1600) * 100}% ${(l.cy / 1000) * 100}%`}
             aria-hidden="true"
-            set:html={svgFor(l, i)}
+            set:html={svgFor(l, i, layerPhotoSrc[i].src)}
           />
         ))
       }

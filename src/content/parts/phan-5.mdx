@@ -1,14 +1,12 @@
 import DeviceMockups from "../../components/graphics/DeviceMockups.astro";
 import HoiCuRua from "../../components/graphics/HoiCuRua.astro";
 import Photo from "../../components/Photo.astro";
-import Voice from "../../components/Voice.astro";
-import GraphicSlot from "../../components/GraphicSlot.astro";
 import Gallery from "../../components/Gallery.astro";
 
 import imgVR from "../../assets/img/p5/trai-nghiem-vr.jpg";
 import imgVRCalli from "../../assets/img/p5/thu-phap-thuc-te-ao.jpg";
 import imgTourDem from "../../assets/img/p5/tour-dem-nha-bia.jpg";
-import imgAnhTuan from "../../assets/img/p5/quote-anh-tuan.jpg";
+import imgQuoteTuan from "../../assets/img/folder/Anh canva/16.png";
 
 Di sản có thể được gìn giữ qua nhiều thế kỷ, nhưng cách con người tiếp cận di sản luôn thay đổi theo thời đại. Nếu trước đây, việc tìm hiểu Văn Miếu – Quốc Tử Giám chủ yếu diễn ra qua những chuyến tham quan trực tiếp, lời thuyết minh và các tư liệu lịch sử, thì ngày nay, công nghệ đang mở thêm những con đường để công chúng khám phá không gian và câu chuyện của di tích.
 
@@ -20,13 +18,13 @@ Ra mắt từ năm 2023, tour đêm Tinh hoa đạo học ứng dụng ánh sán
 
 Điều đáng chú ý là công nghệ được trình chiếu trên chính không gian kiến trúc của Văn Miếu – Quốc Tử Giám. Công trình không chỉ đóng vai trò phông nền mà còn trở thành một phần của cách kể chuyện. Hình ảnh chuyển động kết hợp với hình khối kiến trúc, âm thanh và ánh sáng tạo nên trải nghiệm khác với hình thức tham quan thông thường, đồng thời mở ra cơ hội để người xem tiếp cận lịch sử qua ngôn ngữ thị giác hiện đại.
 
-<GraphicSlot type="video" title="Ba tác phẩm 3D mapping" idea="Tinh hoa đạo học (2023), Sử đá lưu danh (28/11/2024), Vun đắp hiền tài (18/9/2026): 3 video 15–20 giây tự chạy (nhóm gửi sau)." />
-
 <Photo src={imgTourDem} alt="Khách tham quan đứng xem hình ảnh trình chiếu trong không gian nhà bia lúc đêm" caption="Tour đêm: lịch sử khoa cử hiện lên bằng ánh sáng giữa không gian di tích" variant="full" />
 
-<Voice photo={imgAnhTuan} alt="Vũ Hoàng Anh Tuấn trò chuyện cùng nhóm thực hiện tại sân Văn Miếu" name="Vũ Hoàng Anh Tuấn" role="Hướng dẫn viên tự do" flip>
-  “Nhờ công nghệ 3D mapping trong tour đêm, những giá trị đạo học ngàn năm tại Văn Miếu không còn nằm yên trên bia đá, mà bước ra sống động ngay trước mắt người trẻ.”
-</Voice>
+<Photo
+  src={imgQuoteTuan}
+  alt="Vũ Tuấn, hướng dẫn viên tự do: Nhờ công nghệ 3D mapping trong tour đêm, những giá trị đạo học ngàn năm tại Văn Miếu không còn nằm yên trên bia đá, mà bước ra sống động ngay trước mắt người trẻ."
+  variant="graphic"
+/>
 
 ## Kết nối tri thức bằng công nghệ
 
