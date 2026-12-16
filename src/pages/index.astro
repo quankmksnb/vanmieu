@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import KhueVanCac from "../components/KhueVanCac.astro";
 import Photo from "../components/Photo.astro";
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -12,6 +11,9 @@ const dust = Array.from({ length: 18 }, (_, i) => ({
 }));
 
 import bgCover from "../assets/img/p2/dau-dao-mai-cong.jpg";
+// Gác Khuê Văn Các đã tách nền, cắt sát viền. Ô cửa giữa nằm ở 50% ngang / 80% dọc của ảnh
+// (đo trên ảnh gốc: x 136–280, y 327–456 của khung 417×489) — nút "Watch now" đặt theo mốc này.
+import gateCutout from "../assets/img/common/khue-van-cac-cutout.png";
 import imgP1a from "../assets/img/p1/van-mieu-mon-buu-thiep-xua.jpg";
 import imgP1b from "../assets/img/p1/day-bia-tien-si.jpg";
 import imgP1c from "../assets/img/common/khue-van-cac-xanh.jpg";
@@ -28,6 +30,8 @@ import imgP5 from "../assets/img/p5/trai-nghiem-vr.jpg";
 // Ảnh nền cover: tạo sẵn 2 kích thước AVIF, preload bản phù hợp (ảnh LCP)
 const bgLg = await getImage({ src: bgCover, width: 1920, format: "avif", quality: 60 });
 const bgSm = await getImage({ src: bgCover, width: 900, format: "avif", quality: 60 });
+// webp vì ảnh có nền trong suốt; giữ nguyên kích thước gốc, cover không bao giờ hiện lớn hơn
+const gate = await getImage({ src: gateCutout, width: gateCutout.width, format: "webp", quality: 86 });
 
 const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]> = {
   1: [
@@ -86,7 +90,17 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
 
     <div class="cover-gate">
       <div class="gate-inner" data-cover-gate>
-        <KhueVanCac class="gate-svg" />
+        <div class="gate-photo" style={`--gate-shape: url(${gate.src})`}>
+          <img
+            class="gate-img"
+            src={gate.src}
+            width={gateCutout.width}
+            height={gateCutout.height}
+            alt="Khuê Văn Các"
+            decoding="async"
+          />
+          <span class="gate-tint" aria-hidden="true"></span>
+        </div>
         <a href="#muc-luc" class="watch" data-watch>
           <span class="ring" aria-hidden="true"></span>
           <span class="watch-label">Watch<br />now</span>
@@ -177,7 +191,7 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
     background: var(--crimson-dark);
   }
   .cover-bg { position: absolute; inset: -5% 0 0; z-index: -2; }
-  .cover-bg img { width: 100%; height: 110%; object-fit: cover; }
+  .cover-bg img { width: 100%; height: 110%; object-fit: cover; object-position: 50% 100%; }
   .cover-bg::after {
     content: ""; position: absolute; inset: 0;
     background:
@@ -203,8 +217,9 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
   }
 
   .cover-title {
-    position: absolute; top: 24%; width: 100%; text-align: center; z-index: 1;
-    font-size: var(--fs-hero); font-weight: 600; line-height: 0.9; letter-spacing: 0.02em; text-transform: uppercase;
+    position: absolute; top: 26%; width: 100%; text-align: center; z-index: 1;
+    font-size: clamp(3.25rem, 0.55rem + 12vw, 12.5rem);
+    font-weight: 600; line-height: 0.9; letter-spacing: 0.02em; text-transform: uppercase;
     white-space: nowrap;
   }
   /* Chữ ngà + lớp phát sáng vàng phía trên chỉ đổi opacity (chạy trên GPU, không vẽ lại) */
@@ -221,7 +236,7 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
   @keyframes glow { 50% { opacity: 0.55; } }
   @keyframes in-rise { from { opacity: 0.01; translate: 0 40%; scale: 0.92; } }
   @keyframes in-up { from { opacity: 0.01; translate: 0 20px; } }
-  @keyframes in-gate { from { opacity: 0; translate: -50% 120px; } }
+  @keyframes in-gate { from { opacity: 0; translate: -50% 120px; } to { opacity: 1; translate: -50% 6%; } }
   @keyframes in-fade { from { opacity: 0; } }
   @keyframes in-zoom { from { scale: 1.15; } }
   @keyframes in-glow { from { opacity: 0; scale: 0.6; } }
@@ -230,18 +245,41 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
   .cover-top > * + * { animation-delay: 0.65s; }
   .cover-gate { animation: in-gate 1.4s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-  /* Cổng giới hạn theo chiều cao màn hình (svh) để nút trong ô cửa luôn nằm trong khung nhìn đầu tiên */
+  /* Gác căn đáy cover (viền vàng nền), phóng to nhẹ để che một phần chữ phía sau (z-index 2 > .cover-title) */
   .cover-gate {
-    position: absolute; bottom: clamp(1.5rem, 6svh, 4.5rem); left: 50%; translate: -50% 0; z-index: 2;
-    width: min(clamp(240px, 34vw, 480px), calc(56svh * 400 / 480)); transform-origin: 50% 100%;
+    position: absolute; bottom: 0; left: 50%; translate: -50% 6%; z-index: 2;
+    width: min(clamp(300px, 48vw, 620px), calc(72svh * 417 / 489)); transform-origin: 50% 100%;
   }
   /* GSAP chỉ chạm lớp trong; lớp ngoài giữ translate của CSS (tránh GSAP "đóng băng" giá trị đang chạy) */
-  .gate-inner { position: relative; transform-origin: 50% 100%; }
-  .gate-svg { display: block; width: 100%; filter: drop-shadow(0 0 24px rgb(230 199 136 / 0.35)) drop-shadow(0 20px 40px rgb(0 0 0 / 0.5)); }
+  .gate-inner { position: relative; transform-origin: 50% 100%; scale: 1.08; }
+  /* Quầng sáng vàng sau gác, thay cho drop-shadow (drop-shadow dùng chung với mask ở .gate-photo sẽ bị cắt) */
+  .gate-inner::before {
+    content: ""; position: absolute; left: 50%; top: 56%; width: 150%; aspect-ratio: 1; translate: -50% -50%;
+    background: radial-gradient(circle, rgb(230 199 136 / 0.3), rgb(204 158 74 / 0.1) 42%, transparent 68%);
+    pointer-events: none;
+  }
+  .gate-photo {
+    position: relative; isolation: isolate;
+    /* chân bệ tan dần vào nền tối để không lộ đường cắt ngang của ảnh */
+    -webkit-mask-image: linear-gradient(to bottom, #000 96%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 96%, transparent 100%);
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  /* Ảnh chụp ban ngày: hạ bão hòa, ngả ấm cho khớp tông đỏ – vàng của cover */
+  .gate-img { display: block; width: 100%; height: auto; filter: saturate(0.78) contrast(1.06) brightness(0.88) sepia(0.22); }
+  /* Lớp phủ ấm cắt đúng hình gác: mask lấy kênh alpha của chính ảnh */
+  .gate-tint {
+    position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+    background: linear-gradient(180deg, rgb(61 7 11 / 0.6) 0%, rgb(158 14 24 / 0.32) 40%, rgb(230 199 136 / 0.35) 78%, rgb(255 214 150 / 0.55) 100%);
+    -webkit-mask-image: var(--gate-shape); mask-image: var(--gate-shape);
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
 
-  /* Nút Watch now nằm trong ô cổng (x 160–240, y 320–448 trên khung 400×480) */
+  /* Nút Watch now nằm trong ô cửa của gác (x 32,6–67,2%, y 66,9–93,3% của ảnh) */
   .watch {
-    position: absolute; left: 50%; top: 79.5%; translate: -50% -50%;
+    position: absolute; left: 50%; top: 80%; translate: -50% -50%;
     width: 21%; min-width: 64px; aspect-ratio: 1; border-radius: 50%; isolation: isolate;
     display: grid; place-items: center; text-align: center; text-decoration: none;
     font-size: clamp(0.75rem, 0.6rem + 0.35vw, 0.9rem); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
@@ -288,17 +326,18 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
 
 
   @media (max-width: 700px) {
-    .cover-title { top: 25%; font-size: clamp(5rem, 30vw, 9rem); line-height: 0.85; }
+    .cover-title { top: 22%; font-size: clamp(3.5rem, 22vw, 6.5rem); line-height: 0.85; }
     .word > span, .word-glow > span { display: block; }
     .tagline { padding-inline: 1rem; }
-    .cover-gate { width: min(76vw, 340px, calc(50svh * 400 / 480)); }
+    .cover-gate { width: min(92vw, 440px, calc(66svh * 417 / 489)); translate: -50% 4%; }
+    .gate-inner { scale: 1.06; }
   }
 
   /* ---------- Mục lục ---------- */
   .toc-intro { padding: var(--space-9) 0 var(--space-7); text-align: center; }
   .intro h2 { font-size: var(--fs-h1); color: var(--crimson); margin: 0.6rem 0 1.4rem; }
   .intro h2 em { font-style: italic; font-weight: 500; color: var(--ink); }
-  .intro-lead { max-width: 40rem; margin-inline: auto; font-size: var(--fs-lg); color: var(--text-muted); }
+  .intro-lead { margin-inline: auto; font-size: var(--fs-lg); color: var(--text-muted); line-height: 1.65; }
 
   .band { position: relative; padding: var(--space-9) 0; overflow-x: clip; }
   .band-grid { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-7); align-items: center; }
