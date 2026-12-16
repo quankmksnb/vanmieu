@@ -1,7 +1,7 @@
 ---
-/** Bộ ảnh. layout: "pair" (2 cột) | "collage" (lưới so le) | "stamps" (hàng polaroid/tem) */
+/** Bộ ảnh. layout: "pair" (2 cột) | "triple" (3 cột bằng nhau) | "collage" (lưới so le) | "stamps" (hàng polaroid/tem) */
 interface Props {
-  layout?: "pair" | "collage" | "stamps";
+  layout?: "pair" | "triple" | "collage" | "stamps";
 }
 const { layout = "collage" } = Astro.props;
 ---
@@ -17,6 +17,37 @@ const { layout = "collage" } = Astro.props;
 
   .gallery--pair { grid-template-columns: 1fr 1fr; align-items: start; }
   .gallery--pair :global(img) { height: auto; max-height: 28rem; }
+
+  .gallery--triple {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
+  }
+  .gallery--triple > :global(figure) {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-height: 0;
+  }
+  .gallery--triple > :global(figure > picture) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #f0e4d6;
+  }
+  /* Thắng `.photo img { height: auto }` để ô ảnh bằng nhau */
+  .gallery--triple > :global(figure > picture > img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .gallery--triple > :global(figcaption) {
+    flex: none;
+    margin-top: 0.55rem;
+    text-align: center;
+    justify-content: center;
+  }
 
   .gallery--collage { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 9rem; }
   /* Ảnh phải lấp đúng ô lưới: picture co giãn theo ô, img cao 100% và cắt bằng object-fit.
@@ -35,7 +66,7 @@ const { layout = "collage" } = Astro.props;
   .gallery--stamps > :global(figure > picture > img) { aspect-ratio: 4 / 3; object-fit: contain; box-shadow: none; border-radius: 0; }
 
   @media (max-width: 800px) {
-    .gallery--pair, .gallery--stamps { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .gallery--pair, .gallery--triple, .gallery--stamps { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
     .gallery--collage { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
     .gallery--collage > :global(*) { grid-column: auto !important; grid-row: auto !important; }
     .gallery--collage > :global(:nth-child(1)),
@@ -45,6 +76,7 @@ const { layout = "collage" } = Astro.props;
   }
   @media (max-width: 520px) {
     .gallery--pair,
+    .gallery--triple,
     .gallery--stamps { grid-template-columns: 1fr; }
   }
 </style>
