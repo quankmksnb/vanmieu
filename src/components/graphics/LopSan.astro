@@ -14,13 +14,44 @@ import l5 from "../../assets/img/folder/5 lớp cửa/5.png";
 const layerPhotoSrc = await Promise.all(
   [l1, l2, l3, l4, l5].map((src) => getImage({ src, width: 1600, format: "webp", quality: 78 })),
 );
-interface Layer { key: string; no: string; name: string; line: string; cx: number; cy: number; wall: string; sky: [string, string] }
+interface Layer { key: string; no: string; name: string; line: string; cx: number; cy: number; hole: string; wall: string; sky: [string, string] }
+/** cx/cy = tâm cổng (transform-origin zoom); hole = đường khoét trong viewBox 1600×1000, khớp ảnh slice */
 const layers: Layer[] = [
-  { key: "vmm", no: "Lớp 1", name: "Văn Miếu Môn", line: "Cổng tam quan hai tầng, ba lối đi; trên cổng là ba chữ “Văn Miếu Môn” và họa tiết lưỡng long chầu nguyệt.", cx: 800, cy: 740, wall: "#9b4b37", sky: ["#f3dfc4", "#e9c9a2"] },
-  { key: "dtm", no: "Lớp 2", name: "Đại Trung Môn", line: "Ba gian trên nền gạch cao, mái ngói mũi hài; hai bên là cửa Đạt Tài và Thành Đức.", cx: 800, cy: 760, wall: "#8f4433", sky: ["#f0d8b8", "#e2bd92"] },
-  { key: "kvc", no: "Lớp 3", name: "Khuê Văn Các", line: "Lầu vuông tám mái dựng năm 1805; phía sau là giếng Thiên Quang và hai dãy nhà bia Tiến sĩ.", cx: 800, cy: 790, wall: "#843e2f", sky: ["#ecd0ab", "#d9ad80"] },
-  { key: "dtmon", no: "Lớp 4", name: "Đại Thành Môn", line: "Qua cổng là sân nghi lễ lát gạch Bát Tràng, Tả Vu – Hữu Vu, Đại Bái Đường và Thượng điện.", cx: 800, cy: 760, wall: "#78372a", sky: ["#e6c39a", "#cf9c6c"] },
-  { key: "th", no: "Lớp 5", name: "Khu Thái Học", line: "Trên nền Quốc Tử Giám xưa, nơi hành trình khép lại: tôn vinh đạo học và người thầy.", cx: 800, cy: 700, wall: "#6c3226", sky: ["#e3b98a", "#c48a58"] },
+  {
+    key: "vmm", no: "Lớp 1", name: "Văn Miếu Môn",
+    line: "Cổng tam quan hai tầng, ba lối đi; trên cổng là ba chữ “Văn Miếu Môn” và họa tiết lưỡng long chầu nguyệt.",
+    cx: 785, cy: 620,
+    hole: "M608 958 L608 500 A177 177 0 0 1 962 500 L962 958 Z",
+    wall: "#9b4b37", sky: ["#f3dfc4", "#e9c9a2"],
+  },
+  {
+    key: "dtm", no: "Lớp 2", name: "Đại Trung Môn",
+    line: "Ba gian trên nền gạch cao, mái ngói mũi hài; hai bên là cửa Đạt Tài và Thành Đức.",
+    cx: 800, cy: 620,
+    hole: "M672 958 L672 418 L928 418 L928 958 Z",
+    wall: "#8f4433", sky: ["#f0d8b8", "#e2bd92"],
+  },
+  {
+    key: "kvc", no: "Lớp 3", name: "Khuê Văn Các",
+    line: "Lầu vuông tám mái dựng năm 1805; phía sau là giếng Thiên Quang và hai dãy nhà bia Tiến sĩ.",
+    cx: 800, cy: 470,
+    /* Lối đi dưới gác (ảnh phối cảnh): cửa tròn + hành lang */
+    hole: "M698 620 L698 400 Q800 318 902 400 L902 620 Q800 700 698 620 Z",
+    wall: "#843e2f", sky: ["#ecd0ab", "#d9ad80"],
+  },
+  {
+    key: "dtmon", no: "Lớp 4", name: "Đại Thành Môn",
+    line: "Qua cổng là sân nghi lễ lát gạch Bát Tràng, Tả Vu – Hữu Vu, Đại Bái Đường và Thượng điện.",
+    cx: 800, cy: 610,
+    hole: "M658 958 L658 488 Q800 408 942 488 L942 958 Z",
+    wall: "#78372a", sky: ["#e6c39a", "#cf9c6c"],
+  },
+  {
+    key: "th", no: "Lớp 5", name: "Khu Thái Học",
+    line: "Trên nền Quốc Tử Giám xưa, nơi hành trình khép lại: tôn vinh đạo học và người thầy.",
+    cx: 800, cy: 620, hole: "",
+    wall: "#6c3226", sky: ["#e3b98a", "#c48a58"],
+  },
 ];
 const ROOF = "#5c0a10", RED = "#9e1a1c", GOLD = "#cc9e4a", STONE = "#cdbca3";
 
@@ -36,16 +67,7 @@ const trees = (seed: number) =>
     return `<ellipse cx="${x}" cy="${560 - r * 0.3}" rx="${r}" ry="${r * 0.85}" fill="#4a5a3c" opacity="${0.55 + (i % 3) * 0.12}"/>`;
   }).join("");
 
-/** Hình khoét cửa (đường dẫn) của từng lớp */
-const hole: Record<string, string> = {
-  vmm: "M730 900 V640 Q800 590 870 640 V900 Z",
-  dtm: "M725 900 V650 H875 V900 Z",
-  kvc: "M745 900 V700 Q800 676 855 700 V900 Z",
-  dtmon: "M720 900 V640 Q800 610 880 640 V900 Z",
-  th: "",
-};
-
-/** Vẽ công trình của từng lớp */
+/** Vẽ công trình của từng lớp (chỉ khi không có ảnh) */
 const building: Record<string, string> = {
   vmm: `
     <rect x="440" y="600" width="170" height="300" fill="${STONE}" stroke="#8a7660" stroke-width="2"/>
@@ -104,7 +126,7 @@ const building: Record<string, string> = {
 const svgFor = (l: Layer, i: number, photoHref: string) => {
   const id = `ls-${l.key}`;
   const scene = photoHref
-    ? `<image href="${photoHref}" xlink:href="${photoHref}" width="1600" height="1000" preserveAspectRatio="xMidYMid meet"/>`
+    ? `<image href="${photoHref}" xlink:href="${photoHref}" width="1600" height="1000" preserveAspectRatio="xMidYMid slice"/>`
     : `${trees(i + 1)}
       <rect x="0" y="640" width="1600" height="260" fill="${l.wall}"/>
       <rect x="0" y="632" width="1600" height="10" fill="#c7a46a"/>
@@ -116,13 +138,12 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
     <defs>
       <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l.sky[0]}"/><stop offset="1" stop-color="${l.sky[1]}"/></linearGradient>
       ${l.key === "th" ? `<radialGradient id="th-sun"><stop offset="0" stop-color="#fff3d0" stop-opacity=".95"/><stop offset=".5" stop-color="#e6c788" stop-opacity=".5"/><stop offset="1" stop-color="#e6c788" stop-opacity="0"/></radialGradient>` : ""}
-      ${hole[l.key] ? `<mask id="${id}-m"><rect width="1600" height="1000" fill="#fff"/><path d="${hole[l.key]}" fill="#000"/></mask>` : ""}
+      ${l.hole ? `<mask id="${id}-m"><rect width="1600" height="1000" fill="#fff"/><path d="${l.hole}" fill="#000"/></mask>` : ""}
     </defs>
-    <g ${hole[l.key] ? `mask="url(#${id}-m)"` : ""}>
-      <rect width="1600" height="1000" fill="url(#${id}-sky)"/>
+    <g ${l.hole ? `mask="url(#${id}-m)"` : ""}>
+      ${photoHref ? "" : `<rect width="1600" height="1000" fill="url(#${id}-sky)"/>`}
       ${scene}
-    </g>
-    ${hole[l.key] ? `<path d="${hole[l.key]}" fill="none" stroke="${GOLD}" stroke-width="3"/>` : ""}`;
+    </g>`;
   return content;
 };
 ---
