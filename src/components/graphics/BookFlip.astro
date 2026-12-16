@@ -38,6 +38,7 @@ const labels = [
   data-book
   data-name-labels={JSON.stringify(names.map((x) => x.name))}
 >
+  <div class="book-wrap">
   <div class="book closed" data-book-el>
     <div class="leaf-base">
       <div class="page art">
@@ -72,6 +73,7 @@ const labels = [
         </div>
       ))
     }
+  </div>
   </div>
 
   <div class="controls">
@@ -128,11 +130,15 @@ const labels = [
 
 <style>
   .bookflip { width: min(100% - 2 * var(--gutter), 56rem); margin: var(--space-7) auto; display: grid; justify-items: center; gap: var(--space-4); }
+  .book-wrap { width: 100%; }
   .book {
-    position: relative; width: 100%; aspect-ratio: 2 / 1.25; perspective: 2400px; cursor: pointer;
+    position: relative; width: 100%; margin-inline: auto; max-width: 56rem;
+    aspect-ratio: 2 / 1.25; perspective: 2400px; cursor: pointer;
     transition: translate 0.9s var(--ease-out);
   }
+  /* Đóng: dịch trái 25% để nửa phải (bìa) nằm giữa; mở: translate 0 — spread giữa khung */
   .book.closed { translate: -25% 0; }
+  .book:not(.closed) { translate: 0; }
   .leaf-base, .leaf { position: absolute; top: 0; right: 0; width: 50%; height: 100%; }
   .leaf { transform-origin: left center; transform-style: preserve-3d; transition: transform 0.9s var(--ease-out); }
   .leaf.flipped { transform: rotateY(-180deg); }
@@ -153,8 +159,35 @@ const labels = [
   .controls button:disabled { opacity: 0.3; cursor: default; }
   .status { min-width: 14rem; text-align: center; font-family: var(--font-display); font-style: italic; color: var(--ink-soft); font-variant-numeric: lining-nums; }
   @media (max-width: 700px) {
-    .book.closed { translate: 0; }
-    .book { aspect-ratio: 2 / 1.7; }
+    .book-wrap { width: 100%; display: flex; justify-content: center; }
+  }
+
+  /* Mobile · đóng: chỉ hiện bìa, khối sách hẹp căn giữa (không dùng translate) */
+  @media (max-width: 700px) {
+    .book.closed {
+      width: min(72vw, 15rem);
+      translate: 0;
+      margin-inline: auto;
+      aspect-ratio: 3 / 4;
+    }
+    .book.closed .leaf-base { visibility: hidden; }
+    .book.closed [data-leaf]:not([data-leaf="0"]) { visibility: hidden; }
+    .book.closed [data-leaf="0"] {
+      left: 0;
+      right: auto;
+      width: 100%;
+    }
+    .book.closed [data-leaf="0"] .face.front .page { border-radius: 4px; }
+    /* Mobile · mở: spread giữa khung như desktop */
+    .book:not(.closed) {
+      width: 100%;
+      max-width: min(100%, 24rem);
+      margin-inline: auto;
+      aspect-ratio: 2 / 1.55;
+    }
+    .book:not(.closed) .leaf-base,
+    .book:not(.closed) [data-leaf] { visibility: visible; }
+    .book:not(.closed) [data-leaf="0"] { left: auto; right: 0; width: 50%; }
     .controls { flex-wrap: wrap; justify-content: center; }
     .status { min-width: 0; width: 100%; font-size: 0.9rem; order: -1; }
   }
