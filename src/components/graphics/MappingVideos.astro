@@ -1,13 +1,12 @@
 ---
 /**
- * P5 · Ba video 3D mapping tour đêm (một hàng ngang).
- * Khi chưa có file MP4 trong public/video/mapping/, không render gì trên bản build.
+ * P5 · Ba video 3D mapping tour đêm (một hàng ngang, tự phát khi cuộn tới).
  */
 export interface MappingVideo {
   title: string;
   year: string;
-  /** đường dẫn từ public/, ví dụ /video/mapping/tinh-hoa.mp4 */
-  src?: string;
+  /** URL từ import MP4 (vite/astro) hoặc /video/... trong public */
+  src: string;
   poster?: string;
 }
 
@@ -21,7 +20,7 @@ const ready = items.length > 0 && items.every((v) => v.src);
 
 {
   ready ? (
-    <section class="mapping-videos" aria-label="Tác phẩm 3D mapping tour đêm" data-reveal>
+    <section class="mapping-videos" aria-label="Tác phẩm 3D mapping tour đêm" data-mapping-videos data-reveal>
       {items.map((v) => (
         <figure>
           <video
@@ -31,7 +30,7 @@ const ready = items.length > 0 && items.every((v) => v.src);
             playsinline
             loop
             preload="none"
-            controls={false}
+            controls
             aria-label={v.title}
           />
           <figcaption>
@@ -44,6 +43,52 @@ const ready = items.length > 0 && items.every((v) => v.src);
   ) : null
 }
 
+<script>
+  import { reducedMotion } from "../../scripts/motion";
+
+  function wireMappingVideos() {
+    const root = document.querySelector<HTMLElement>("[data-mapping-videos]");
+    if (!root) return;
+
+    const videos = [...root.querySelectorAll<HTMLVideoElement>("video")];
+    if (!videos.length) return;
+
+    const pauseAll = () => videos.forEach((v) => v.pause());
+
+    if (reducedMotion()) {
+      pauseAll();
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting && e.intersectionRatio >= 0.35) {
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      },
+      { threshold: [0, 0.35, 0.6] },
+    );
+
+    videos.forEach((v) => io.observe(v));
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        io.disconnect();
+        pauseAll();
+      },
+      { once: true },
+    );
+  }
+
+  document.addEventListener("astro:page-load", wireMappingVideos);
+</script>
+
 <style>
   .mapping-videos {
     width: min(100% - 2 * var(--gutter), var(--wide));
@@ -51,13 +96,14 @@ const ready = items.length > 0 && items.every((v) => v.src);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-5);
-    align-items: start;
+    align-items: stretch;
   }
   figure {
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
+    min-width: 0;
   }
   video {
     width: 100%;
