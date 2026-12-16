@@ -14,42 +14,49 @@ import l5 from "../../assets/img/folder/5 lớp cửa/5.png";
 const layerPhotoSrc = await Promise.all(
   [l1, l2, l3, l4, l5].map((src) => getImage({ src, width: 1600, format: "webp", quality: 78 })),
 );
-interface Layer { key: string; no: string; name: string; line: string; cx: number; cy: number; hole: string; wall: string; sky: [string, string] }
-/** cx/cy = tâm cổng (transform-origin zoom); hole = đường khoét trong viewBox 1600×1000, khớp ảnh slice */
+interface Layer { key: string; no: string; name: string; line: string; door: [number, number, number, number]; hole: string; wall: string; sky: [string, string] }
+/**
+ * Toạ độ trong viewBox 1600×1000 (ảnh cắt kiểu slice). hole = đường khoét đo theo đúng viền cửa trong ảnh;
+ * door = khung bao của ô cửa [trái, trên, phải, dưới], dùng làm tâm và độ zoom. Đổi ảnh thì phải đo lại cả hai.
+ */
 const layers: Layer[] = [
   {
     key: "vmm", no: "Lớp 1", name: "Văn Miếu Môn",
     line: "Cổng tam quan hai tầng, ba lối đi; trên cổng là ba chữ “Văn Miếu Môn” và họa tiết lưỡng long chầu nguyệt.",
-    cx: 785, cy: 620,
-    hole: "M608 958 L608 500 A177 177 0 0 1 962 500 L962 958 Z",
+    /* lòng cửa vòm giữa, tính cả mảng gỗ chạm trên vòm */
+    door: [687, 638, 881, 902],
+    hole: "M687 902 L691.5 712 A94 74 0 0 1 879.5 712 L881 902 Z",
     wall: "#9b4b37", sky: ["#f3dfc4", "#e9c9a2"],
   },
   {
     key: "dtm", no: "Lớp 2", name: "Đại Trung Môn",
     line: "Ba gian trên nền gạch cao, mái ngói mũi hài; hai bên là cửa Đạt Tài và Thành Đức.",
-    cx: 800, cy: 620,
-    hole: "M672 958 L672 418 L928 418 L928 958 Z",
+    /* gian giữa: giữa hai cột đỏ, từ dưới xà tới chân cột */
+    door: [706, 489, 876, 672],
+    hole: "M706 489 L872 489 L876 672 L706 672 Z",
     wall: "#8f4433", sky: ["#f0d8b8", "#e2bd92"],
   },
   {
     key: "kvc", no: "Lớp 3", name: "Khuê Văn Các",
     line: "Lầu vuông tám mái dựng năm 1805; phía sau là giếng Thiên Quang và hai dãy nhà bia Tiến sĩ.",
-    cx: 800, cy: 470,
-    /* Lối đi dưới gác (ảnh phối cảnh): cửa tròn + hành lang */
-    hole: "M698 620 L698 400 Q800 318 902 400 L902 620 Q800 700 698 620 Z",
+    /* lối đi vuông dưới gác, giữa các trụ */
+    door: [738, 512, 873, 626],
+    hole: "M738 512 L873 512 L871 626 L740 626 Z",
     wall: "#843e2f", sky: ["#ecd0ab", "#d9ad80"],
   },
   {
     key: "dtmon", no: "Lớp 4", name: "Đại Thành Môn",
     line: "Qua cổng là sân nghi lễ lát gạch Bát Tràng, Tả Vu – Hữu Vu, Đại Bái Đường và Thượng điện.",
-    cx: 800, cy: 610,
-    hole: "M658 958 L658 488 Q800 408 942 488 L942 958 Z",
+    /* cửa giữa: trong khung cửa, từ dưới xà tới ngưỡng cửa */
+    door: [709, 525, 883, 725],
+    hole: "M709 525 L881 525 L883 725 L711 725 Z",
     wall: "#78372a", sky: ["#e6c39a", "#cf9c6c"],
   },
   {
     key: "th", no: "Lớp 5", name: "Khu Thái Học",
     line: "Trên nền Quốc Tử Giám xưa, nơi hành trình khép lại: tôn vinh đạo học và người thầy.",
-    cx: 800, cy: 620, hole: "",
+    /* lớp cuối không khoét; door chỉ để căn giữa cổng */
+    door: [684, 400, 868, 664], hole: "",
     wall: "#6c3226", sky: ["#e3b98a", "#c48a58"],
   },
 ];
@@ -156,11 +163,10 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
           <svg
             class="layer"
             data-layer={i}
-            data-cx={l.cx}
-            data-cy={l.cy}
+            data-door={l.door.join(" ")}
             viewBox="0 0 1600 1000"
             preserveAspectRatio="xMidYMid slice"
-            style={`z-index:${layers.length - i}; transform-origin:${(l.cx / 1600) * 100}% ${(l.cy / 1000) * 100}%`}
+            style={`z-index:${layers.length - i}`}
             aria-hidden="true"
             set:html={svgFor(l, i, layerPhotoSrc[i].src)}
           />
@@ -206,21 +212,50 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
     const last = layers.length - 1;
     let shown = -1;
     // Nhớ giá trị đã đặt để không ghi lại style khi không đổi (đỡ tính lại layout/style mỗi khung hình)
-    const prev = layers.map(() => ({ s: -1, o: -1 }));
+    const prev = layers.map(() => ({ t: "", o: -1 }));
+
+    // Mọi phép tính nằm trong hệ 1600×1000 của ảnh; .layers luôn giữ đúng tỉ lệ này nên đổi thẳng ra %.
+    const W = 1600, H = 1000;
+    const doors = layers.map((el) => {
+      const [l, t, r, b] = el.dataset.door!.split(" ").map(Number);
+      return { cx: (l + r) / 2, cy: (t + b) / 2, w: r - l, h: b - t };
+    });
+    // full: độ zoom lúc ô cửa vừa phủ kín chiều đầu tiên của khung · max: lúc đã phủ kín cả khung và dư ra
+    const zoom = doors.map((d) => ({ full: Math.min(W / d.w, H / d.h), max: Math.max(W / d.w, H / d.h) * 1.35 }));
+    // Tư thế ban đầu của lớp sau: thu nhỏ, tâm cổng trùng tâm ô cửa phía trước (1.5 = dư ra để luôn phủ kín ô cửa)
+    const rest = doors.map((d, i) => {
+      if (i === 0) return { s: 1, x: 0, y: 0 };
+      const f = doors[i - 1], s = Math.max(f.w / W, f.h / H) * 1.5;
+      return { s, x: f.cx - d.cx * s, y: f.cy - d.cy * s };
+    });
 
     const render = (p: number) => {
       const x = p * last; // 0 → 4
+      const cam = Math.min(last, Math.floor(x)); // lớp đang đứng trước mặt
+      const t = x - cam;
+      const d = doors[cam], z = zoom[cam];
+      const s0 = cam < last ? 1 + Math.pow(t, 2.2) * (z.max - 1) : 1;
+      const e = Math.min(1, (s0 - 1) / (z.full - 1)); // 0 → 1: ô cửa về giữa khung, lớp sau lớn dần tới cỡ thật
+      let pose = { s: 1, x: 0, y: 0 };
       layers.forEach((el, i) => {
-        const t = Math.min(1, Math.max(0, x - i)); // tiến qua lớp i
-        const pre = Math.min(1, Math.max(0, x - (i - 1))); // tiến tới lớp i từ lớp trước
-        let scale = i === 0 ? 1 : 0.86 + 0.14 * pre;
         let op = 1;
-        if (i < last && t > 0) { scale = 1 + Math.pow(t, 2.2) * 9; op = t < 0.75 ? 1 : 1 - (t - 0.75) / 0.25; }
-        scale = Math.round(scale * 1000) / 1000;
+        if (i < cam) op = 0;
+        else if (i === cam) {
+          pose = { s: s0, x: d.cx + (W / 2 - d.cx) * e - d.cx * s0, y: d.cy + (H / 2 - d.cy) * e - d.cy * s0 };
+          if (t > 0.88) op = 1 - (t - 0.88) / 0.12;
+        } else {
+          const q = rest[i];
+          if (i === cam + 1) pose = { s: q.s + (1 - q.s) * e, x: q.x * (1 - e), y: q.y * (1 - e) };
+          // các lớp xa hơn nằm lồng trong ô cửa của lớp ngay trước nó
+          else pose = { s: pose.s * q.s, x: pose.x + pose.s * q.x, y: pose.y + pose.s * q.y };
+        }
         op = op < 0.01 ? 0 : Math.round(op * 1000) / 1000;
-        // Không bật/tắt visibility: lớp đã ẩn mà hiện lại khi đang phóng to ~10 lần buộc trình duyệt
+        // Không bật/tắt visibility: lớp đã ẩn mà hiện lại khi đang phóng to buộc trình duyệt
         // vẽ lại cả lớp ở kích thước khổng lồ (nguyên nhân giật khi cuộn ngược lên). Chỉ đổi opacity.
-        if (prev[i].s !== scale) { el.style.transform = `scale(${scale})`; prev[i].s = scale; }
+        if (i >= cam) {
+          const tf = `translate(${((pose.x / W) * 100).toFixed(3)}%, ${((pose.y / H) * 100).toFixed(3)}%) scale(${pose.s.toFixed(4)})`;
+          if (prev[i].t !== tf) { el.style.transform = tf; prev[i].t = tf; }
+        }
         if (prev[i].o !== op) { el.style.opacity = String(op); prev[i].o = op; }
       });
       const cur = Math.min(last, Math.floor(x + 0.35));
@@ -234,11 +269,7 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
     if (reducedMotion()) {
       // Không chạy hiệu ứng: khối gọn một màn hình, bấm sơ đồ để chuyển lớp
       root.classList.add("static");
-      const show = (k: number) => {
-        layers.forEach((el, i) => { el.style.visibility = i === k ? "visible" : "hidden"; el.style.opacity = "1"; el.style.transform = "none"; });
-        caps.forEach((c, i) => (c.hidden = i !== k));
-        plan.forEach((x) => x.classList.toggle("on", Number(x.dataset.plan) === k));
-      };
+      const show = (k: number) => render(k / last);
       plan.forEach((li) => li.querySelector("button")!.addEventListener("click", () => show(Number(li.dataset.plan))));
       show(0);
       return;
@@ -263,8 +294,9 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
 <style>
   .lopsan { position: relative; height: calc(var(--n) * 110vh); margin: var(--space-6) 0; background: #2a120d; }
   .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-  .layers { position: absolute; inset: 0; }
-  .layer { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform, opacity; backface-visibility: hidden; }
+  /* luôn đúng tỉ lệ 1600×1000 và phủ kín khung, để ô khoét và tâm zoom không lệch ở mọi cỡ màn hình */
+  .layers { position: absolute; left: 50%; top: 50%; width: max(100%, 160svh); aspect-ratio: 1600 / 1000; translate: -50% -50%; }
+  .layer { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform, opacity; backface-visibility: hidden; }
 
   .caption { position: absolute; left: clamp(1rem, 4vw, 3rem); bottom: clamp(1rem, 6vh, 3rem); z-index: 20; max-width: 26rem; }
   .cap {
