@@ -1,0 +1,15 @@
+/* Điều chỉnh mobile chung — bổ sung token --gutter */
+@media (max-width: 700px) {
+  .toc-intro { padding: var(--space-7) 0 var(--space-6); }
+  .band { padding: var(--space-7) 0; }
+  .prevnext { padding: var(--space-6) 0 var(--space-7); margin-top: var(--space-6); }
+  .prevnext .card { padding: var(--space-4) var(--space-5); }
+  .prevnext .t { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.55rem); }
+
+  .site-header .menu { padding: 5rem var(--gutter) 2rem; }
+  .site-header .brand { font-size: clamp(0.72rem, 2.8vw, 0.9rem); letter-spacing: 0.04em; }
+}
+
+@media (max-width: 380px) {
+  .site-header .brand svg { width: 28px; height: 28px; }
+}

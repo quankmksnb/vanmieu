@@ -35,7 +35,7 @@ const [xua, nay] = await Promise.all([
 </script>
 
 <style>
-  .xuanay { width: min(100% - 2.5rem, 60rem); margin: var(--space-7) auto; }
+  .xuanay { width: min(100% - 2 * var(--gutter), 60rem); margin: var(--space-7) auto; }
   .stage { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #2a221c; user-select: none; }
   .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .xua { clip-path: inset(0 calc(100% - var(--pos)) 0 0); filter: sepia(0.25); }

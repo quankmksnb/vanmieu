@@ -127,7 +127,7 @@ const labels = [
 </script>
 
 <style>
-  .bookflip { width: min(100% - 2.5rem, 56rem); margin: var(--space-7) auto; display: grid; justify-items: center; gap: var(--space-4); }
+  .bookflip { width: min(100% - 2 * var(--gutter), 56rem); margin: var(--space-7) auto; display: grid; justify-items: center; gap: var(--space-4); }
   .book {
     position: relative; width: 100%; aspect-ratio: 2 / 1.25; perspective: 2400px; cursor: pointer;
     transition: translate 0.9s var(--ease-out);
@@ -153,8 +153,9 @@ const labels = [
   .controls button:disabled { opacity: 0.3; cursor: default; }
   .status { min-width: 14rem; text-align: center; font-family: var(--font-display); font-style: italic; color: var(--ink-soft); font-variant-numeric: lining-nums; }
   @media (max-width: 700px) {
-    .bookflip { width: 100%; padding-inline: 0.5rem; }
+    .book.closed { translate: 0; }
     .book { aspect-ratio: 2 / 1.7; }
-    .status { min-width: 0; font-size: 0.95rem; }
+    .controls { flex-wrap: wrap; justify-content: center; }
+    .status { min-width: 0; width: 100%; font-size: 0.9rem; order: -1; }
   }
 </style>

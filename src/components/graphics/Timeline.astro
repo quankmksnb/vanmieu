@@ -70,7 +70,7 @@ const id = `tl-${Math.random().toString(36).slice(2, 8)}`;
 </script>
 
 <style>
-  .timeline { width: min(100% - 2.5rem, 60rem); margin: var(--space-7) auto; --active: 0; }
+  .timeline { width: min(100% - 2 * var(--gutter), 60rem); margin: var(--space-7) auto; --active: 0; }
   .track {
     position: relative; display: flex; justify-content: space-between; padding: 2.4rem 0 0.5rem;
   }
@@ -99,5 +99,11 @@ const id = `tl-${Math.random().toString(36).slice(2, 8)}`;
   h3 { font-size: 1.5rem; color: var(--crimson); margin-bottom: 0.4rem; }
   .panel p:not(.p-year) { font-size: var(--fs-sm); }
   @keyframes tl-in { from { opacity: 0; translate: 0 10px; } }
-  @media (max-width: 600px) { .panel { grid-template-columns: 1fr; gap: 0.4rem; } .p-year { font-size: 2.4rem; } }
+  @media (max-width: 600px) {
+    .track { flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.1rem; padding: 1.2rem 0 0.25rem; }
+    .track::before { display: none; }
+    .node { padding: 0; }
+    .panel { grid-template-columns: 1fr; gap: 0.4rem; padding: var(--space-4) var(--space-5); }
+    .p-year { font-size: 2.4rem; }
+  }
 </style>

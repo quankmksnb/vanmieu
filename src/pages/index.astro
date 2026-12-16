@@ -333,4 +333,10 @@ const gallery: Record<number, { src: ImageMetadata; alt: string; cap: string }[]
     .band:nth-of-type(odd) .band-text { order: 0; }
     .media-4 { grid-template-columns: 1fr 1fr; }
   }
+  @media (max-width: 700px) {
+    .media-3 { grid-template-columns: 1fr; }
+    .media-3 > :nth-child(2) { translate: 0; }
+    .media-4 > :nth-child(even) { translate: 0; }
+    .band-media { gap: 0.75rem; }
+  }
 </style>

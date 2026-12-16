@@ -11,7 +11,7 @@ const { layout = "collage" } = Astro.props;
 </div>
 
 <style>
-  .gallery { width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto; display: grid; gap: var(--space-5); }
+  .gallery { width: min(100% - 2 * var(--gutter), var(--wide)); margin: var(--space-7) auto; display: grid; gap: var(--space-5); }
   .gallery :global(img) { width: 100%; object-fit: contain; object-position: center; }
   .gallery :global(figure > picture) { background: #f0e4d6; }
 
@@ -43,5 +43,8 @@ const { layout = "collage" } = Astro.props;
     .gallery--collage > :global(figure > picture) { flex: none; }
     .gallery--collage > :global(figure > picture > img) { height: auto; max-height: none; }
   }
-  @media (max-width: 520px) { .gallery--pair { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .gallery--pair,
+    .gallery--stamps { grid-template-columns: 1fr; }
+  }
 </style>

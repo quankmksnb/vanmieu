@@ -57,7 +57,7 @@ const ph = await getImage({ src: photo, width: 1200, format: "webp", quality: 78
   .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; opacity: 0; background: #120b0c; }
   .texts { position: relative; z-index: 2; margin-top: -100svh; padding-bottom: 30vh; }
   .texts > :global(p) {
-    width: min(100% - 2.5rem, 30rem); margin: 0 0 0 max(1.25rem, calc(50% + 6rem));
+    width: min(100% - 2 * var(--gutter), 30rem); margin: 0 0 0 max(1.25rem, calc(50% + 6rem));
     padding: var(--space-5); border-radius: 2px; background: rgb(18 11 12 / 0.82); backdrop-filter: blur(6px);
     border-left: 2px solid var(--gold); line-height: 1.7;
   }
@@ -71,7 +71,11 @@ const ph = await getImage({ src: photo, width: 1200, format: "webp", quality: 78
   @media (max-width: 700px) {
     .stage { place-items: start center; padding-top: calc(var(--header-h) + 3svh); }
     .zoomer { width: min(78vw, 46svh); }
-    .texts > :global(p) { font-size: var(--fs-sm); padding: var(--space-4) var(--space-5); }
+    .texts > :global(p) {
+      width: min(100% - 2 * var(--gutter), 30rem);
+      font-size: var(--fs-sm);
+      padding: var(--space-4) var(--space-5);
+    }
     .texts > :global(p:first-child) { margin-top: 60svh; }
   }
 </style>

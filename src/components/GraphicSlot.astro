@@ -27,7 +27,7 @@ const show = import.meta.env.PUBLIC_SHOW_SLOTS === "1";
 
 <style>
   .slot {
-    width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto; padding: var(--space-5);
+    width: min(100% - 2 * var(--gutter), var(--wide)); margin: var(--space-7) auto; padding: var(--space-5);
     border: 2px dashed var(--gold); border-radius: 8px; background: rgb(204 158 74 / 0.08);
     font-size: var(--fs-sm);
   }

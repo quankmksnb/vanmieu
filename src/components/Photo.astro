@@ -73,7 +73,7 @@ if (!widths.length || widths.at(-1)! < src.width) widths.push(src.width);
 
   /* Ảnh rộng: hiện trọn khung hình, không crop (letterbox nhẹ nếu tỉ lệ lệch) */
   .photo--full {
-    width: min(100% - 2.5rem, var(--wide));
+    width: min(100% - 2 * var(--gutter), var(--wide));
     margin-inline: auto;
   }
   .photo--full :global(picture) {
@@ -87,9 +87,13 @@ if (!widths.length || widths.at(-1)! < src.width) widths.push(src.width);
 
   /* Infographic / Canva: không crop, giữ đủ chữ và layout nhóm thiết kế */
   .photo--graphic {
-    width: min(100% - 2.5rem, var(--wide));
+    width: min(100% - 2 * var(--gutter), var(--wide));
     margin-inline: auto;
   }
   .photo--graphic :global(picture) { display: block; }
   .photo--graphic :global(img) { width: 100%; height: auto; object-fit: contain; border-radius: 2px; }
+
+  @media (max-width: 700px) {
+    figcaption { font-size: 0.76rem; line-height: 1.45; text-wrap: balance; }
+  }
 </style>

@@ -36,7 +36,7 @@ const { cards, label, hint = "Lật từng thẻ để đọc", columns = 3 } = 
 </script>
 
 <style>
-  .flip { width: min(100% - 2.5rem, var(--wide)); margin: var(--space-7) auto; }
+  .flip { width: min(100% - 2 * var(--gutter), var(--wide)); margin: var(--space-7) auto; }
   .hint { text-align: center; font-family: var(--font-display); font-style: italic; font-size: 1.05rem; color: var(--ink-soft); margin-bottom: var(--space-4); }
   .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--space-4); }
   /* Hai mặt chồng trong cùng một ô lưới: thẻ tự cao theo mặt nhiều chữ hơn, không bị cắt chữ */

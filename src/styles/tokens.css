@@ -47,6 +47,8 @@
   --space-8: 4.5rem;
   --space-9: 7rem;
 
+  --gutter: clamp(1rem, 4vw, 1.25rem); /* lề ngang mobile → desktop (≈2.5rem tổng) */
+
   --measure: 54rem; /* độ rộng khối đọc */
   --wide: 72rem;
   --radius: 4px;

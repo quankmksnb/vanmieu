@@ -13,7 +13,7 @@ const { cite, tone = "paper" } = Astro.props;
 </figure>
 
 <style>
-  .quote { margin: var(--space-8) auto; width: min(100% - 2.5rem, 46rem); padding: var(--space-2) 0 var(--space-2) var(--space-5); border-left: 3px solid var(--crimson); }
+  .quote { margin: var(--space-8) auto; width: min(100% - 2 * var(--gutter), 46rem); padding: var(--space-2) 0 var(--space-2) var(--space-5); border-left: 3px solid var(--crimson); }
   .quote--crimson { border-left-color: var(--gold); }
   blockquote {
     margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 500;
