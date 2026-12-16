@@ -69,6 +69,18 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
       sts.forEach((s) => s.classList.add("on"));
       return;
     }
+    let lit = 0;
+    const setLit = (n: number) => {
+      if (n === lit) return;
+      if (n > lit) {
+        for (let i = lit; i < n; i++) sts[i].classList.add("on");
+      } else {
+        for (let i = n; i < lit; i++) sts[i].classList.remove("on");
+      }
+      lit = n;
+      counter.textContent = String(n);
+    };
+
     const state = { n: 0 };
     gsap.to(state, {
       n: 82,
@@ -77,16 +89,13 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
       scrollTrigger: {
         trigger: root,
         start: () => (root.offsetHeight < innerHeight * 0.9 ? "center center" : "top top+=70"),
-        end: "+=50%",
+        end: "+=85%",
         pin: true,
-        scrub: 0.5,
+        scrub: 0.65,
         invalidateOnRefresh: true,
+        onToggle: (self) => root.classList.toggle("is-scrubbing", self.isActive),
       },
-      onUpdate: () => {
-        const n = Math.round(state.n);
-        counter.textContent = String(n);
-        sts.forEach((s, i) => s.classList.toggle("on", i < n));
-      },
+      onUpdate: () => setLit(Math.round(state.n)),
     });
   });
 </script>
@@ -107,19 +116,22 @@ const stelae = groups.flatMap((g) => Array.from({ length: g.n }, () => g.key));
   .range { font-size: var(--fs-sm); opacity: 0.75; }
   .range strong { color: var(--gold-light); }
 
-  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(21, 1fr); gap: 6px; }
+  .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(21, 1fr); gap: 6px; contain: layout style; }
   .st {
     aspect-ratio: 3 / 5; border-radius: 40% 40% 3px 3px / 26% 26% 3px 3px; position: relative;
     background: rgb(247 235 224 / 0.08); border: 1px solid rgb(247 235 224 / 0.12);
-    transition: background 0.35s, transform 0.35s var(--ease-out), opacity 0.3s, box-shadow 0.35s;
+    transform: translate3d(0, 0, 0);
+    transition: background 0.35s, transform 0.35s var(--ease-out), opacity 0.3s;
   }
+  .bia82.is-scrubbing .st { transition: none; }
   .st::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -5px; height: 4px; border-radius: 50%; background: rgb(247 235 224 / 0.12); }
-  .st.on { transform: translateY(-3px); animation: lit 0.5s var(--ease-out); }
-  @keyframes lit { from { transform: translateY(8px) scale(0.85); filter: brightness(1.8); } }
+  .st.on { transform: translate3d(0, -3px, 0); }
   .st.on.leso { background: var(--c-leso); }
   .st.on.mac { background: var(--c-mac); }
-  .st.on.y1653 { background: var(--c-1653); box-shadow: 0 0 12px rgb(204 158 74 / 0.6); }
-  .st.on.y1717 { background: var(--c-1717); box-shadow: 0 0 12px rgb(230 199 136 / 0.5); }
+  .st.on.y1653 { background: var(--c-1653); }
+  .st.on.y1717 { background: var(--c-1717); }
+  .bia82:not(.is-scrubbing) .st.on.y1653 { box-shadow: 0 0 12px rgb(204 158 74 / 0.6); }
+  .bia82:not(.is-scrubbing) .st.on.y1717 { box-shadow: 0 0 12px rgb(230 199 136 / 0.5); }
   .st.on.lth { background: var(--c-lth); }
 
   [data-focus="leso"] .st:not(.leso), [data-focus="mac"] .st:not(.mac), [data-focus="y1653"] .st:not(.y1653),
