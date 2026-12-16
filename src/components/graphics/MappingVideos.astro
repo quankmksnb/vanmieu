@@ -30,7 +30,8 @@ const ready = items.length > 0 && items.every((v) => v.src);
             playsinline
             loop
             preload="none"
-            controls
+            disablepictureinpicture
+            controlslist="nodownload noplaybackrate"
             aria-label={v.title}
           />
           <figcaption>
@@ -111,6 +112,7 @@ const ready = items.length > 0 && items.every((v) => v.src);
     object-fit: cover;
     background: var(--obsidian);
     border: 1px solid rgb(204 158 74 / 0.35);
+    pointer-events: none;
   }
   figcaption {
     font-size: var(--fs-sm);
