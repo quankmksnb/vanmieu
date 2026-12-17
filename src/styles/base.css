@@ -112,6 +112,24 @@ p { text-wrap: pretty; }
   transition: opacity 0.9s var(--ease-out), translate 0.9s var(--ease-out), transform 0.5s var(--ease-out);
 }
 
+/* Đoạn mô tả trong đồ họa — căn đều hai mép như khối đọc */
+:where(
+  .intro-lead,
+  .part-cover .sapo,
+  .timeline .panel p:not(.p-year),
+  .anatomy .panel p:not(.tag),
+  .doido .state p:not(.year):not(.cap-title),
+  .flip .back,
+  .bia82 .foot,
+  .lhm .d,
+  .kvczoom .texts > p,
+  .lopsan .line
+) {
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .js [data-reveal] { opacity: 1; translate: none; }
