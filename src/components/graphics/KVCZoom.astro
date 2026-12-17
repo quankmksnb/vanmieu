@@ -2,30 +2,30 @@
 /**
  * P3 · Zoom từ ô cửa sổ tròn ra toàn cảnh Khuê Văn Các — dùng ảnh thật, không dùng mô hình vẽ.
  *
- * Hai lớp ảnh chồng khít nhau trong cùng một khung toạ độ 534×766 (khung ảnh gốc):
+ * Hai lớp ảnh chồng khít nhau trong cùng một khung toạ độ 1046×1504 (khung ảnh gốc):
  *   - `gate`  : ảnh gác đã tách nền (ô cửa sổ tròn và lòng cổng trong suốt → nhìn thấy trời sao),
- *               nằm đúng vị trí nó vốn có trong ảnh gốc: lệch (55, 56), cỡ 417×489.
+ *               đặt đúng chỗ công trình nằm trong ảnh toàn cảnh: lệch (103, 119), cỡ 826×1075.
  *   - `full`  : nguyên tấm ảnh gốc (có vườn, lối gạch).
- * Vì hai ảnh là cùng một bức, đúng từng pixel (đã đối chiếu: lệch trung bình ~3/255), khi `full`
- * hiện dần lên thì công trình đứng yên tuyệt đối, chỉ có khung cảnh xung quanh sáng ra —
- * không thấy một nhịp "đổi ảnh" nào.
+ * Lớp `gate` được căn (đối chiếu bằng tương quan ảnh: thu 0.85, lệch 103/119) để trùng khít
+ * công trình trong ảnh toàn cảnh, nên khi `full` hiện dần lên thì gác đứng yên, chỉ có khung
+ * cảnh xung quanh sáng ra — không thấy một nhịp "đổi ảnh" nào.
  *
  * Cuộn: ống kính lùi dần từ ô cửa sổ tròn → cả gác → trọn khung ảnh. Chỉ animate transform/opacity.
  */
 import { getImage } from "astro:assets";
-import gateSrc from "../../assets/img/common/khue-van-cac-cutout-2x.webp";
-import fullSrc from "../../assets/img/folder/khuê văn các.png";
+import gateSrc from "../../assets/img/p3/kvc-zoom-gate.webp";
+import fullSrc from "../../assets/img/p3/kvc-zoom-full.jpg";
 
-/* Ảnh gốc chỉ 534×766 mà lúc zoom sâu phải phóng to vài lần. Lớp `gate` (lớp duy nhất nhìn
-   thấy lúc zoom sâu nhất) vì vậy dùng bản đã phóng sẵn gấp đôi bằng lanczos + nhấn nét nhẹ
-   (sharp), nét hơn là để trình duyệt tự kéo giãn ảnh 417px lúc chạy. */
-const gate = await getImage({ src: gateSrc, width: 834, format: "webp", quality: 88 });
+/* Ảnh gốc 1046×1504 mà lúc zoom sâu phải phóng to vài lần. Lớp `gate` (lớp duy nhất nhìn
+   thấy lúc zoom sâu nhất) vì vậy dùng bản đã phóng sẵn gấp đôi (1648px) bằng lanczos + nhấn nét nhẹ,
+   nét hơn là để trình duyệt tự kéo giãn ảnh 826px lúc chạy. */
+const gate = await getImage({ src: gateSrc, width: 1648, format: "webp", quality: 88 });
 const full = await getImage({ src: fullSrc, width: fullSrc.width, format: "webp", quality: 84 });
 
-/* Toạ độ đo trên ảnh gốc 534×766 */
-const BOX = { w: 534, h: 766 };
-const CUT = { x: 55, y: 56, w: 417, h: 489 }; // chỗ ảnh tách nền nằm trong ảnh gốc
-const WIN = { x: 264, y: 278 }; // tâm ô cửa sổ tròn
+/* Toạ độ đo trên ảnh gốc 1046×1504 */
+const BOX = { w: 1046, h: 1504 };
+const CUT = { x: 103, y: 119, w: 826, h: 1075 }; // chỗ ảnh tách nền nằm trong ảnh gốc
+const WIN = { x: 515, y: 577 }; // tâm ô cửa sổ tròn
 const pc = (a: number, b: number) => `${((a / b) * 100).toFixed(3)}%`;
 const origin = `${pc(WIN.x, BOX.w)} ${pc(WIN.y, BOX.h)}`;
 ---
@@ -105,8 +105,8 @@ const origin = `${pc(WIN.x, BOX.w)} ${pc(WIN.y, BOX.h)}`;
      Cỡ khung tính bằng CSS (không dùng object-fit) để tâm zoom rơi đúng vào ô cửa sổ tròn. */
   .frame {
     position: relative;
-    width: min(94%, calc(92svh * 534 / 766));
-    aspect-ratio: 534 / 766;
+    width: min(94%, calc(92svh * 1046 / 1504));
+    aspect-ratio: 1046 / 1504;
     /* Không will-change: trình duyệt vẽ lại ở từng mức phóng nên ảnh đỡ bị bệt */
   }
   .frame > img { position: absolute; display: block; }
@@ -149,7 +149,7 @@ const origin = `${pc(WIN.x, BOX.w)} ${pc(WIN.y, BOX.h)}`;
   /* Mobile: gác đứng ở nửa trên, đoạn chữ đọc ở nửa dưới, ít che nhau */
   @media (max-width: 700px) {
     .stage { place-items: start center; padding-top: calc(var(--header-h) + 3svh); }
-    .frame { width: min(86%, calc(62svh * 534 / 766)); }
+    .frame { width: min(86%, calc(62svh * 1046 / 1504)); }
     .texts > :global(p) {
       width: min(100% - 2 * var(--gutter), 30rem);
       font-size: var(--fs-sm);
