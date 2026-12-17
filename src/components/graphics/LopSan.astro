@@ -7,7 +7,7 @@
 import { getImage } from "astro:assets";
 import l1 from "../../assets/img/folder/5 lớp cửa/1.webp";
 import l2 from "../../assets/img/folder/5 lớp cửa/2.jpg";
-import l3 from "../../assets/img/folder/5 lớp cửa/3.webp";
+import l3 from "../../assets/img/folder/5 lớp cửa/3new.png";
 import l4 from "../../assets/img/folder/5 lớp cửa/4.jpg";
 import l5 from "../../assets/img/folder/5 lớp cửa/5.png";
 import l6 from "../../assets/img/folder/5 lớp cửa/6.jpg";
@@ -41,9 +41,9 @@ const layers: Layer[] = [
   {
     key: "kvc", no: "Lớp 3", name: "Khuê Văn Các",
     line: "Lầu vuông tám mái dựng năm 1805; phía sau là giếng Thiên Quang và hai dãy nhà bia Tiến sĩ.",
-    /* lối đi vuông dưới gác, giữa các trụ */
-    door: [738, 512, 873, 626],
-    hole: "M738 512 L873 512 L871 626 L740 626 Z",
+    /* lối đi dưới gác: khoảng nhìn xuyên giữa hai cột gỗ đỏ, từ dưới xà tới mặt nền sân */
+    door: [736, 508, 854, 617],
+    hole: "M736 508 L854 508 L854 617 L736 617 Z",
     wall: "#843e2f", sky: ["#ecd0ab", "#d9ad80"],
   },
   {
