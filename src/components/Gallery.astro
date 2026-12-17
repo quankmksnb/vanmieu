@@ -15,8 +15,22 @@ const { layout = "collage" } = Astro.props;
   .gallery :global(img) { width: 100%; object-fit: contain; object-position: center; }
   .gallery :global(figure > picture) { background: #f0e4d6; }
 
-  .gallery--pair { grid-template-columns: 1fr 1fr; align-items: start; }
-  .gallery--pair :global(img) { height: auto; max-height: 28rem; }
+  /* Cặp ảnh: hai ảnh cao bằng nhau, rộng theo đúng tỉ lệ của chính nó (không viền thừa,
+     không cắt ảnh), cả cặp căn giữa — ảnh dọc và ảnh ngang đứng cạnh nhau vẫn cân. */
+  .gallery--pair {
+    --pair-h: clamp(13rem, 30vw, 25rem);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .gallery--pair > :global(figure) { display: flex; flex-direction: column; margin: 0; min-width: 0; }
+  .gallery--pair > :global(figure > picture) { display: block; height: var(--pair-h); background: none; }
+  .gallery--pair > :global(figure > picture > img) {
+    width: auto; height: 100%; max-width: 100%;
+    object-fit: contain; object-position: center;
+  }
+  .gallery--pair > :global(figure > figcaption) { flex: none; justify-content: center; text-align: center; }
 
   .gallery--triple {
     grid-template-columns: repeat(3, 1fr);
@@ -66,7 +80,8 @@ const { layout = "collage" } = Astro.props;
   .gallery--stamps > :global(figure > picture > img) { aspect-ratio: 4 / 3; object-fit: contain; box-shadow: none; border-radius: 0; }
 
   @media (max-width: 800px) {
-    .gallery--pair, .gallery--triple, .gallery--stamps { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .gallery--pair { gap: var(--space-4); }
+    .gallery--triple, .gallery--stamps { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
     .gallery--collage { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
     .gallery--collage > :global(*) { grid-column: auto !important; grid-row: auto !important; }
     .gallery--collage > :global(:nth-child(1)),
