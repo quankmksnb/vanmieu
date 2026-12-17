@@ -68,7 +68,7 @@ const { layout = "collage" } = Astro.props;
      Selector dài hơn để thắng `.photo img { height: auto }` của Photo (nếu không ảnh tràn đè lên chữ bên dưới). */
   .gallery--collage > :global(figure) { display: flex; flex-direction: column; min-height: 0; }
   .gallery--collage > :global(figure > picture) { display: block; flex: 1 1 0; min-height: 0; }
-  .gallery--collage > :global(figure > picture > img) { height: 100%; object-fit: contain; }
+  .gallery--collage > :global(figure > picture > img) { width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .gallery--collage > :global(figure > figcaption) { flex: none; }
   /* So le: cột trái 3 + 2 hàng, cột phải 2 + 3 hàng, hai cột bằng nhau ở đáy */
   .gallery--collage > :global(:nth-child(1)) { grid-column: 1 / 5; grid-row: 1 / span 3; }
@@ -87,7 +87,7 @@ const { layout = "collage" } = Astro.props;
     .gallery--collage > :global(:nth-child(1)),
     .gallery--collage > :global(:last-child:nth-child(even)) { grid-column: 1 / -1 !important; }
     .gallery--collage > :global(figure > picture) { flex: none; }
-    .gallery--collage > :global(figure > picture > img) { height: auto; max-height: none; }
+    .gallery--collage > :global(figure > picture > img) { height: auto; max-height: none; object-fit: contain; }
   }
   @media (max-width: 520px) {
     .gallery--pair,
