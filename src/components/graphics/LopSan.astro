@@ -10,11 +10,13 @@ import l2 from "../../assets/img/folder/5 lớp cửa/2.jpg";
 import l3 from "../../assets/img/folder/5 lớp cửa/3.webp";
 import l4 from "../../assets/img/folder/5 lớp cửa/4.jpg";
 import l5 from "../../assets/img/folder/5 lớp cửa/5.png";
+import l6 from "../../assets/img/folder/5 lớp cửa/6.jpg";
 
 const layerPhotoSrc = await Promise.all(
-  [l1, l2, l3, l4, l5].map((src) => getImage({ src, width: 1600, format: "webp", quality: 78 })),
+  [l1, l2, l3, l4, l5, l6].map((src) => getImage({ src, width: 1600, format: "webp", quality: 78 })),
 );
-interface Layer { key: string; no: string; name: string; line: string; door: [number, number, number, number]; hole: string; wall: string; sky: [string, string] }
+/** same = dùng chung chú thích và mốc sơ đồ với lớp trước (hai ảnh cùng một lớp sân) */
+interface Layer { key: string; no?: string; name: string; line?: string; same?: boolean; door: [number, number, number, number]; hole: string; haze?: number; wall: string; sky: [string, string] }
 /**
  * Toạ độ trong viewBox 1600×1000 (ảnh cắt kiểu slice). hole = đường khoét đo theo đúng viền cửa trong ảnh;
  * door = khung bao của ô cửa [trái, trên, phải, dưới], dùng làm tâm và độ zoom. Đổi ảnh thì phải đo lại cả hai.
@@ -55,8 +57,18 @@ const layers: Layer[] = [
   {
     key: "th", no: "Lớp 5", name: "Khu Thái Học",
     line: "Trên nền Quốc Tử Giám xưa, nơi hành trình khép lại: tôn vinh đạo học và người thầy.",
-    /* lớp cuối không khoét; door chỉ để căn giữa cổng */
-    door: [684, 400, 868, 664], hole: "",
+    /* gian giữa cổng Thái Học: giữa hai cột, từ dưới xà tới ngưỡng */
+    door: [692, 440, 868, 690],
+    hole: "M692 440 L868 440 L868 690 L692 690 Z",
+    wall: "#6c3226", sky: ["#e3b98a", "#c48a58"],
+  },
+  {
+    /* Bước nốt vào sân Thái Học: vẫn là lớp 5 nên dùng chung chú thích, không khoét nữa */
+    key: "thsan", name: "Khu Thái Học", same: true,
+    /* không khoét nữa; door chỉ dùng để căn: đặt vào sân + Tiền đường nên nhìn qua cửa lớp 5 không trúng mảng trời trắng */
+    door: [700, 520, 900, 780], hole: "",
+    /* trời trong ảnh bị cháy trắng: phủ nắng ấm xuống 560 cho hợp tông và bớt chói lúc xuyên qua cửa */
+    haze: 560,
     wall: "#6c3226", sky: ["#e3b98a", "#c48a58"],
   },
 ];
@@ -146,13 +158,21 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
       <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l.sky[0]}"/><stop offset="1" stop-color="${l.sky[1]}"/></linearGradient>
       ${l.key === "th" ? `<radialGradient id="th-sun"><stop offset="0" stop-color="#fff3d0" stop-opacity=".95"/><stop offset=".5" stop-color="#e6c788" stop-opacity=".5"/><stop offset="1" stop-color="#e6c788" stop-opacity="0"/></radialGradient>` : ""}
       ${l.hole ? `<mask id="${id}-m"><rect width="1600" height="1000" fill="#fff"/><path d="${l.hole}" fill="#000"/></mask>` : ""}
+      ${l.haze ? `<linearGradient id="${id}-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efd9b8"/><stop offset=".5" stop-color="#faf0e2"/><stop offset="1" stop-color="#fff"/></linearGradient>` : ""}
     </defs>
     <g ${l.hole ? `mask="url(#${id}-m)"` : ""}>
       ${photoHref ? "" : `<rect width="1600" height="1000" fill="url(#${id}-sky)"/>`}
       ${scene}
+      ${l.haze ? `<rect width="1600" height="${l.haze}" fill="url(#${id}-haze)" style="mix-blend-mode:multiply"/>` : ""}
     </g>`;
   return content;
 };
+
+/** Mốc chú thích / sơ đồ của từng lớp ảnh: lớp có same dùng lại mốc của lớp trước */
+let s = -1;
+const stepOf = layers.map((l) => (l.same ? s : ++s));
+/** Các lớp mở một mốc mới — chỉ những lớp này mới có chú thích và nút trên sơ đồ */
+const stops = layers.filter((l) => !l.same);
 ---
 
 <section class="lopsan" aria-label="Hành trình năm lớp sân" data-lopsan style={`--n:${layers.length}`}>
@@ -163,6 +183,7 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
           <svg
             class="layer"
             data-layer={i}
+            data-step={stepOf[i]}
             data-door={l.door.join(" ")}
             viewBox="0 0 1600 1000"
             preserveAspectRatio="xMidYMid slice"
@@ -176,7 +197,7 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
 
     <div class="caption" aria-live="polite">
       {
-        layers.map((l, i) => (
+        stops.map((l, i) => (
           <div class="cap" data-cap={i} hidden={i !== 0}>
             <p class="no">{l.no}</p>
             <p class="name">{l.name}</p>
@@ -189,9 +210,9 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
     <nav class="plan" aria-label="Sơ đồ năm lớp sân">
       <p class="plan-t">Mặt bằng · Bắc ↑</p>
       <ol>
-        {layers.slice().reverse().map((l, k) => (
-          <li data-plan={layers.length - 1 - k}>
-            <button type="button" aria-label={`Lớp ${layers.length - k}: ${l.name}`}><span class="pn">{layers.length - k}</span><span class="pl">{l.name}</span></button>
+        {stops.slice().reverse().map((l, k) => (
+          <li data-plan={stops.length - 1 - k}>
+            <button type="button" aria-label={`Lớp ${stops.length - k}: ${l.name}`}><span class="pn">{stops.length - k}</span><span class="pl">{l.name}</span></button>
           </li>
         ))}
       </ol>
@@ -210,6 +231,10 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
     const caps = [...root.querySelectorAll<HTMLElement>("[data-cap]")];
     const plan = [...root.querySelectorAll<HTMLElement>("[data-plan]")];
     const last = layers.length - 1;
+    // Mốc chú thích của từng lớp; nhiều lớp ảnh có thể cùng một mốc (vd: hai ảnh của Khu Thái Học)
+    const steps = layers.map((el) => Number(el.dataset.step));
+    /** Lớp ảnh đầu tiên của một mốc — chỗ cần cuộn tới khi bấm sơ đồ */
+    const firstOfStep = (k: number) => steps.indexOf(k);
     let shown = -1;
     // Nhớ giá trị đã đặt để không ghi lại style khi không đổi (đỡ tính lại layout/style mỗi khung hình)
     const prev = layers.map(() => ({ t: "", o: -1 }));
@@ -258,7 +283,7 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
         }
         if (prev[i].o !== op) { el.style.opacity = String(op); prev[i].o = op; }
       });
-      const cur = Math.min(last, Math.floor(x + 0.35));
+      const cur = steps[Math.min(last, Math.floor(x + 0.35))];
       if (cur !== shown) {
         shown = cur;
         caps.forEach((c, i) => (c.hidden = i !== cur));
@@ -269,7 +294,7 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
     if (reducedMotion()) {
       // Không chạy hiệu ứng: khối gọn một màn hình, bấm sơ đồ để chuyển lớp
       root.classList.add("static");
-      const show = (k: number) => render(k / last);
+      const show = (k: number) => render(firstOfStep(k) / last);
       plan.forEach((li) => li.querySelector("button")!.addEventListener("click", () => show(Number(li.dataset.plan))));
       show(0);
       return;
@@ -285,7 +310,7 @@ const svgFor = (l: Layer, i: number, photoHref: string) => {
     const st = tw.scrollTrigger!;
     // bấm một lớp trên sơ đồ: cuộn tới đúng chỗ lớp đó hiện ra
     plan.forEach((li) => li.querySelector("button")!.addEventListener("click", () => {
-      const k = Number(li.dataset.plan);
+      const k = firstOfStep(Number(li.dataset.plan));
       window.scrollTo({ top: st.start + (st.end - st.start) * (k / last), behavior: "smooth" });
     }));
   });
